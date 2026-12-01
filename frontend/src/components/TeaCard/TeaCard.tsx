@@ -12,22 +12,17 @@ export default function TeaCard({ tea, onClick }: TeaCardProps) {
   const filledStars = tea.rating;
 
   return (
-    <article
-      className={`tea-card tea-card--${tea.type}`}
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') onClick?.();
-      }}
-    >
+    <article className={`tea-card tea-card--${tea.type}`}>
       <div className="tea-card-head">
-        <h3 className="tea-card-title">{tea.name}</h3>
+        <h3 className="tea-card-title">
+          <button type="button" className="tea-card-open" onClick={onClick}>
+            {tea.name}
+          </button>
+        </h3>
         <button
           type="button"
           className="tea-card-menu"
           aria-label="Действия с карточкой"
-          onClick={(e) => e.stopPropagation()}
         >
           <MoreHorizontal size={15} />
         </button>
