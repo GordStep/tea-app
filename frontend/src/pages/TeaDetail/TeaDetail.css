@@ -161,6 +161,12 @@
   color: var(--accent-amber);
 }
 
+.detail-action-delete {
+  margin-left: auto;
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
 .detail-missing {
   padding: 32px;
   color: var(--text-secondary);

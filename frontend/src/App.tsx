@@ -83,13 +83,17 @@ function App() {
           />
           <Route
             path="/tea/:id"
-            element={<TeaDetail teas={teas} onToggleFavorite={toggleFavorite} />}
+            element={
+              <TeaDetail
+                teas={teas}
+                onToggleFavorite={toggleFavorite}
+                onDelete={deleteTea}
+              />
+            }
           />
           <Route
             path="/tea/:id/edit"
-            element={
-              <TeaEdit teas={teas} onSave={updateTea} onDelete={deleteTea} />
-            }
+            element={<TeaEdit teas={teas} onSave={updateTea} />}
           />
           <Route
             path="/profile"

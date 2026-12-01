@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Bell, Check, ChevronDown, Star, Trash2, X } from 'lucide-react';
+import { Bell, Check, ChevronDown, Star, X } from 'lucide-react';
 import type { Tea, TeaType } from '../../types/tea';
 import { teaTypeLabels, teaTypeOrder } from '../../types/tea';
 import '../../components/Header/Header.css';
@@ -9,7 +9,6 @@ import './TeaEdit.css';
 interface TeaEditProps {
   teas: Tea[];
   onSave: (tea: Tea) => void;
-  onDelete: (id: number) => void;
 }
 
 interface TeaEditFormProps extends TeaEditProps {
@@ -27,7 +26,7 @@ interface FormState {
   description: string;
 }
 
-function TeaEditForm({ tea, teas, onSave, onDelete }: TeaEditFormProps) {
+function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
   const navigate = useNavigate();
   const [form, setForm] = useState<FormState>({
     name: tea.name,
@@ -64,11 +63,6 @@ function TeaEditForm({ tea, teas, onSave, onDelete }: TeaEditFormProps) {
     navigate(`/tea/${tea.id}`);
   };
 
-  const handleDelete = () => {
-    if (!window.confirm(`Удалить «${tea.name}» из библиотеки?`)) return;
-    onDelete(tea.id);
-    navigate('/');
-  };
 
   return (
     <div className="page">
@@ -209,14 +203,6 @@ function TeaEditForm({ tea, teas, onSave, onDelete }: TeaEditFormProps) {
           </label>
 
           <div className="edit-actions">
-            <button
-              type="button"
-              className="edit-button edit-delete"
-              onClick={handleDelete}
-            >
-              <Trash2 size={12} />
-              <span>Удалить</span>
-            </button>
             <div className="edit-actions-right">
               <button
                 type="button"

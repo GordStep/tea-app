@@ -8,6 +8,7 @@ import {
   PenLine,
   Star,
   Thermometer,
+  Trash2,
 } from 'lucide-react';
 import type { Tea } from '../../types/tea';
 import { teaTypeLabels } from '../../types/tea';
@@ -18,6 +19,7 @@ import './TeaDetail.css';
 interface TeaDetailProps {
   teas: Tea[];
   onToggleFavorite: (id: number) => void;
+  onDelete: (id: number) => void;
 }
 
 function formatDate(iso: string): string {
@@ -28,7 +30,7 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function TeaDetail({ teas, onToggleFavorite }: TeaDetailProps) {
+export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetailProps) {
   const navigate = useNavigate();
   const { id } = useParams();
   const tea = teas.find((t) => t.id === Number(id));
@@ -57,6 +59,12 @@ export default function TeaDetail({ teas, onToggleFavorite }: TeaDetailProps) {
     { label: 'Магазин', value: tea.shop },
     { label: 'Осталось', value: tea.amount },
   ];
+
+  const handleDelete = () => {
+    if (!window.confirm(`Удалить «${tea.name}» из библиотеки?`)) return;
+    onDelete(tea.id);
+    navigate('/');
+  };
 
   return (
     <div className="page">
@@ -134,6 +142,14 @@ export default function TeaDetail({ teas, onToggleFavorite }: TeaDetailProps) {
             >
               <Heart size={13} fill={tea.favorite ? 'currentColor' : 'none'} />
               <span>В избранное</span>
+            </button>
+            <button
+              type="button"
+              className="detail-action-secondary detail-action-delete"
+              onClick={handleDelete}
+            >
+              <Trash2 size={13} />
+              <span>Удалить</span>
             </button>
           </div>
         </article>
