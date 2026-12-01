@@ -216,3 +216,17 @@
     grid-column: auto;
   }
 }
+
+@media (max-width: 700px) {
+  .edit-header {
+    padding: 16px;
+  }
+
+  .edit-content {
+    padding: 12px 16px 16px;
+  }
+
+  .edit-card {
+    padding: 20px;
+  }
+}

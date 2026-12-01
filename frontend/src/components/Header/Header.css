@@ -90,6 +90,21 @@
   font-weight: 500;
 }
 
+@media (max-width: 700px) {
+  .page-header {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .header-search {
+    flex-basis: 100%;
+  }
+
+  .header-sort {
+    margin-left: auto;
+  }
+}
+
 .header-bell {
   width: 42px;
   height: 42px;

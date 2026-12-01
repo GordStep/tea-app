@@ -72,3 +72,31 @@
   justify-self: end;
   gap: 8px;
 }
+
+@media (max-width: 700px) {
+  .library-count {
+    padding: 4px 16px 8px;
+  }
+
+  .library-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 16px 16px;
+  }
+
+  .library-footer {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .pager {
+    grid-column: 1;
+    justify-self: center;
+  }
+
+  .library-footer-right {
+    grid-column: 1;
+    align-items: center;
+    justify-self: stretch;
+  }
+}

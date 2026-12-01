@@ -58,3 +58,9 @@ a {
   display: flex;
   flex-direction: column;
 }
+
+@media (max-width: 700px) {
+  .app {
+    flex-direction: column;
+  }
+}

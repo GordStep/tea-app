@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Check, Coffee, Heart, Leaf, Settings } from 'lucide-react';
+import { Check, ChevronDown, Coffee, Heart, Leaf, Settings } from 'lucide-react';
 import type { Tea, TeaType, Teaware } from '../../types/tea';
 import {
   teaTypeLabels,
@@ -51,6 +52,7 @@ export default function Sidebar({
   onToggleVessel,
 }: SidebarProps) {
   const allTypesSelected = selectedTypes.length === 0;
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const typeCount = (type: TeaType) => teas.filter((t) => t.type === type).length;
   const vesselCount = (vessel: Teaware) =>
@@ -87,7 +89,17 @@ export default function Sidebar({
 
       <div className="sidebar-divider" />
 
-      <div className="sidebar-filters">
+      <button
+        type="button"
+        className={`sidebar-filter-toggle${filtersOpen ? ' is-open' : ''}`}
+        aria-expanded={filtersOpen}
+        onClick={() => setFiltersOpen((open) => !open)}
+      >
+        <span>Фильтры</span>
+        <ChevronDown size={14} className="sidebar-filter-icon" />
+      </button>
+
+      <div className={`sidebar-filters${filtersOpen ? ' is-open' : ''}`}>
         <p className="sidebar-caption">Тип чая</p>
         <FilterRow
           label="Все типы"
