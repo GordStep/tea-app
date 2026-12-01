@@ -48,24 +48,35 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     rating: tea.rating,
     description: tea.description,
   });
+  const [error, setError] = useState('');
 
   const update = <K extends keyof FormState,>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
+    setError('');
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const name = form.name.trim();
+    const temperature = form.temperature.trim();
+    const description = form.description.trim();
+
+    if (!name || !temperature || !description) {
+      setError('Заполните название, температуру и описание без пробелов.');
+      return;
+    }
+
     const savedId = onSave({
       ...tea,
-      name: form.name.trim(),
+      name,
       type: form.type,
       teaware: form.teaware,
       region: form.region,
       shop: form.shop,
-      temperature: form.temperature.trim(),
+      temperature,
       amount: `${form.amount.trim()} г`,
       rating: form.rating,
-      description: form.description.trim(),
+      description,
       updatedAt: new Date().toISOString().slice(0, 10),
     });
     navigate(`/tea/${savedId}`);
@@ -235,6 +246,12 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
               required
             />
           </label>
+
+          {error && (
+            <p className="edit-form-error" role="alert">
+              {error}
+            </p>
+          )}
 
           <div className="edit-actions">
             <div className="edit-actions-right">
