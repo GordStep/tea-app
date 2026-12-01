@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Bell, Check, ChevronDown, Star, X } from 'lucide-react';
-import type { Tea, TeaRating, TeaType } from '../../types/tea';
-import { teaTypeLabels, teaTypeOrder } from '../../types/tea';
+import type { Tea, TeaRating, TeaType, Teaware } from '../../types/tea';
+import {
+  teaTypeLabels,
+  teaTypeOrder,
+  teawareLabels,
+  teawareOrder,
+} from '../../types/tea';
 import '../../components/Header/Header.css';
 import './TeaEdit.css';
 
@@ -21,6 +26,7 @@ interface TeaEditFormProps extends TeaEditProps {
 interface FormState {
   name: string;
   type: TeaType;
+  teaware: Teaware;
   region: string;
   shop: string;
   temperature: string;
@@ -34,6 +40,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
   const [form, setForm] = useState<FormState>({
     name: tea.name,
     type: tea.type,
+    teaware: tea.teaware,
     region: tea.region,
     shop: tea.shop,
     temperature: tea.temperature,
@@ -52,6 +59,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
       ...tea,
       name: form.name.trim(),
       type: form.type,
+      teaware: form.teaware,
       region: form.region,
       shop: form.shop,
       temperature: form.temperature.trim(),
@@ -116,6 +124,23 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                   {teaTypeOrder.map((type) => (
                     <option key={type} value={type}>
                       {teaTypeLabels[type]}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={11} className="edit-select-icon" />
+              </span>
+            </label>
+
+            <label className="edit-field">
+              <span className="edit-label">Посуда</span>
+              <span className="edit-select">
+                <select
+                  value={form.teaware}
+                  onChange={(event) => update('teaware', event.target.value as Teaware)}
+                >
+                  {teawareOrder.map((teaware) => (
+                    <option key={teaware} value={teaware}>
+                      {teawareLabels[teaware]}
                     </option>
                   ))}
                 </select>
