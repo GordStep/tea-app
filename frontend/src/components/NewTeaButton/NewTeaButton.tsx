@@ -16,6 +16,9 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
   const [entityType, setEntityType] = useState<EntityType | null>(null);
   const [name, setName] = useState('');
   const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLFormElement>(null);
+  const dialogWasOpen = useRef(false);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -29,9 +32,48 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
   }, [menuOpen]);
 
   useEffect(() => {
+    if (entityType) {
+      dialogWasOpen.current = true;
+      return;
+    }
+    if (dialogWasOpen.current) {
+      dialogWasOpen.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [entityType]);
+
+  useEffect(() => {
     if (!entityType) return;
+    const dialog = dialogRef.current;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setEntityType(null);
+      if (event.key === 'Escape') {
+        setEntityType(null);
+        return;
+      }
+      if (event.key !== 'Tab' || !dialog) return;
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
@@ -68,6 +110,7 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
           </button>
           <span className="new-tea-divider" />
           <button
+            ref={triggerRef}
             type="button"
             className="new-tea-caret"
             aria-label="Другие варианты добавления"
@@ -111,6 +154,7 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
           }}
         >
           <form
+            ref={dialogRef}
             className="entity-dialog"
             role="dialog"
             aria-modal="true"
