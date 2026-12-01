@@ -51,7 +51,7 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
     );
   }
 
-  const filledStars = Math.floor(tea.rating);
+  const filledStars = tea.rating;
 
   const meta: Array<{ label: string; value: string }> = [
     { label: 'Тип чая', value: teaTypeLabels[tea.type] },

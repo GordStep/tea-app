@@ -14,11 +14,13 @@ export type Teaware =
   | 'cup'
   | 'other';
 
+export type TeaRating = 0 | 1 | 2 | 3 | 4 | 5;
+
 export interface Tea {
   id: number;
   name: string;
   type: TeaType;
-  rating: number;
+  rating: TeaRating;
   teaware: Teaware;
   description: string;
   temperature: string;

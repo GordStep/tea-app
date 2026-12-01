@@ -9,7 +9,7 @@ interface TeaCardProps {
 }
 
 export default function TeaCard({ tea, onClick }: TeaCardProps) {
-  const filledStars = Math.floor(tea.rating);
+  const filledStars = tea.rating;
 
   return (
     <article

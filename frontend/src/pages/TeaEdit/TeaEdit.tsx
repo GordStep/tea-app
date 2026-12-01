@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Bell, Check, ChevronDown, Star, X } from 'lucide-react';
-import type { Tea, TeaType } from '../../types/tea';
+import type { Tea, TeaRating, TeaType } from '../../types/tea';
 import { teaTypeLabels, teaTypeOrder } from '../../types/tea';
 import '../../components/Header/Header.css';
 import './TeaEdit.css';
@@ -25,7 +25,7 @@ interface FormState {
   shop: string;
   temperature: string;
   amount: string;
-  rating: number;
+  rating: TeaRating;
   description: string;
 }
 
@@ -38,7 +38,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     shop: tea.shop,
     temperature: tea.temperature,
     amount: tea.amount.replace(/\s*г\s*$/, ''),
-    rating: Math.floor(tea.rating),
+    rating: tea.rating,
     description: tea.description,
   });
 
@@ -184,7 +184,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             <div className="edit-field edit-rating">
               <span className="edit-label">Оценка</span>
               <div className="edit-rating-stars" role="group" aria-label="Оценка">
-                {[1, 2, 3, 4, 5].map((value) => (
+                {([1, 2, 3, 4, 5] as const).map((value) => (
                   <button
                     key={value}
                     type="button"
