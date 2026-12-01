@@ -1,0 +1,123 @@
+:root {
+  /* Surfaces (KUI tokens) */
+  --bg-page: #f8f6f2;
+  --bg-sidebar: #f3f0e9;
+  --bg-card-white: #ffffff;
+  --bg-avatar: #f3f0e9;
+  --bg-control: #f8f6f2;
+
+  /* Text (KUI tokens) */
+  --text-primary: #2c2824;
+  --text-secondary: #6e675c;
+  --text-muted: #a39b8e;
+
+  /* Accent (KUI tokens) */
+  --accent-amber: #e5a83b;
+  --star-empty: #dcd5c7;
+  --accent-dark: #3f4a42;
+
+  /* Buttons */
+  --btn-primary-bg: #3f4a42;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #ffffff;
+  --danger-text: #a34b3f;
+  --danger-border: #e4c4be;
+
+  /* Lines (KUI tokens) */
+  --border-subtle: #ece9e2;
+  --border-default: #e6e1d6;
+  --border-strong: #c9c2b4;
+  --checkbox-border: #c6bfb1;
+  --divider: #eeeae1;
+  --divider-green: #d9e5d4;
+
+  /* Tea card variants (KUI component "Tea Card") */
+  --card-green-bg: #e9f3e8;
+  --card-green-tag-bg: #d9ebd5;
+  --card-green-tag-text: #3e6b45;
+  --card-red-bg: #f9ecea;
+  --card-red-tag-bg: #f5dad6;
+  --card-red-tag-text: #a34b3f;
+  --card-white-bg: #f7f1e4;
+  --card-white-tag-bg: #f0e4c9;
+  --card-white-tag-text: #8a6d3b;
+  --card-yellow-bg: #f6efdd;
+  --card-yellow-tag-bg: #f0e5c6;
+  --card-yellow-tag-text: #8a7433;
+  --card-oolong-bg: #e9f1f6;
+  --card-oolong-tag-bg: #d8e7f1;
+  --card-oolong-tag-text: #3d6b8a;
+  --card-puer-bg: #f4ede1;
+  --card-puer-tag-bg: #eadfc8;
+  --card-puer-tag-text: #7a5c38;
+  --card-herbal-bg: #f0edf7;
+  --card-herbal-tag-bg: #e2dbf1;
+  --card-herbal-tag-text: #6a5a9e;
+
+  /* Shape */
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-control: 10px;
+  --radius-tag: 7px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Effects */
+  --shadow-card: 0 1px 2px rgba(44, 40, 36, 0.04);
+}
+
+:root[data-theme='dark'] {
+  --bg-page: #1f1e1b;
+  --bg-sidebar: #272522;
+  --bg-card-white: #2c2a26;
+  --bg-avatar: #38352f;
+  --bg-control: #1f1e1b;
+
+  --text-primary: #f2efe8;
+  --text-secondary: #b7b1a4;
+  --text-muted: #8a857a;
+
+  --accent-amber: #e5a83b;
+  --star-empty: #4a463f;
+  --accent-dark: #e9f3e8;
+
+  --btn-primary-bg: #e9f3e8;
+  --btn-primary-text: #2c2824;
+  --btn-secondary-bg: #38352f;
+  --danger-text: #d3a19b;
+  --danger-border: #6f423d;
+
+  --border-subtle: #3d3a34;
+  --border-default: #3d3a34;
+  --border-strong: #565248;
+  --checkbox-border: #565248;
+  --divider: #3d3a34;
+  --divider-green: #45543f;
+
+  --card-green-bg: #2a352c;
+  --card-green-tag-bg: #35473a;
+  --card-green-tag-text: #a8c9ab;
+  --card-red-bg: #352a29;
+  --card-red-tag-bg: #473635;
+  --card-red-tag-text: #d3a19b;
+  --card-white-bg: #332f26;
+  --card-white-tag-bg: #453e30;
+  --card-white-tag-text: #cdb584;
+  --card-yellow-bg: #332f24;
+  --card-yellow-tag-bg: #453f2d;
+  --card-yellow-tag-text: #cdbb7e;
+  --card-oolong-bg: #28323a;
+  --card-oolong-tag-bg: #33434e;
+  --card-oolong-tag-text: #9fc2d8;
+  --card-puer-bg: #322d24;
+  --card-puer-tag-bg: #443c2e;
+  --card-puer-tag-text: #c8ab7c;
+  --card-herbal-bg: #2e2b38;
+  --card-herbal-tag-bg: #3d3850;
+  --card-herbal-tag-text: #b3a7d8;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+}

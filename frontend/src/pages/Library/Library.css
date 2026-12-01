@@ -1,0 +1,65 @@
+.library-count {
+  padding: 4px 28px 12px;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--text-muted);
+}
+
+.library-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 12px 28px 28px;
+  align-content: start;
+}
+
+.library-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.pager-button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+.pager-button.is-active {
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.pager-button.pager-nav {
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-default);
+  color: var(--text-muted);
+}
+
+.pager-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.library-footer-note {
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--text-muted);
+}

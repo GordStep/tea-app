@@ -1,0 +1,92 @@
+.tea-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.tea-card--green { background: var(--card-green-bg); }
+.tea-card--red { background: var(--card-red-bg); }
+.tea-card--white { background: var(--card-white-bg); }
+.tea-card--yellow { background: var(--card-yellow-bg); }
+.tea-card--oolong { background: var(--card-oolong-bg); }
+.tea-card--puer { background: var(--card-puer-bg); }
+.tea-card--herbal { background: var(--card-herbal-bg); }
+
+.tea-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+}
+
+.tea-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.tea-card-menu {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.tea-card-tagrow {
+  display: flex;
+  height: 30px;
+}
+
+.tea-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-tag);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.tea-card--green .tea-card-tag { background: var(--card-green-tag-bg); color: var(--card-green-tag-text); }
+.tea-card--red .tea-card-tag { background: var(--card-red-tag-bg); color: var(--card-red-tag-text); }
+.tea-card--white .tea-card-tag { background: var(--card-white-tag-bg); color: var(--card-white-tag-text); }
+.tea-card--yellow .tea-card-tag { background: var(--card-yellow-tag-bg); color: var(--card-yellow-tag-text); }
+.tea-card--oolong .tea-card-tag { background: var(--card-oolong-tag-bg); color: var(--card-oolong-tag-text); }
+.tea-card--puer .tea-card-tag { background: var(--card-puer-tag-bg); color: var(--card-puer-tag-text); }
+.tea-card--herbal .tea-card-tag { background: var(--card-herbal-tag-bg); color: var(--card-herbal-tag-text); }
+
+.tea-card-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 13px;
+}
+
+.star--filled { color: var(--accent-amber); }
+.star--empty { color: var(--star-empty); }
+
+.tea-card-vessel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+.tea-card-vessel-icon {
+  color: var(--text-muted);
+}
+
+.tea-card-description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-secondary);
+}

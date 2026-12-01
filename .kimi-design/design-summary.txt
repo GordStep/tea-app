@@ -1,0 +1,921 @@
+====================================================================================================
+CANVAS: Tea Library
+====================================================================================================
+FRAME 'screen.library' | pos=(0,80) | size=(1440x1024) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN | fill=[SOLID #f8f6f2]
+  INSTANCE 'Sidebar' | pos=(0,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+  FRAME 'main.lib' | pos=(220,0) | size=(1220x1024) | stack=VERTICAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN
+    FRAME 'lib.header' | pos=(0,0) | size=(1220x74) | stack=HORIZONTAL spacing=12.0 padXY=(None,None,28.0,12.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'lib.search' | pos=(28,20) | size=(976x42) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,14.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'lib.search.icon' | pos=(14,14) | size=(15x15)
+          VECTOR 'lib.search.icon · path 1' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'lib.search.placeholder' | pos=(39,9) | size=(240x24) | fill=[SOLID #a39b8e] | TEXT='Поиск по названию, описанию, вкусу...' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'lib.sort' | pos=(1016,20) | size=(122x42) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,14.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        TEXT 'lib.sort.label' | pos=(14,9) | size=(74x24) | fill=[SOLID #6e675c] | TEXT='Сортировка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'lib.sort.icon' | pos=(96,15) | size=(12x12)
+          VECTOR 'lib.sort.icon · path 1' | pos=(0,0) | size=(12x12) | fill=[SOLID #a39b8e]
+      FRAME 'lib.bell' | pos=(1150,20) | size=(42x42) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'lib.bell.icon' | pos=(13,13) | size=(16x16)
+          VECTOR 'lib.bell.icon · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #6e675c]
+    FRAME 'lib.count' | pos=(0,74) | size=(1220x40) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,28.0,12.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      TEXT 'lib.count.text' | pos=(28,4) | size=(47x24) | fill=[SOLID #a39b8e] | TEXT='48 чаёв' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    FRAME 'lib.grid' | pos=(0,114) | size=(1220x442) | stack=GRID spacing=None padXY=(None,None,28.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=None/None
+      INSTANCE 'Tea Card' | pos=(28,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f3e8]
+      INSTANCE 'Tea Card' | pos=(323,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f9ecea]
+      INSTANCE 'Tea Card' | pos=(618,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f4ede1]
+      INSTANCE 'Tea Card' | pos=(913,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f1f6]
+      INSTANCE 'Tea Card' | pos=(28,257) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f7f1e4]
+      INSTANCE 'Tea Card' | pos=(323,257) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f3e8]
+      INSTANCE 'Tea Card' | pos=(618,257) | size=(279x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f9ecea]
+      INSTANCE 'Tea Card' | pos=(913,257) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f4ede1]
+    FRAME 'lib.spacer' | pos=(0,556) | size=(1220x390)
+    FRAME 'lib.footer' | pos=(0,946) | size=(1220x78) | stack=GRID spacing=None padXY=(None,None,28.0,28.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=None/None
+      FRAME 'lib.pager' | pos=(478,28) | size=(265x30) | stack=HORIZONTAL spacing=6.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        FRAME 'lib.pager.prev' | pos=(0,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+          FRAME 'lib.pager.prev.icon' | pos=(10,10) | size=(11x11)
+            VECTOR 'lib.pager.prev.icon · path 1' | pos=(0,0) | size=(11x11) | fill=[SOLID #a39b8e]
+        FRAME 'lib.pager.p1' | pos=(36,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c9c2b4] w=1.0
+          TEXT 'lib.pager.p1.text' | pos=(11,3) | size=(8x24) | fill=[SOLID #2c2824] | TEXT='1' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'lib.pager.p2' | pos=(72,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0
+          TEXT 'lib.pager.p2.text' | pos=(11,3) | size=(8x24) | fill=[SOLID #6e675c] | TEXT='2' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'lib.pager.p3' | pos=(108,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0
+          TEXT 'lib.pager.p3.text' | pos=(11,3) | size=(8x24) | fill=[SOLID #6e675c] | TEXT='3' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'lib.pager.p4' | pos=(144,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0
+          TEXT 'lib.pager.p4.text' | pos=(11,3) | size=(8x24) | fill=[SOLID #6e675c] | TEXT='4' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'lib.pager.dots' | pos=(180,3) | size=(13x24) | fill=[SOLID #a39b8e] | TEXT='…' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'lib.pager.p12' | pos=(199,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0
+          TEXT 'lib.pager.p12.text' | pos=(7,3) | size=(15x24) | fill=[SOLID #6e675c] | TEXT='12' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'lib.pager.next' | pos=(235,0) | size=(30x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=15.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+          FRAME 'lib.pager.next.icon' | pos=(10,10) | size=(11x11)
+            VECTOR 'lib.pager.next.icon · path 1' | pos=(0,0) | size=(11x11) | fill=[SOLID #a39b8e]
+      TEXT 'lib.footer.note' | pos=(1094,31) | size=(98x24) | fill=[SOLID #a39b8e] | TEXT='Показано 8 из 48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+  ROUNDED_RECTANGLE 'hit.lib.teas' | pos=(16,76) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.lib.favorites' | pos=(16,120) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.lib.settings' | pos=(16,964) | size=(188x40) | fill=[SOLID #ffffff]
+--------------------------------------------------------------------------------
+FRAME 'screen.favorites' | pos=(1520,80) | size=(1440x1024) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN | fill=[SOLID #f8f6f2]
+  INSTANCE 'Sidebar' | pos=(0,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+  FRAME 'main.fav' | pos=(220,0) | size=(1220x1024) | stack=VERTICAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN
+    FRAME 'fav.header' | pos=(0,0) | size=(1220x74) | stack=HORIZONTAL spacing=12.0 padXY=(None,None,28.0,12.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'fav.search' | pos=(28,20) | size=(976x42) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,14.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'fav.search.icon' | pos=(14,14) | size=(15x15)
+          VECTOR 'fav.search.icon · path 1' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'fav.search.placeholder' | pos=(39,9) | size=(130x24) | fill=[SOLID #a39b8e] | TEXT='Поиск в избранном...' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'fav.sort' | pos=(1016,20) | size=(122x42) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,14.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        TEXT 'fav.sort.label' | pos=(14,9) | size=(74x24) | fill=[SOLID #6e675c] | TEXT='Сортировка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        FRAME 'fav.sort.icon' | pos=(96,15) | size=(12x12)
+          VECTOR 'fav.sort.icon · path 1' | pos=(0,0) | size=(12x12) | fill=[SOLID #a39b8e]
+      FRAME 'fav.bell' | pos=(1150,20) | size=(42x42) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'fav.bell.icon' | pos=(13,13) | size=(16x16)
+          VECTOR 'fav.bell.icon · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #6e675c]
+    FRAME 'fav.count' | pos=(0,74) | size=(1220x40) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,28.0,12.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      TEXT 'fav.count.text' | pos=(28,4) | size=(40x24) | fill=[SOLID #a39b8e] | TEXT='6 чаёв' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    FRAME 'fav.grid' | pos=(0,114) | size=(1220x442) | stack=GRID spacing=None padXY=(None,None,28.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=None/None
+      INSTANCE 'Tea Card' | pos=(28,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f4ede1]
+      INSTANCE 'Tea Card' | pos=(323,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f1f6]
+      INSTANCE 'Tea Card' | pos=(618,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f7f1e4]
+      INSTANCE 'Tea Card' | pos=(913,28) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f4ede1]
+      INSTANCE 'Tea Card' | pos=(28,257) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f3e8]
+      INSTANCE 'Tea Card' | pos=(323,257) | size=(279x213) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f1f6]
+  ROUNDED_RECTANGLE 'hit.fav.teas' | pos=(16,76) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.fav.favorites' | pos=(16,120) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.fav.settings' | pos=(16,964) | size=(188x40) | fill=[SOLID #ffffff]
+--------------------------------------------------------------------------------
+FRAME 'screen.tea.detail' | pos=(3028,86) | size=(1440x1024) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN | fill=[SOLID #f8f6f2]
+  INSTANCE 'Sidebar' | pos=(0,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+  FRAME 'main.det' | pos=(220,0) | size=(1220x1024) | stack=VERTICAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN
+    FRAME 'det.header' | pos=(0,0) | size=(1220x74) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,32.0,12.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME 'detail.back' | pos=(32,21) | size=(87x40) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,14.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'detail.back.icon' | pos=(14,14) | size=(12x12)
+          VECTOR 'detail.back.icon · path 1' | pos=(0,0) | size=(12x12) | fill=[SOLID #6e675c]
+        TEXT 'detail.back.label' | pos=(34,8) | size=(39x24) | fill=[SOLID #6e675c] | TEXT='Назад' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'det.header.right' | pos=(1146,20) | size=(42x42) | stack=HORIZONTAL spacing=12.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        FRAME 'det.bell' | pos=(0,0) | size=(42x42) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+          FRAME 'det.bell.icon' | pos=(13,13) | size=(16x16)
+            VECTOR 'det.bell.icon · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #6e675c]
+    FRAME 'det.content' | pos=(0,74) | size=(1220x528) | stack=HORIZONTAL spacing=24.0 padXY=(None,None,32.0,32.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      FRAME 'det.card' | pos=(32,12) | size=(1156x484) | radius=20.0 | fill=[SOLID #e9f3e8]
+        TEXT 'det.title' | pos=(28,42) | size=(1100x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Georgia/Bold sz=32.0 lh=24.0PIXELS align=LEFT
+        FRAME 'det.stars' | pos=(28,76) | size=(1100x16) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'det.star.1' | pos=(0,0) | size=(16x16)
+            VECTOR 'det.star.1 · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #e5a83b]
+          FRAME 'det.star.2' | pos=(19,0) | size=(16x16)
+            VECTOR 'det.star.2 · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #e5a83b]
+          FRAME 'det.star.3' | pos=(38,0) | size=(16x16)
+            VECTOR 'det.star.3 · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #e5a83b]
+          FRAME 'det.star.4' | pos=(57,0) | size=(16x16)
+            VECTOR 'det.star.4 · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #e5a83b]
+          FRAME 'det.star.5' | pos=(76,0) | size=(16x16)
+            VECTOR 'det.star.5 · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #dcd5c7]
+        FRAME 'det.temp' | pos=(28,104) | size=(1100x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'det.temp.icon' | pos=(0,5) | size=(14x14)
+            VECTOR 'det.temp.icon · path 1' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+          TEXT 'det.temp.value' | pos=(22,0) | size=(55x24) | fill=[SOLID #6e675c] | TEXT='75–80 °C' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'det.description' | pos=(28,144) | size=(1100x22) | fill=[SOLID #6e675c] | TEXT='Японский зелёный чай со свежим травянистым вкусом и лёгкой сладостью. Лучше всего раскрывается при коротких проливах и воде до 80 °C.' | font=Inter/Regular sz=14.0 lh=22.0PIXELS align=LEFT
+        ROUNDED_RECTANGLE 'det.divider' | pos=(28,186) | size=(1100x1) | fill=[SOLID #d9e5d4]
+        FRAME 'det.meta' | pos=(28,207) | size=(1100x120) | stack=GRID spacing=None padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=None/None
+          FRAME 'det.meta.type' | pos=(0,0) | size=(542x52) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+            TEXT 'det.meta.type.label' | pos=(0,0) | size=(542x24) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+            TEXT 'det.meta.type.value' | pos=(0,28) | size=(542x24) | fill=[SOLID #2c2824] | TEXT='Зелёный' | font=Inter/Medium sz=14.0 lh=24.0PIXELS align=LEFT
+          FRAME 'det.meta.region' | pos=(558,0) | size=(542x52) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+            TEXT 'det.meta.region.label' | pos=(0,0) | size=(542x24) | fill=[SOLID #a39b8e] | TEXT='Регион' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+            TEXT 'det.meta.region.value' | pos=(0,28) | size=(542x24) | fill=[SOLID #2c2824] | TEXT='Япония, Удзи' | font=Inter/Medium sz=14.0 lh=24.0PIXELS align=LEFT
+          FRAME 'det.meta.shop' | pos=(0,68) | size=(542x52) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+            TEXT 'det.meta.shop.label' | pos=(0,0) | size=(542x24) | fill=[SOLID #a39b8e] | TEXT='Магазин' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+            TEXT 'det.meta.shop.value' | pos=(0,28) | size=(542x24) | fill=[SOLID #2c2824] | TEXT='Чайная лавка «Восток»' | font=Inter/Medium sz=14.0 lh=24.0PIXELS align=LEFT
+          FRAME 'det.meta.amount' | pos=(558,68) | size=(542x52) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+            TEXT 'det.meta.amount.label' | pos=(0,0) | size=(542x24) | fill=[SOLID #a39b8e] | TEXT='Осталось' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+            TEXT 'det.meta.amount.value' | pos=(0,28) | size=(542x24) | fill=[SOLID #2c2824] | TEXT='35 г' | font=Inter/Medium sz=14.0 lh=24.0PIXELS align=LEFT
+        ROUNDED_RECTANGLE 'det.divider2' | pos=(28,347) | size=(1100x1) | fill=[SOLID #d9e5d4]
+        FRAME 'det.dates' | pos=(28,364) | size=(1100x24) | stack=HORIZONTAL spacing=24.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'det.dates.created' | pos=(0,0) | size=(161x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+            FRAME 'det.dates.created.icon' | pos=(0,6) | size=(13x13)
+              VECTOR 'det.dates.created.icon · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #a39b8e]
+            TEXT 'det.dates.created.text' | pos=(21,0) | size=(140x24) | fill=[SOLID #a39b8e] | TEXT='Добавлен 12 марта 2024' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+          FRAME 'det.dates.updated' | pos=(185,0) | size=(175x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+            FRAME 'det.dates.updated.icon' | pos=(0,6) | size=(13x13)
+              VECTOR 'det.dates.updated.icon · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #a39b8e]
+            TEXT 'det.dates.updated.text' | pos=(21,0) | size=(154x24) | fill=[SOLID #a39b8e] | TEXT='Обновлено 14 апреля 2024' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+        FRAME 'det.actions' | pos=(28,412) | size=(1100x44) | stack=HORIZONTAL spacing=12.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'det.addnote' | pos=(0,0) | size=(176x44) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,18.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #3f4a42]
+            FRAME 'det.addnote.icon' | pos=(18,16) | size=(12x12)
+              VECTOR 'det.addnote.icon · path 1' | pos=(0,0) | size=(12x12) | fill=[SOLID #ffffff]
+            TEXT 'det.addnote.label' | pos=(38,10) | size=(120x24) | fill=[SOLID #ffffff] | TEXT='Изменить карточку' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+          FRAME 'det.fav' | pos=(188,0) | size=(134x44) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,18.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+            FRAME 'det.fav.icon' | pos=(18,16) | size=(13x13)
+              VECTOR 'det.fav.icon · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #6e675c]
+            TEXT 'det.fav.label' | pos=(39,10) | size=(77x24) | fill=[SOLID #6e675c] | TEXT='В избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+  ROUNDED_RECTANGLE 'hit.det.teas' | pos=(16,76) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.det.favorites' | pos=(16,120) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.det.settings' | pos=(16,964) | size=(188x40) | fill=[SOLID #ffffff]
+--------------------------------------------------------------------------------
+FRAME 'screen.profile' | pos=(4560,80) | size=(1440x1024) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN | fill=[SOLID #f8f6f2]
+  INSTANCE 'Sidebar' | pos=(0,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+  FRAME 'main.prof' | pos=(220,0) | size=(1220x1024) | stack=VERTICAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=MIN/MIN
+    FRAME 'prof.header' | pos=(0,0) | size=(1220x74) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,32.0,12.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME 'profile.back' | pos=(32,21) | size=(87x40) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,14.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'profile.back.icon' | pos=(14,14) | size=(12x12)
+          VECTOR 'profile.back.icon · path 1' | pos=(0,0) | size=(12x12) | fill=[SOLID #6e675c]
+        TEXT 'profile.back.label' | pos=(34,8) | size=(39x24) | fill=[SOLID #6e675c] | TEXT='Назад' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'prof.header.right' | pos=(1146,20) | size=(42x42) | stack=HORIZONTAL spacing=12.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        FRAME 'prof.bell' | pos=(0,0) | size=(42x42) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=10.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+          FRAME 'prof.bell.icon' | pos=(13,13) | size=(16x16)
+            VECTOR 'prof.bell.icon · path 1' | pos=(0,0) | size=(16x16) | fill=[SOLID #6e675c]
+    FRAME 'prof.content' | pos=(0,74) | size=(640x581) | stack=VERTICAL spacing=16.0 padXY=(None,None,32.0,32.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+      FRAME 'prof.card' | pos=(32,12) | size=(576x338) | stack=VERTICAL spacing=14.0 padXY=(None,None,24.0,24.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'prof.head' | pos=(24,24) | size=(528x64) | stack=HORIZONTAL spacing=16.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'prof.avatar' | pos=(0,0) | size=(64x64) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=32.0 | fill=[SOLID #f3f0e9]
+            FRAME 'prof.avatar.icon' | pos=(19,19) | size=(26x26)
+              VECTOR 'prof.avatar.icon · path 1' | pos=(0,0) | size=(26x26) | fill=[SOLID #a39b8e]
+          FRAME 'prof.names' | pos=(80,6) | size=(131x52) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+            TEXT 'prof.name' | pos=(0,0) | size=(131x24) | fill=[SOLID #2c2824] | TEXT='Гордей' | font=Inter/Semi Bold sz=20.0 lh=24.0PIXELS align=LEFT
+            TEXT 'prof.email' | pos=(0,28) | size=(131x24) | fill=[SOLID #a39b8e] | TEXT='gordey@example.com' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        ROUNDED_RECTANGLE 'prof.div.1' | pos=(24,102) | size=(528x1) | fill=[SOLID #eeeae1]
+        FRAME 'prof.row.name' | pos=(24,117) | size=(528x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+          TEXT 'prof.row.name.label' | pos=(0,0) | size=(26x24) | fill=[SOLID #6e675c] | TEXT='Имя' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+          TEXT 'prof.row.name.value' | pos=(484,0) | size=(44x24) | fill=[SOLID #2c2824] | TEXT='Гордей' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+        ROUNDED_RECTANGLE 'prof.div.2' | pos=(24,155) | size=(528x1) | fill=[SOLID #eeeae1]
+        FRAME 'prof.row.email' | pos=(24,170) | size=(528x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+          TEXT 'prof.row.email.label' | pos=(0,0) | size=(33x24) | fill=[SOLID #6e675c] | TEXT='Email' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+          TEXT 'prof.row.email.value' | pos=(397,0) | size=(131x24) | fill=[SOLID #2c2824] | TEXT='gordey@example.com' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+        ROUNDED_RECTANGLE 'prof.div.3' | pos=(24,208) | size=(528x1) | fill=[SOLID #eeeae1]
+        FRAME 'prof.row.since' | pos=(24,223) | size=(528x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+          TEXT 'prof.row.since.label' | pos=(0,0) | size=(112x24) | fill=[SOLID #6e675c] | TEXT='Дата регистрации' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+          TEXT 'prof.row.since.value' | pos=(440,0) | size=(88x24) | fill=[SOLID #2c2824] | TEXT='12 марта 2024' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+        ROUNDED_RECTANGLE 'prof.div.4' | pos=(24,261) | size=(528x1) | fill=[SOLID #eeeae1]
+        FRAME 'prof.actions' | pos=(24,276) | size=(528x38) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'prof.edit' | pos=(0,0) | size=(142x38) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,16.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=9.0 | fill=[SOLID #f8f6f2] | stroke=[SOLID #e6e1d6] w=1.0
+            TEXT 'prof.edit.label' | pos=(16,7) | size=(110x24) | fill=[SOLID #6e675c] | TEXT='Изменить данные' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+          FRAME 'prof.password' | pos=(152,0) | size=(132x38) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,16.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=9.0 | fill=[SOLID #f8f6f2] | stroke=[SOLID #e6e1d6] w=1.0
+            TEXT 'prof.password.label' | pos=(16,7) | size=(100x24) | fill=[SOLID #6e675c] | TEXT='Сменить пароль' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'prof.prefs' | pos=(32,366) | size=(576x183) | stack=VERTICAL spacing=14.0 padXY=(None,None,24.0,24.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #ffffff] | stroke=[SOLID #e6e1d6] w=1.0
+        TEXT 'prof.prefs.title' | pos=(24,24) | size=(528x24) | fill=[SOLID #2c2824] | TEXT='Настройки' | font=Inter/Semi Bold sz=15.0 lh=24.0PIXELS align=LEFT
+        FRAME 'prof.lang' | pos=(24,62) | size=(528x36) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+          TEXT 'prof.lang.label' | pos=(0,6) | size=(33x24) | fill=[SOLID #6e675c] | TEXT='Язык' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+          FRAME 'prof.lang.select' | pos=(432,0) | size=(96x36) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=9.0 | fill=[SOLID #f8f6f2] | stroke=[SOLID #e6e1d6] w=1.0
+            TEXT 'prof.lang.select.value' | pos=(12,6) | size=(51x24) | fill=[SOLID #2c2824] | TEXT='Русский' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+            FRAME 'prof.lang.select.icon' | pos=(73,13) | size=(11x11)
+              VECTOR 'prof.lang.select.icon · path 1' | pos=(0,0) | size=(11x11) | fill=[SOLID #a39b8e]
+        ROUNDED_RECTANGLE 'prof.prefs.div' | pos=(24,112) | size=(528x1) | fill=[SOLID #eeeae1]
+        FRAME 'prof.theme' | pos=(24,127) | size=(528x32) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+          TEXT 'prof.theme.label' | pos=(0,4) | size=(32x24) | fill=[SOLID #6e675c] | TEXT='Тема' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+          FRAME 'prof.theme.seg' | pos=(240,0) | size=(288x32) | stack=HORIZONTAL spacing=2.0 padXY=(None,None,3.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=9.0 | fill=[SOLID #f8f6f2] | stroke=[SOLID #e6e1d6] w=1.0
+            FRAME 'prof.theme.light' | pos=(3,3) | size=(90x26) | stack=HORIZONTAL spacing=6.0 padXY=(None,None,12.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=6.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c9c2b4] w=1.0
+              FRAME 'prof.theme.light.icon' | pos=(12,8) | size=(11x11)
+                VECTOR 'prof.theme.light.icon · path 1' | pos=(0,0) | size=(11x11) | fill=[SOLID #2c2824]
+              TEXT 'prof.theme.light.text' | pos=(29,1) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Светлая' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+            FRAME 'prof.theme.dark' | pos=(95,3) | size=(84x26) | stack=HORIZONTAL spacing=6.0 padXY=(None,None,12.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=6.0
+              FRAME 'prof.theme.dark.icon' | pos=(12,8) | size=(11x11)
+                VECTOR 'prof.theme.dark.icon · path 1' | pos=(0,0) | size=(11x11) | fill=[SOLID #6e675c]
+              TEXT 'prof.theme.dark.text' | pos=(29,1) | size=(43x24) | fill=[SOLID #6e675c] | TEXT='Тёмная' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+            FRAME 'prof.theme.system' | pos=(181,3) | size=(104x26) | stack=HORIZONTAL spacing=6.0 padXY=(None,None,12.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/CENTER | radius=6.0
+              FRAME 'prof.theme.system.icon' | pos=(12,8) | size=(11x11)
+                VECTOR 'prof.theme.system.icon · path 1' | pos=(0,0) | size=(11x11) | fill=[SOLID #6e675c]
+              TEXT 'prof.theme.system.text' | pos=(29,1) | size=(63x24) | fill=[SOLID #6e675c] | TEXT='Системная' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+  ROUNDED_RECTANGLE 'hit.prof.teas' | pos=(16,76) | size=(188x40) | fill=[SOLID #ffffff]
+  ROUNDED_RECTANGLE 'hit.prof.favorites' | pos=(16,120) | size=(188x40) | fill=[SOLID #ffffff]
+--------------------------------------------------------------------------------
+====================================================================================================
+CANVAS: KUI Components
+====================================================================================================
+SYMBOL 'Tea Card' | pos=(0,0) | size=(332x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f3e8]
+  FRAME '@kui-component/tea-card/0/card.head' | pos=(18,18) | size=(296x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+    TEXT '@kui-component/tea-card/0/card.title' | pos=(0,0) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Inter/Semi Bold sz=16.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/tea-card/0/card.menu' | pos=(281,5) | size=(15x15)
+      VECTOR '@kui-component/tea-card/0/card.menu · path 1' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+  FRAME '@kui-component/tea-card/0/card.tagrow' | pos=(18,54) | size=(296x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+    FRAME '@kui-component/tea-card/0/card.tag' | pos=(0,0) | size=(71x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,10.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN | radius=7.0 | fill=[SOLID #d9ebd5]
+      TEXT '@kui-component/tea-card/0/card.tag.label' | pos=(10,3) | size=(51x24) | fill=[SOLID #3e6b45] | TEXT='Зелёный' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+  FRAME '@kui-component/tea-card/0/card.stars' | pos=(18,96) | size=(296x13) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+    FRAME '@kui-component/tea-card/0/card.star.1' | pos=(0,0) | size=(13x13)
+      VECTOR '@kui-component/tea-card/0/card.star.1 · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+    FRAME '@kui-component/tea-card/0/card.star.2' | pos=(16,0) | size=(13x13)
+      VECTOR '@kui-component/tea-card/0/card.star.2 · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+    FRAME '@kui-component/tea-card/0/card.star.3' | pos=(32,0) | size=(13x13)
+      VECTOR '@kui-component/tea-card/0/card.star.3 · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+    FRAME '@kui-component/tea-card/0/card.star.4' | pos=(48,0) | size=(13x13)
+      VECTOR '@kui-component/tea-card/0/card.star.4 · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+    FRAME '@kui-component/tea-card/0/card.star.5' | pos=(64,0) | size=(13x13)
+      VECTOR '@kui-component/tea-card/0/card.star.5 · path 1' | pos=(0,0) | size=(13x13) | fill=[SOLID #dcd5c7]
+  FRAME '@kui-component/tea-card/0/card.vesselrow' | pos=(18,121) | size=(296x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+    FRAME '@kui-component/tea-card/0/card.vessel.icon' | pos=(0,5) | size=(14x14)
+      VECTOR '@kui-component/tea-card/0/card.vessel.icon · path 1' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+    TEXT '@kui-component/tea-card/0/card.vessel' | pos=(22,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+  TEXT '@kui-component/tea-card/0/card.description' | pos=(18,157) | size=(296x19) | fill=[SOLID #6e675c] | TEXT='Свежий, травянистый вкус с лёгкой сладостью.' | font=Inter/Regular sz=13.0 lh=19.0PIXELS align=LEFT
+--------------------------------------------------------------------------------
+FRAME 'Tea Card'
+  SYMBOL 'teaType=red' | pos=(480,0) | size=(332x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f9ecea]
+    FRAME 'teaType=red' | pos=(18,18) | size=(296x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      TEXT 'teaType=red' | pos=(0,0) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Inter/Semi Bold sz=16.0 lh=24.0PIXELS align=LEFT
+      FRAME 'teaType=red' | pos=(281,5) | size=(15x15)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+    FRAME 'teaType=red' | pos=(18,54) | size=(296x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      FRAME 'teaType=red' | pos=(0,0) | size=(71x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,10.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN | radius=7.0 | fill=[SOLID #f5dad6]
+        TEXT 'teaType=red' | pos=(10,3) | size=(51x24) | fill=[SOLID #a34b3f] | TEXT='Зелёный' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'teaType=red' | pos=(18,96) | size=(296x13) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=red' | pos=(0,0) | size=(13x13)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=red' | pos=(16,0) | size=(13x13)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=red' | pos=(32,0) | size=(13x13)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=red' | pos=(48,0) | size=(13x13)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=red' | pos=(64,0) | size=(13x13)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(13x13) | fill=[SOLID #dcd5c7]
+    FRAME 'teaType=red' | pos=(18,121) | size=(296x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=red' | pos=(0,5) | size=(14x14)
+        VECTOR 'teaType=red' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+      TEXT 'teaType=red' | pos=(22,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    TEXT 'teaType=red' | pos=(18,157) | size=(296x19) | fill=[SOLID #6e675c] | TEXT='Свежий, травянистый вкус с лёгкой сладостью.' | font=Inter/Regular sz=13.0 lh=19.0PIXELS align=LEFT
+  SYMBOL 'teaType=white' | pos=(960,0) | size=(332x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f7f1e4]
+    FRAME 'teaType=white' | pos=(18,18) | size=(296x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      TEXT 'teaType=white' | pos=(0,0) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Inter/Semi Bold sz=16.0 lh=24.0PIXELS align=LEFT
+      FRAME 'teaType=white' | pos=(281,5) | size=(15x15)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+    FRAME 'teaType=white' | pos=(18,54) | size=(296x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      FRAME 'teaType=white' | pos=(0,0) | size=(71x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,10.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN | radius=7.0 | fill=[SOLID #f0e4c9]
+        TEXT 'teaType=white' | pos=(10,3) | size=(51x24) | fill=[SOLID #8a6d3b] | TEXT='Зелёный' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'teaType=white' | pos=(18,96) | size=(296x13) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=white' | pos=(0,0) | size=(13x13)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=white' | pos=(16,0) | size=(13x13)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=white' | pos=(32,0) | size=(13x13)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=white' | pos=(48,0) | size=(13x13)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=white' | pos=(64,0) | size=(13x13)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(13x13) | fill=[SOLID #dcd5c7]
+    FRAME 'teaType=white' | pos=(18,121) | size=(296x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=white' | pos=(0,5) | size=(14x14)
+        VECTOR 'teaType=white' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+      TEXT 'teaType=white' | pos=(22,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    TEXT 'teaType=white' | pos=(18,157) | size=(296x19) | fill=[SOLID #6e675c] | TEXT='Свежий, травянистый вкус с лёгкой сладостью.' | font=Inter/Regular sz=13.0 lh=19.0PIXELS align=LEFT
+  SYMBOL 'teaType=oolong' | pos=(1440,0) | size=(332x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #e9f1f6]
+    FRAME 'teaType=oolong' | pos=(18,18) | size=(296x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      TEXT 'teaType=oolong' | pos=(0,0) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Inter/Semi Bold sz=16.0 lh=24.0PIXELS align=LEFT
+      FRAME 'teaType=oolong' | pos=(281,5) | size=(15x15)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+    FRAME 'teaType=oolong' | pos=(18,54) | size=(296x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      FRAME 'teaType=oolong' | pos=(0,0) | size=(71x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,10.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN | radius=7.0 | fill=[SOLID #d8e7f1]
+        TEXT 'teaType=oolong' | pos=(10,3) | size=(51x24) | fill=[SOLID #3d6b8a] | TEXT='Зелёный' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'teaType=oolong' | pos=(18,96) | size=(296x13) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=oolong' | pos=(0,0) | size=(13x13)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=oolong' | pos=(16,0) | size=(13x13)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=oolong' | pos=(32,0) | size=(13x13)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=oolong' | pos=(48,0) | size=(13x13)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=oolong' | pos=(64,0) | size=(13x13)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(13x13) | fill=[SOLID #dcd5c7]
+    FRAME 'teaType=oolong' | pos=(18,121) | size=(296x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=oolong' | pos=(0,5) | size=(14x14)
+        VECTOR 'teaType=oolong' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+      TEXT 'teaType=oolong' | pos=(22,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    TEXT 'teaType=oolong' | pos=(18,157) | size=(296x19) | fill=[SOLID #6e675c] | TEXT='Свежий, травянистый вкус с лёгкой сладостью.' | font=Inter/Regular sz=13.0 lh=19.0PIXELS align=LEFT
+  SYMBOL 'teaType=puer' | pos=(1920,0) | size=(332x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f4ede1]
+    FRAME 'teaType=puer' | pos=(18,18) | size=(296x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      TEXT 'teaType=puer' | pos=(0,0) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Inter/Semi Bold sz=16.0 lh=24.0PIXELS align=LEFT
+      FRAME 'teaType=puer' | pos=(281,5) | size=(15x15)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+    FRAME 'teaType=puer' | pos=(18,54) | size=(296x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      FRAME 'teaType=puer' | pos=(0,0) | size=(71x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,10.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN | radius=7.0 | fill=[SOLID #eadfc8]
+        TEXT 'teaType=puer' | pos=(10,3) | size=(51x24) | fill=[SOLID #7a5c38] | TEXT='Зелёный' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'teaType=puer' | pos=(18,96) | size=(296x13) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=puer' | pos=(0,0) | size=(13x13)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=puer' | pos=(16,0) | size=(13x13)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=puer' | pos=(32,0) | size=(13x13)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=puer' | pos=(48,0) | size=(13x13)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=puer' | pos=(64,0) | size=(13x13)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(13x13) | fill=[SOLID #dcd5c7]
+    FRAME 'teaType=puer' | pos=(18,121) | size=(296x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=puer' | pos=(0,5) | size=(14x14)
+        VECTOR 'teaType=puer' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+      TEXT 'teaType=puer' | pos=(22,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    TEXT 'teaType=puer' | pos=(18,157) | size=(296x19) | fill=[SOLID #6e675c] | TEXT='Свежий, травянистый вкус с лёгкой сладостью.' | font=Inter/Regular sz=13.0 lh=19.0PIXELS align=LEFT
+  SYMBOL 'teaType=herbal' | pos=(2400,0) | size=(332x194) | stack=VERTICAL spacing=12.0 padXY=(None,None,18.0,18.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN | radius=16.0 | fill=[SOLID #f0edf7]
+    FRAME 'teaType=herbal' | pos=(18,18) | size=(296x24) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      TEXT 'teaType=herbal' | pos=(0,0) | size=(49x24) | fill=[SOLID #2c2824] | TEXT='Сенча' | font=Inter/Semi Bold sz=16.0 lh=24.0PIXELS align=LEFT
+      FRAME 'teaType=herbal' | pos=(281,5) | size=(15x15)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+    FRAME 'teaType=herbal' | pos=(18,54) | size=(296x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN
+      FRAME 'teaType=herbal' | pos=(0,0) | size=(71x30) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,10.0,3.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/MIN | radius=7.0 | fill=[SOLID #e2dbf1]
+        TEXT 'teaType=herbal' | pos=(10,3) | size=(51x24) | fill=[SOLID #6a5a9e] | TEXT='Зелёный' | font=Inter/Medium sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'teaType=herbal' | pos=(18,96) | size=(296x13) | stack=HORIZONTAL spacing=3.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=herbal' | pos=(0,0) | size=(13x13)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=herbal' | pos=(16,0) | size=(13x13)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=herbal' | pos=(32,0) | size=(13x13)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=herbal' | pos=(48,0) | size=(13x13)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(13x13) | fill=[SOLID #e5a83b]
+      FRAME 'teaType=herbal' | pos=(64,0) | size=(13x13)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(13x13) | fill=[SOLID #dcd5c7]
+    FRAME 'teaType=herbal' | pos=(18,121) | size=(296x24) | stack=HORIZONTAL spacing=8.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'teaType=herbal' | pos=(0,5) | size=(14x14)
+        VECTOR 'teaType=herbal' | pos=(0,0) | size=(14x14) | fill=[SOLID #a39b8e]
+      TEXT 'teaType=herbal' | pos=(22,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+    TEXT 'teaType=herbal' | pos=(18,157) | size=(296x19) | fill=[SOLID #6e675c] | TEXT='Свежий, травянистый вкус с лёгкой сладостью.' | font=Inter/Regular sz=13.0 lh=19.0PIXELS align=LEFT
+--------------------------------------------------------------------------------
+SYMBOL 'Sidebar' | pos=(2880,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+  FRAME '@kui-component/sidebar/0/sb.logo' | pos=(16,24) | size=(188x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+    FRAME '@kui-component/sidebar/0/sb.logo.icon' | pos=(0,2) | size=(20x20)
+      VECTOR '@kui-component/sidebar/0/sb.logo.icon · path 1' | pos=(0,0) | size=(20x20) | fill=[SOLID #3f4a42]
+    TEXT '@kui-component/sidebar/0/sb.logo.text' | pos=(30,0) | size=(84x24) | fill=[SOLID #2c2824] | TEXT='Tea App' | font=Georgia/Bold sz=20.0 lh=24.0PIXELS align=LEFT
+  FRAME '@kui-component/sidebar/0/sb.nav' | pos=(16,76) | size=(188x84) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+    FRAME '@kui-component/sidebar/0/sb.nav.teas' | pos=(0,0) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME '@kui-component/sidebar/0/sb.nav.teas.icon' | pos=(12,13) | size=(15x15)
+        VECTOR '@kui-component/sidebar/0/sb.nav.teas.icon · path 1' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+      TEXT '@kui-component/sidebar/0/sb.nav.teas.label' | pos=(37,8) | size=(24x24) | fill=[SOLID #6e675c] | TEXT='Чаи' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.nav.favorites' | pos=(0,44) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME '@kui-component/sidebar/0/sb.nav.favorites.icon' | pos=(12,13) | size=(15x15)
+        VECTOR '@kui-component/sidebar/0/sb.nav.favorites.icon · path 1' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+      TEXT '@kui-component/sidebar/0/sb.nav.favorites.label' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+  ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.div.1' | pos=(16,180) | size=(188x1) | fill=[SOLID #e6e1d6]
+  FRAME '@kui-component/sidebar/0/sb.type' | pos=(16,201) | size=(188x302)
+    TEXT '@kui-component/sidebar/0/sb.type.caption' | pos=(0,0) | size=(188x24) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.all' | pos=(0,30) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.all.left' | pos=(0,5) | size=(83x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        FRAME '@kui-component/sidebar/0/sb.type.all.checkbox' | pos=(0,4) | size=(16x16) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=4.0 | fill=[SOLID #3f4a42]
+          FRAME '@kui-component/sidebar/0/sb.type.all.check' | pos=(3,3) | size=(10x10)
+            VECTOR '@kui-component/sidebar/0/sb.type.all.check · path 1' | pos=(0,0) | size=(10x10) | fill=[SOLID #ffffff]
+        TEXT '@kui-component/sidebar/0/sb.type.all.label' | pos=(26,0) | size=(57x24) | fill=[SOLID #2c2824] | TEXT='Все типы' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.all.count' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.green' | pos=(0,64) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.green.left' | pos=(0,5) | size=(81x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.green.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.green.label' | pos=(26,0) | size=(55x24) | fill=[SOLID #6e675c] | TEXT='Зелёный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.green.count' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='12' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.white' | pos=(0,98) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.white.left' | pos=(0,5) | size=(67x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.white.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.white.label' | pos=(26,0) | size=(41x24) | fill=[SOLID #6e675c] | TEXT='Белый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.white.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='6' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.yellow' | pos=(0,132) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.yellow.left' | pos=(0,5) | size=(78x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.yellow.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.yellow.label' | pos=(26,0) | size=(52x24) | fill=[SOLID #6e675c] | TEXT='Жёлтый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.yellow.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.oolong' | pos=(0,166) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.oolong.left' | pos=(0,5) | size=(56x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.oolong.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.oolong.label' | pos=(26,0) | size=(30x24) | fill=[SOLID #6e675c] | TEXT='Улун' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.oolong.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='8' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.red' | pos=(0,200) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.red.left' | pos=(0,5) | size=(80x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.red.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.red.label' | pos=(26,0) | size=(54x24) | fill=[SOLID #6e675c] | TEXT='Красный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.red.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.puer' | pos=(0,234) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.puer.left' | pos=(0,5) | size=(56x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.puer.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.puer.label' | pos=(26,0) | size=(30x24) | fill=[SOLID #6e675c] | TEXT='Пуэр' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.puer.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='7' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.type.herbal' | pos=(0,268) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.type.herbal.left' | pos=(0,5) | size=(85x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.type.herbal.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.type.herbal.label' | pos=(26,0) | size=(59x24) | fill=[SOLID #6e675c] | TEXT='Травяной' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.type.herbal.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+  ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.div.2' | pos=(16,523) | size=(188x1) | fill=[SOLID #e6e1d6]
+  FRAME '@kui-component/sidebar/0/sb.vessel' | pos=(16,544) | size=(188x200)
+    TEXT '@kui-component/sidebar/0/sb.vessel.caption' | pos=(0,0) | size=(188x24) | fill=[SOLID #a39b8e] | TEXT='Посуда' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.vessel.gaiwan' | pos=(0,30) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.vessel.gaiwan.left' | pos=(0,5) | size=(76x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.vessel.gaiwan.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.vessel.gaiwan.label' | pos=(26,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.vessel.gaiwan.count' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='18' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.vessel.teapot' | pos=(0,64) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.vessel.teapot.left' | pos=(0,5) | size=(72x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.vessel.teapot.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.vessel.teapot.label' | pos=(26,0) | size=(46x24) | fill=[SOLID #6e675c] | TEXT='Чайник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.vessel.teapot.count' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='16' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.vessel.brewer' | pos=(0,98) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.vessel.brewer.left' | pos=(0,5) | size=(86x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.vessel.brewer.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.vessel.brewer.label' | pos=(26,0) | size=(60x24) | fill=[SOLID #6e675c] | TEXT='Заварник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.vessel.brewer.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.vessel.cup' | pos=(0,132) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.vessel.cup.left' | pos=(0,5) | size=(67x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.vessel.cup.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.vessel.cup.label' | pos=(26,0) | size=(41x24) | fill=[SOLID #6e675c] | TEXT='Чашка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.vessel.cup.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='4' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME '@kui-component/sidebar/0/sb.vessel.other' | pos=(0,166) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+      FRAME '@kui-component/sidebar/0/sb.vessel.other.left' | pos=(0,5) | size=(69x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+        ROUNDED_RECTANGLE '@kui-component/sidebar/0/sb.vessel.other.checkbox' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+        TEXT '@kui-component/sidebar/0/sb.vessel.other.label' | pos=(26,0) | size=(43x24) | fill=[SOLID #6e675c] | TEXT='Другое' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+      TEXT '@kui-component/sidebar/0/sb.vessel.other.count' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='1' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+  FRAME '@kui-component/sidebar/0/sb.spacer' | pos=(16,744) | size=(188x220)
+  FRAME '@kui-component/sidebar/0/sb.settings' | pos=(16,964) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+    FRAME '@kui-component/sidebar/0/sb.settings.icon' | pos=(12,13) | size=(15x15)
+      VECTOR '@kui-component/sidebar/0/sb.settings.icon · path 1' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+    TEXT '@kui-component/sidebar/0/sb.settings.label' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Настройки' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+--------------------------------------------------------------------------------
+FRAME 'Sidebar'
+  SYMBOL 'simple=true' | pos=(3360,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+    FRAME 'simple=true' | pos=(16,24) | size=(188x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'simple=true' | pos=(0,2) | size=(20x20)
+        VECTOR 'simple=true' | pos=(0,0) | size=(20x20) | fill=[SOLID #3f4a42]
+      TEXT 'simple=true' | pos=(30,0) | size=(84x24) | fill=[SOLID #2c2824] | TEXT='Tea App' | font=Georgia/Bold sz=20.0 lh=24.0PIXELS align=LEFT
+    FRAME 'simple=true' | pos=(16,76) | size=(188x84) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+      FRAME 'simple=true' | pos=(0,0) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+        FRAME 'simple=true' | pos=(12,13) | size=(15x15)
+          VECTOR 'simple=true' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'simple=true' | pos=(37,8) | size=(24x24) | fill=[SOLID #6e675c] | TEXT='Чаи' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,44) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+        FRAME 'simple=true' | pos=(12,13) | size=(15x15)
+          VECTOR 'simple=true' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'simple=true' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #e6e1d6]
+    FRAME 'simple=true' | pos=(0,0) | size=(0x0)
+      TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=4.0 | fill=[SOLID #3f4a42]
+            FRAME 'simple=true' | pos=(0,0) | size=(0x0)
+              VECTOR 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #ffffff]
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #2c2824] | TEXT='Все типы' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Зелёный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='12' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Белый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='6' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Жёлтый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Улун' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='8' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Красный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Пуэр' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='7' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Травяной' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #e6e1d6]
+    FRAME 'simple=true' | pos=(0,0) | size=(0x0)
+      TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='Посуда' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='18' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Чайник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='16' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Заварник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Чашка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='4' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Другое' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='1' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'simple=true' | pos=(16,160) | size=(188x844)
+    FRAME 'simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME 'simple=true' | pos=(0,0) | size=(0x0)
+        VECTOR 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e]
+      TEXT 'simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Настройки' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+  SYMBOL 'active=teas' | pos=(3840,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+    FRAME 'active=teas' | pos=(16,24) | size=(188x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'active=teas' | pos=(0,2) | size=(20x20)
+        VECTOR 'active=teas' | pos=(0,0) | size=(20x20) | fill=[SOLID #3f4a42]
+      TEXT 'active=teas' | pos=(30,0) | size=(84x24) | fill=[SOLID #2c2824] | TEXT='Tea App' | font=Georgia/Bold sz=20.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=teas' | pos=(16,76) | size=(188x84) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+      FRAME 'active=teas' | pos=(0,0) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #fcfbf9] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'active=teas' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=teas' | pos=(0,0) | size=(15x15) | fill=[SOLID #3f4a42]
+        TEXT 'active=teas' | pos=(37,8) | size=(24x24) | fill=[SOLID #2c2824] | TEXT='Чаи' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,44) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+        FRAME 'active=teas' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=teas' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'active=teas' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=teas' | pos=(16,180) | size=(188x1) | fill=[SOLID #e6e1d6]
+    FRAME 'active=teas' | pos=(16,201) | size=(188x302)
+      TEXT 'active=teas' | pos=(0,0) | size=(188x24) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,30) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(83x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'active=teas' | pos=(0,4) | size=(16x16) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=4.0 | fill=[SOLID #3f4a42]
+            FRAME 'active=teas' | pos=(3,3) | size=(10x10)
+              VECTOR 'active=teas' | pos=(0,0) | size=(10x10) | fill=[SOLID #ffffff]
+          TEXT 'active=teas' | pos=(26,0) | size=(57x24) | fill=[SOLID #2c2824] | TEXT='Все типы' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,64) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(81x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(55x24) | fill=[SOLID #6e675c] | TEXT='Зелёный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='12' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,98) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(67x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(41x24) | fill=[SOLID #6e675c] | TEXT='Белый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='6' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,132) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(78x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(52x24) | fill=[SOLID #6e675c] | TEXT='Жёлтый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,166) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(56x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(30x24) | fill=[SOLID #6e675c] | TEXT='Улун' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='8' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,200) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(80x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(54x24) | fill=[SOLID #6e675c] | TEXT='Красный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,234) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(56x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(30x24) | fill=[SOLID #6e675c] | TEXT='Пуэр' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='7' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,268) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(85x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(59x24) | fill=[SOLID #6e675c] | TEXT='Травяной' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=teas' | pos=(16,523) | size=(188x1) | fill=[SOLID #e6e1d6]
+    FRAME 'active=teas' | pos=(16,544) | size=(188x200)
+      TEXT 'active=teas' | pos=(0,0) | size=(188x24) | fill=[SOLID #a39b8e] | TEXT='Посуда' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,30) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(76x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='18' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,64) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(72x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(46x24) | fill=[SOLID #6e675c] | TEXT='Чайник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='16' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,98) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(86x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(60x24) | fill=[SOLID #6e675c] | TEXT='Заварник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,132) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(67x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(41x24) | fill=[SOLID #6e675c] | TEXT='Чашка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='4' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas' | pos=(0,166) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas' | pos=(0,5) | size=(69x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas' | pos=(26,0) | size=(43x24) | fill=[SOLID #6e675c] | TEXT='Другое' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='1' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=teas' | pos=(16,744) | size=(188x220)
+    FRAME 'active=teas' | pos=(16,964) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME 'active=teas' | pos=(12,13) | size=(15x15)
+        VECTOR 'active=teas' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+      TEXT 'active=teas' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Настройки' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+  SYMBOL 'active=teas, simple=true' | pos=(4320,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+    FRAME 'active=teas, simple=true' | pos=(16,24) | size=(188x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'active=teas, simple=true' | pos=(0,2) | size=(20x20)
+        VECTOR 'active=teas, simple=true' | pos=(0,0) | size=(20x20) | fill=[SOLID #3f4a42]
+      TEXT 'active=teas, simple=true' | pos=(30,0) | size=(84x24) | fill=[SOLID #2c2824] | TEXT='Tea App' | font=Georgia/Bold sz=20.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=teas, simple=true' | pos=(16,76) | size=(188x84) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #fcfbf9] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'active=teas, simple=true' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=teas, simple=true' | pos=(0,0) | size=(15x15) | fill=[SOLID #3f4a42]
+        TEXT 'active=teas, simple=true' | pos=(37,8) | size=(24x24) | fill=[SOLID #2c2824] | TEXT='Чаи' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,44) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+        FRAME 'active=teas, simple=true' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=teas, simple=true' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'active=teas, simple=true' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #e6e1d6]
+    FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0)
+      TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=4.0 | fill=[SOLID #3f4a42]
+            FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0)
+              VECTOR 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #ffffff]
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #2c2824] | TEXT='Все типы' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Зелёный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='12' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Белый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='6' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Жёлтый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Улун' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='8' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Красный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Пуэр' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='7' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Травяной' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #e6e1d6]
+    FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0)
+      TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='Посуда' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='18' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Чайник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='16' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Заварник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Чашка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='4' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Другое' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='1' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=teas, simple=true' | pos=(16,160) | size=(188x844)
+    FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME 'active=teas, simple=true' | pos=(0,0) | size=(0x0)
+        VECTOR 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e]
+      TEXT 'active=teas, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Настройки' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+  SYMBOL 'active=favorites' | pos=(4800,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+    FRAME 'active=favorites' | pos=(16,24) | size=(188x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'active=favorites' | pos=(0,2) | size=(20x20)
+        VECTOR 'active=favorites' | pos=(0,0) | size=(20x20) | fill=[SOLID #3f4a42]
+      TEXT 'active=favorites' | pos=(30,0) | size=(84x24) | fill=[SOLID #2c2824] | TEXT='Tea App' | font=Georgia/Bold sz=20.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=favorites' | pos=(16,76) | size=(188x84) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+      FRAME 'active=favorites' | pos=(0,0) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+        FRAME 'active=favorites' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=favorites' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'active=favorites' | pos=(37,8) | size=(24x24) | fill=[SOLID #6e675c] | TEXT='Чаи' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,44) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #fcfbf9] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'active=favorites' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=favorites' | pos=(0,0) | size=(15x15) | fill=[SOLID #3f4a42]
+        TEXT 'active=favorites' | pos=(37,8) | size=(67x24) | fill=[SOLID #2c2824] | TEXT='Избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=favorites' | pos=(16,180) | size=(188x1) | fill=[SOLID #e6e1d6]
+    FRAME 'active=favorites' | pos=(16,201) | size=(188x302)
+      TEXT 'active=favorites' | pos=(0,0) | size=(188x24) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,30) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(83x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'active=favorites' | pos=(0,4) | size=(16x16) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=4.0 | fill=[SOLID #3f4a42]
+            FRAME 'active=favorites' | pos=(3,3) | size=(10x10)
+              VECTOR 'active=favorites' | pos=(0,0) | size=(10x10) | fill=[SOLID #ffffff]
+          TEXT 'active=favorites' | pos=(26,0) | size=(57x24) | fill=[SOLID #2c2824] | TEXT='Все типы' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,64) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(81x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(55x24) | fill=[SOLID #6e675c] | TEXT='Зелёный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='12' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,98) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(67x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(41x24) | fill=[SOLID #6e675c] | TEXT='Белый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='6' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,132) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(78x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(52x24) | fill=[SOLID #6e675c] | TEXT='Жёлтый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,166) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(56x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(30x24) | fill=[SOLID #6e675c] | TEXT='Улун' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='8' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,200) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(80x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(54x24) | fill=[SOLID #6e675c] | TEXT='Красный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,234) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(56x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(30x24) | fill=[SOLID #6e675c] | TEXT='Пуэр' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='7' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,268) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(85x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(59x24) | fill=[SOLID #6e675c] | TEXT='Травяной' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=favorites' | pos=(16,523) | size=(188x1) | fill=[SOLID #e6e1d6]
+    FRAME 'active=favorites' | pos=(16,544) | size=(188x200)
+      TEXT 'active=favorites' | pos=(0,0) | size=(188x24) | fill=[SOLID #a39b8e] | TEXT='Посуда' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,30) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(76x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(50x24) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='18' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,64) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(72x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(46x24) | fill=[SOLID #6e675c] | TEXT='Чайник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(174,5) | size=(14x24) | fill=[SOLID #a39b8e] | TEXT='16' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,98) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(86x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(60x24) | fill=[SOLID #6e675c] | TEXT='Заварник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,132) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(67x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(41x24) | fill=[SOLID #6e675c] | TEXT='Чашка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='4' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites' | pos=(0,166) | size=(188x34) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites' | pos=(0,5) | size=(69x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites' | pos=(0,4) | size=(16x16) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites' | pos=(26,0) | size=(43x24) | fill=[SOLID #6e675c] | TEXT='Другое' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites' | pos=(181,5) | size=(7x24) | fill=[SOLID #a39b8e] | TEXT='1' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=favorites' | pos=(16,744) | size=(188x220)
+    FRAME 'active=favorites' | pos=(16,964) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME 'active=favorites' | pos=(12,13) | size=(15x15)
+        VECTOR 'active=favorites' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+      TEXT 'active=favorites' | pos=(37,8) | size=(67x24) | fill=[SOLID #6e675c] | TEXT='Настройки' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+  SYMBOL 'active=favorites, simple=true' | pos=(5280,0) | size=(220x1024) | fill=[SOLID #f3f0e9]
+    FRAME 'active=favorites, simple=true' | pos=(16,24) | size=(188x24) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+      FRAME 'active=favorites, simple=true' | pos=(0,2) | size=(20x20)
+        VECTOR 'active=favorites, simple=true' | pos=(0,0) | size=(20x20) | fill=[SOLID #3f4a42]
+      TEXT 'active=favorites, simple=true' | pos=(30,0) | size=(84x24) | fill=[SOLID #2c2824] | TEXT='Tea App' | font=Georgia/Bold sz=20.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=favorites, simple=true' | pos=(16,76) | size=(188x84) | stack=VERTICAL spacing=4.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/FIXED align=MIN/MIN
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+        FRAME 'active=favorites, simple=true' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=favorites, simple=true' | pos=(0,0) | size=(15x15) | fill=[SOLID #a39b8e]
+        TEXT 'active=favorites, simple=true' | pos=(37,8) | size=(24x24) | fill=[SOLID #6e675c] | TEXT='Чаи' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,44) | size=(188x40) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0 | fill=[SOLID #fcfbf9] | stroke=[SOLID #e6e1d6] w=1.0
+        FRAME 'active=favorites, simple=true' | pos=(12,13) | size=(15x15)
+          VECTOR 'active=favorites, simple=true' | pos=(0,0) | size=(15x15) | fill=[SOLID #3f4a42]
+        TEXT 'active=favorites, simple=true' | pos=(37,8) | size=(67x24) | fill=[SOLID #2c2824] | TEXT='Избранное' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #e6e1d6]
+    FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0)
+      TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='Тип чая' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,0.0) sizing=FIXED/FIXED align=CENTER/CENTER | radius=4.0 | fill=[SOLID #3f4a42]
+            FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0)
+              VECTOR 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #ffffff]
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #2c2824] | TEXT='Все типы' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='48' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Зелёный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='12' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Белый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='6' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Жёлтый' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Улун' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='8' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Красный' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Пуэр' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='7' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Травяной' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='3' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #e6e1d6]
+    FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0)
+      TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='Посуда' | font=Inter/Semi Bold sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Гайвань' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='18' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Чайник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='16' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Заварник' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='9' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Чашка' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='4' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=0.0 padXY=(None,None,0.0,5.0) sizing=FIXED/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=SPACE_BETWEEN/CENTER
+        FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,0.0,0.0) sizing=RESIZE_TO_FIT_WITH_IMPLICIT_SIZE/RESIZE_TO_FIT_WITH_IMPLICIT_SIZE align=MIN/CENTER
+          ROUNDED_RECTANGLE 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | radius=4.0 | fill=[SOLID #ffffff] | stroke=[SOLID #c6bfb1] w=1.5
+          TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Другое' | font=Inter/Regular sz=13.0 lh=24.0PIXELS align=LEFT
+        TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e] | TEXT='1' | font=Inter/Regular sz=12.0 lh=24.0PIXELS align=LEFT
+    FRAME 'active=favorites, simple=true' | pos=(16,160) | size=(188x844)
+    FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | stack=HORIZONTAL spacing=10.0 padXY=(None,None,12.0,0.0) sizing=FIXED/FIXED align=MIN/CENTER | radius=10.0
+      FRAME 'active=favorites, simple=true' | pos=(0,0) | size=(0x0)
+        VECTOR 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #a39b8e]
+      TEXT 'active=favorites, simple=true' | pos=(0,0) | size=(0x0) | fill=[SOLID #6e675c] | TEXT='Настройки' | font=Inter/Medium sz=13.0 lh=24.0PIXELS align=LEFT
+--------------------------------------------------------------------------------

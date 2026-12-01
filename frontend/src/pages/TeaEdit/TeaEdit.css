@@ -1,0 +1,216 @@
+.edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 21px 32px 13px;
+}
+
+.edit-cancel-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+.edit-content {
+  padding: 12px 32px 32px;
+}
+
+.edit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-panel);
+}
+
+.edit-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.edit-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--text-muted);
+}
+
+.edit-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin-top: 24px;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.edit-label {
+  height: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+.edit-input,
+.edit-select {
+  width: 100%;
+  height: 40px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.edit-input {
+  padding: 8px 12px;
+}
+
+.edit-input:focus,
+.edit-select:focus-within {
+  border-color: var(--border-strong);
+}
+
+.edit-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.edit-select select {
+  width: 100%;
+  height: 100%;
+  padding: 8px 32px 8px 12px;
+  appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.edit-select-icon {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.edit-rating {
+  grid-column: 1 / -1;
+}
+
+.edit-rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+}
+
+.edit-rating-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--star-empty);
+}
+
+.edit-rating-star.is-filled {
+  color: var(--accent-amber);
+}
+
+.edit-description {
+  margin-top: 20px;
+}
+
+.edit-description-input {
+  height: 44px;
+  padding: 12px;
+  line-height: 20px;
+  resize: none;
+}
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.edit-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.edit-delete {
+  background: var(--bg-card-white);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.edit-cancel {
+  background: var(--bg-control);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.edit-save {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.edit-missing {
+  padding: 32px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .edit-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-rating {
+    grid-column: auto;
+  }
+}
