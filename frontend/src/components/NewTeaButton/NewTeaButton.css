@@ -1,0 +1,158 @@
+.new-tea-control {
+  position: relative;
+}
+
+.new-tea-button {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  overflow: hidden;
+  background: var(--btn-primary-bg);
+  border-radius: var(--radius-control);
+  color: var(--btn-primary-text);
+}
+
+.new-tea-main {
+  align-self: stretch;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.new-tea-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.new-tea-caret {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 36px;
+}
+
+.new-tea-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  padding: 6px;
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(44, 40, 36, 0.1);
+}
+
+.new-tea-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+}
+
+.new-tea-menu-item svg {
+  color: var(--text-secondary);
+}
+
+.new-tea-menu-item:hover {
+  background: var(--bg-page);
+}
+
+.entity-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(44, 40, 36, 0.24);
+}
+
+.entity-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(100%, 380px);
+  padding: 24px;
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(44, 40, 36, 0.16);
+}
+
+.entity-dialog h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.entity-dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.entity-dialog-field input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.entity-dialog-field input:focus {
+  border-color: var(--border-strong);
+}
+
+.entity-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.entity-dialog-button {
+  height: 40px;
+  padding: 0 16px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.entity-dialog-save {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.entity-dialog-save:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,0 +1,154 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ChevronUp, MapPin, Store } from 'lucide-react';
+import './NewTeaButton.css';
+
+type EntityType = 'shop' | 'region';
+
+interface NewTeaButtonProps {
+  onAddShop: (name: string) => void;
+  onAddRegion: (name: string) => void;
+}
+
+export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonProps) {
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [entityType, setEntityType] = useState<EntityType | null>(null);
+  const [name, setName] = useState('');
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!entityType) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setEntityType(null);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [entityType]);
+
+  const openDialog = (type: EntityType) => {
+    setName('');
+    setEntityType(type);
+    setMenuOpen(false);
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmedName = name.trim();
+    if (!trimmedName || !entityType) return;
+    if (entityType === 'shop') {
+      onAddShop(trimmedName);
+    } else {
+      onAddRegion(trimmedName);
+    }
+    setEntityType(null);
+  };
+
+  return (
+    <>
+      <div className="new-tea-control" ref={menuRef}>
+        <div className="new-tea-button">
+          <button
+            type="button"
+            className="new-tea-main"
+            onClick={() => navigate('/tea/new')}
+          >
+            Новый чай
+          </button>
+          <span className="new-tea-divider" />
+          <button
+            type="button"
+            className="new-tea-caret"
+            aria-label="Другие варианты добавления"
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <ChevronUp size={12} />
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div className="new-tea-menu" role="menu">
+            <button
+              type="button"
+              className="new-tea-menu-item"
+              role="menuitem"
+              onClick={() => openDialog('shop')}
+            >
+              <Store size={13} />
+              <span>Новый Магазин</span>
+            </button>
+            <button
+              type="button"
+              className="new-tea-menu-item"
+              role="menuitem"
+              onClick={() => openDialog('region')}
+            >
+              <MapPin size={13} />
+              <span>Новая Локация</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {entityType && (
+        <div
+          className="entity-dialog-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setEntityType(null);
+          }}
+        >
+          <form
+            className="entity-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="entity-dialog-title"
+            onSubmit={handleSubmit}
+          >
+            <h2 id="entity-dialog-title">
+              {entityType === 'shop' ? 'Новый магазин' : 'Новая локация'}
+            </h2>
+            <label className="entity-dialog-field">
+              <span>Название</span>
+              <input
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                autoFocus
+                required
+              />
+            </label>
+            <div className="entity-dialog-actions">
+              <button
+                type="button"
+                className="entity-dialog-button"
+                onClick={() => setEntityType(null)}
+              >
+                Отмена
+              </button>
+              <button
+                type="submit"
+                className="entity-dialog-button entity-dialog-save"
+                disabled={!name.trim()}
+              >
+                Сохранить
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}

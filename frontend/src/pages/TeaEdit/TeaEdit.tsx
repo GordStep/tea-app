@@ -8,11 +8,14 @@ import './TeaEdit.css';
 
 interface TeaEditProps {
   teas: Tea[];
-  onSave: (tea: Tea) => void;
+  shops: string[];
+  regions: string[];
+  onSave: (tea: Tea) => number;
 }
 
 interface TeaEditFormProps extends TeaEditProps {
   tea: Tea;
+  isNew: boolean;
 }
 
 interface FormState {
@@ -26,7 +29,7 @@ interface FormState {
   description: string;
 }
 
-function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
+function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
   const navigate = useNavigate();
   const [form, setForm] = useState<FormState>({
     name: tea.name,
@@ -43,12 +46,9 @@ function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
     setForm((current) => ({ ...current, [key]: value }));
   };
 
-  const regions = Array.from(new Set(teas.map((item) => item.region)));
-  const shops = Array.from(new Set(teas.map((item) => item.shop)));
-
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSave({
+    const savedId = onSave({
       ...tea,
       name: form.name.trim(),
       type: form.type,
@@ -60,9 +60,16 @@ function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
       description: form.description.trim(),
       updatedAt: new Date().toISOString().slice(0, 10),
     });
-    navigate(`/tea/${tea.id}`);
+    navigate(`/tea/${savedId}`);
   };
 
+  const handleCancel = () => {
+    if (isNew) {
+      navigate('/');
+    } else {
+      navigate(-1);
+    }
+  };
 
   return (
     <div className="page">
@@ -70,7 +77,7 @@ function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
         <button
           type="button"
           className="edit-cancel-top"
-          onClick={() => navigate(-1)}
+          onClick={handleCancel}
         >
           <X size={12} />
           <span>Отмена</span>
@@ -82,8 +89,10 @@ function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
 
       <div className="edit-content">
         <form className="edit-card" onSubmit={handleSubmit}>
-          <h1 className="edit-title">Редактирование карточки</h1>
-          <p className="edit-subtitle">{tea.name}</p>
+          <h1 className="edit-title">
+            {isNew ? 'Создание карточки' : 'Редактирование карточки'}
+          </h1>
+          <p className="edit-subtitle">{isNew ? 'Новый чай' : tea.name}</p>
 
           <div className="edit-fields">
             <label className="edit-field">
@@ -207,7 +216,7 @@ function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
               <button
                 type="button"
                 className="edit-button edit-cancel"
-                onClick={() => navigate(-1)}
+                onClick={handleCancel}
               >
                 Отмена
               </button>
@@ -225,7 +234,25 @@ function TeaEditForm({ tea, teas, onSave }: TeaEditFormProps) {
 
 export default function TeaEdit(props: TeaEditProps) {
   const { id } = useParams();
-  const tea = props.teas.find((item) => item.id === Number(id));
+  const isNew = id === undefined;
+  const today = new Date().toISOString().slice(0, 10);
+  const tea: Tea | undefined = isNew
+    ? {
+        id: 0,
+        name: '',
+        type: 'green',
+        rating: 0,
+        teaware: 'gaiwan',
+        description: '',
+        temperature: '',
+        region: props.regions[0] ?? '',
+        shop: props.shops[0] ?? '',
+        amount: '0',
+        createdAt: today,
+        updatedAt: today,
+        favorite: false,
+      }
+    : props.teas.find((item) => item.id === Number(id));
 
   if (!tea) {
     return (
@@ -237,5 +264,5 @@ export default function TeaEdit(props: TeaEditProps) {
     );
   }
 
-  return <TeaEditForm key={tea.id} {...props} tea={tea} />;
+  return <TeaEditForm key={isNew ? 'new' : tea.id} {...props} tea={tea} isNew={isNew} />;
 }

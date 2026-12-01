@@ -16,6 +16,12 @@ function toggleInList<T>(list: T[], item: T): T[] {
 
 function App() {
   const [teas, setTeas] = useState<Tea[]>(initialTeas)
+  const [shops, setShops] = useState<string[]>(() =>
+    Array.from(new Set(initialTeas.map((tea) => tea.shop))),
+  )
+  const [regions, setRegions] = useState<string[]>(() =>
+    Array.from(new Set(initialTeas.map((tea) => tea.region))),
+  )
   const [selectedTypes, setSelectedTypes] = useState<TeaType[]>([])
   const [selectedVessels, setSelectedVessels] = useState<Teaware[]>([])
   const [theme, setTheme] = useState<ThemeMode>('light')
@@ -38,9 +44,32 @@ function App() {
     )
   }
 
+  const createTea = (tea: Tea) => {
+    const id = Math.max(0, ...teas.map((item) => item.id)) + 1
+    setTeas((prev) => [...prev, { ...tea, id }])
+    return id
+  }
+
   const updateTea = (updatedTea: Tea) => {
     setTeas((prev) =>
       prev.map((tea) => (tea.id === updatedTea.id ? updatedTea : tea)),
+    )
+    return updatedTea.id
+  }
+
+  const addShop = (name: string) => {
+    setShops((prev) =>
+      prev.some((shop) => shop.toLowerCase() === name.toLowerCase())
+        ? prev
+        : [...prev, name],
+    )
+  }
+
+  const addRegion = (name: string) => {
+    setRegions((prev) =>
+      prev.some((region) => region.toLowerCase() === name.toLowerCase())
+        ? prev
+        : [...prev, name],
     )
   }
 
@@ -68,6 +97,8 @@ function App() {
                 teas={teas}
                 selectedTypes={selectedTypes}
                 selectedVessels={selectedVessels}
+                onAddShop={addShop}
+                onAddRegion={addRegion}
               />
             }
           />
@@ -78,6 +109,17 @@ function App() {
                 teas={teas}
                 selectedTypes={selectedTypes}
                 selectedVessels={selectedVessels}
+              />
+            }
+          />
+          <Route
+            path="/tea/new"
+            element={
+              <TeaEdit
+                teas={teas}
+                shops={shops}
+                regions={regions}
+                onSave={createTea}
               />
             }
           />
@@ -93,7 +135,14 @@ function App() {
           />
           <Route
             path="/tea/:id/edit"
-            element={<TeaEdit teas={teas} onSave={updateTea} />}
+            element={
+              <TeaEdit
+                teas={teas}
+                shops={shops}
+                regions={regions}
+                onSave={updateTea}
+              />
+            }
           />
           <Route
             path="/profile"

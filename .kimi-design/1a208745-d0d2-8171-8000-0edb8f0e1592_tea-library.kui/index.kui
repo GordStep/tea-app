@@ -1,0 +1,18 @@
+version: v1
+name: Tea App
+
+tokens:
+  surface.page: { type: color, values: "#F8F6F2" }
+  surface.sidebar: { type: color, values: "#F3F0E9" }
+  surface.card: { type: color, values: "#FFFFFF" }
+  text.primary: { type: color, values: "#2C2824" }
+  text.secondary: { type: color, values: "#6E675C" }
+  text.tertiary: { type: color, values: "#A39B8E" }
+  border.default: { type: color, values: "#E6E1D6" }
+  border.strong: { type: color, values: "#C9C2B4" }
+  star.amber: { type: color, values: "#E5A83B" }
+  star.empty: { type: color, values: "#DCD5C7" }
+  accent.dark: { type: color, values: "#3F4A42" }
+
+pages:
+  - pages/main.uipage

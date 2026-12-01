@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Header from '../../components/Header/Header';
 import type { SortMode } from '../../components/Header/Header';
 import TeaCard from '../../components/TeaCard/TeaCard';
+import NewTeaButton from '../../components/NewTeaButton/NewTeaButton';
 import type { Tea, TeaType, Teaware } from '../../types/tea';
 import { pluralTeas } from '../../types/tea';
 import './Library.css';
@@ -14,9 +15,17 @@ interface LibraryProps {
   teas: Tea[];
   selectedTypes: TeaType[];
   selectedVessels: Teaware[];
+  onAddShop: (name: string) => void;
+  onAddRegion: (name: string) => void;
 }
 
-export default function Library({ teas, selectedTypes, selectedVessels }: LibraryProps) {
+export default function Library({
+  teas,
+  selectedTypes,
+  selectedVessels,
+  onAddShop,
+  onAddRegion,
+}: LibraryProps) {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('name');
@@ -100,9 +109,12 @@ export default function Library({ teas, selectedTypes, selectedVessels }: Librar
         ) : (
           <div />
         )}
-        <span className="library-footer-note">
-          Показано {visible.length} из {filtered.length}
-        </span>
+        <div className="library-footer-right">
+          <NewTeaButton onAddShop={onAddShop} onAddRegion={onAddRegion} />
+          <span className="library-footer-note">
+            Показано {visible.length} из {filtered.length}
+          </span>
+        </div>
       </footer>
     </div>
   );
