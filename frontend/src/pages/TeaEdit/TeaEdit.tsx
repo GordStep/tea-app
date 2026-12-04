@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Bell, Check, ChevronDown, Star, X } from 'lucide-react';
 import type { Tea, TeaRating, TeaType, Teaware } from '../../types/tea';
@@ -37,6 +37,7 @@ interface FormState {
 
 function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
   const navigate = useNavigate();
+  const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const [form, setForm] = useState<FormState>({
     name: tea.name,
     type: tea.type,
@@ -54,6 +55,13 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     setForm((current) => ({ ...current, [key]: value }));
     setError('');
   };
+
+  useEffect(() => {
+    const textarea = descriptionRef.current;
+    if (!textarea) return;
+    textarea.style.height = 'auto';
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }, [form.description]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -239,10 +247,11 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
           <label className="edit-field edit-description">
             <span className="edit-label">Описание</span>
             <textarea
+              ref={descriptionRef}
               className="edit-input edit-description-input"
               value={form.description}
               onChange={(event) => update('description', event.target.value)}
-              rows={1}
+              rows={4}
               required
             />
           </label>

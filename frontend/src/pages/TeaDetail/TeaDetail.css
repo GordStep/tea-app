@@ -37,6 +37,7 @@
   font-weight: 700;
   line-height: 40px;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .detail-stars {
@@ -68,6 +69,7 @@
   font-size: 14px;
   line-height: 22px;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .detail-divider {
@@ -100,6 +102,7 @@
   font-weight: 500;
   line-height: 24px;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .detail-dates {

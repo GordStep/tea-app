@@ -149,10 +149,11 @@
 }
 
 .edit-description-input {
-  height: 44px;
+  min-height: 104px;
   padding: 12px;
   line-height: 20px;
   resize: none;
+  overflow: hidden;
 }
 
 .edit-form-error {
