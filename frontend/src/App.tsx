@@ -99,6 +99,7 @@ function App() {
                 selectedVessels={selectedVessels}
                 onAddShop={addShop}
                 onAddRegion={addRegion}
+                onToggleFavorite={toggleFavorite}
               />
             }
           />
@@ -109,6 +110,7 @@ function App() {
                 teas={teas}
                 selectedTypes={selectedTypes}
                 selectedVessels={selectedVessels}
+                onToggleFavorite={toggleFavorite}
               />
             }
           />

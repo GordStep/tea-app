@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 24px;
+  height: 28px;
 }
 
 .tea-card-title {
@@ -43,12 +43,22 @@
   inset: 0;
 }
 
-.tea-card-menu {
+.tea-card-favorite {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
-  color: var(--text-muted);
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  color: var(--accent-amber);
+}
+
+.tea-card-favorite:hover {
+  box-shadow: 0 1px 4px rgba(44, 40, 36, 0.18);
 }
 
 .tea-card-tagrow {

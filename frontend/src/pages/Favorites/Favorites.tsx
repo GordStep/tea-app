@@ -11,9 +11,15 @@ interface FavoritesProps {
   teas: Tea[];
   selectedTypes: TeaType[];
   selectedVessels: Teaware[];
+  onToggleFavorite: (id: number) => void;
 }
 
-export default function Favorites({ teas, selectedTypes, selectedVessels }: FavoritesProps) {
+export default function Favorites({
+  teas,
+  selectedTypes,
+  selectedVessels,
+  onToggleFavorite,
+}: FavoritesProps) {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('name');
@@ -53,7 +59,12 @@ export default function Favorites({ teas, selectedTypes, selectedVessels }: Favo
 
       <div className="library-grid">
         {filtered.map((tea) => (
-          <TeaCard key={tea.id} tea={tea} onClick={() => navigate(`/tea/${tea.id}`)} />
+          <TeaCard
+            key={tea.id}
+            tea={tea}
+            onClick={() => navigate(`/tea/${tea.id}`)}
+            onToggleFavorite={onToggleFavorite}
+          />
         ))}
       </div>
     </div>

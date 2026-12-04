@@ -1,4 +1,4 @@
-import { Coffee, MoreHorizontal, Star } from 'lucide-react';
+import { Coffee, Star } from 'lucide-react';
 import type { Tea } from '../../types/tea';
 import { teaTypeLabels, teawareLabels } from '../../types/tea';
 import './TeaCard.css';
@@ -6,9 +6,10 @@ import './TeaCard.css';
 interface TeaCardProps {
   tea: Tea;
   onClick?: () => void;
+  onToggleFavorite?: (id: number) => void;
 }
 
-export default function TeaCard({ tea, onClick }: TeaCardProps) {
+export default function TeaCard({ tea, onClick, onToggleFavorite }: TeaCardProps) {
   const filledStars = tea.rating;
 
   return (
@@ -21,10 +22,16 @@ export default function TeaCard({ tea, onClick }: TeaCardProps) {
         </h3>
         <button
           type="button"
-          className="tea-card-menu"
-          aria-label="Действия с карточкой"
+          className={`tea-card-favorite${tea.favorite ? ' is-favorite' : ''}`}
+          aria-label={tea.favorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+          aria-pressed={tea.favorite}
+          onClick={() => onToggleFavorite?.(tea.id)}
         >
-          <MoreHorizontal size={15} />
+          <Star
+            size={15}
+            fill={tea.favorite ? 'currentColor' : 'none'}
+            strokeWidth={tea.favorite ? 0 : 2}
+          />
         </button>
       </div>
 

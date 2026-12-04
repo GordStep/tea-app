@@ -17,6 +17,7 @@ interface LibraryProps {
   selectedVessels: Teaware[];
   onAddShop: (name: string) => void;
   onAddRegion: (name: string) => void;
+  onToggleFavorite: (id: number) => void;
 }
 
 export default function Library({
@@ -25,6 +26,7 @@ export default function Library({
   selectedVessels,
   onAddShop,
   onAddRegion,
+  onToggleFavorite,
 }: LibraryProps) {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
@@ -70,7 +72,12 @@ export default function Library({
 
       <div className="library-grid">
         {visible.map((tea) => (
-          <TeaCard key={tea.id} tea={tea} onClick={() => navigate(`/tea/${tea.id}`)} />
+          <TeaCard
+            key={tea.id}
+            tea={tea}
+            onClick={() => navigate(`/tea/${tea.id}`)}
+            onToggleFavorite={onToggleFavorite}
+          />
         ))}
       </div>
 
