@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
   padding: 18px;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
@@ -25,16 +26,23 @@
 }
 
 .tea-card-title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
   color: var(--text-primary);
+  overflow: hidden;
 }
 
 .tea-card-open {
+  width: 100%;
   font: inherit;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tea-card-open::after {
@@ -98,10 +106,17 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   height: 24px;
   font-size: 13px;
   line-height: 24px;
   color: var(--text-secondary);
+}
+
+.tea-card-vessel span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .tea-card-vessel-icon {
@@ -113,4 +128,9 @@
   font-size: 13px;
   line-height: 19px;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
