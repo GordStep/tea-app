@@ -6,14 +6,16 @@ SQLAlchemy 2 (async).
 
 ## Возможности
 
+- регистрация и вход по OAuth2 Password Flow с JWT-токенами;
 - карточки чая: создание, чтение, редактирование, удаление, переключение избранного;
 - список чаёв с поиском, фильтрами, сортировкой и пагинацией;
 - справочники магазинов и регионов (локаций);
+- изоляция данных: каждый пользователь видит и меняет только свои карточки и справочники;
 - единый формат ошибок JSON-RPC.
 
-Авторизация, пользовательский профиль и интеграция с frontend в текущий этап не
-входят. Подробное описание архитектуры, модели данных и всех методов находится
-в [agent.md](agent.md).
+Авторизация реализована; frontend пока к API не подключён и работает на
+демо-данных. Учебный разбор авторизации — в [AUTH.md](AUTH.md), описание
+архитектуры и всех методов — в [agent.md](agent.md).
 
 ## Запуск
 
@@ -23,9 +25,9 @@ SQLAlchemy 2 (async).
 docker compose up --build
 ```
 
-Frontend будет доступен на `http://localhost:5173`, запросы `/api` проксируются
-через nginx в backend. Команды ниже выполняются из каталога `backend` и поднимают
-только backend и PostgreSQL.
+Frontend будет доступен на `http://localhost:5173`, запросы `/api`, `/auth` и
+`/users` проксируются через nginx в backend. Команды ниже выполняются из каталога
+`backend` и поднимают только backend и PostgreSQL.
 
 ```bash
 docker compose up --build
@@ -49,18 +51,49 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 Docker публикует PostgreSQL на хосте на порту `5433` (переменная `POSTGRES_PORT`),
 чтобы не конфликтовать с локальным PostgreSQL на `5432`.
 
+Для JWT используется `SECRET_KEY` (см. `.env.example`). Локальное dev-значение
+`dev-only-secret-key-change-me` задано в `app/config.py` и Docker Compose; для
+production сгенерируйте ключ командой `openssl rand -hex 32` и передайте через
+окружение. Время жизни токена задаётся `ACCESS_TOKEN_EXPIRE_MINUTES` (по
+умолчанию 30 минут).
+
 При изменении схемы учитывайте, что `Base.metadata.create_all` создаёт только
-отсутствующие таблицы и не меняет существующие. Для старой базы с прежней
-таблицей `tea` (поля `price` и т. п.) нужно выполнить миграцию или пересоздать
-volume (`docker compose down -v` удалит данные).
+отсутствующие таблицы и не меняет существующие. В текущей схеме есть таблица
+`users` и поле `user_id` у `tea`/`shop`/`region`; старую базу нужно мигрировать
+или пересоздать (`docker compose down -v` удалит данные).
+
+## Авторизация
+
+- `POST /auth/register` — JSON: `username`, `password`, необязательные `email`,
+  `full_name`.
+- `POST /auth/token` — OAuth2 Password Flow, form-data: `username`, `password`.
+  Возвращает `access_token` и `token_type: "bearer"`.
+- `GET /users/me` — профиль текущего пользователя, требует Bearer-токен.
+
+Пример:
+
+```bash
+curl -X POST http://localhost:8000/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"alice","password":"secret123"}'
+
+curl -X POST http://localhost:8000/auth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=alice&password=secret123"
+```
+
+В Swagger UI можно нажать **Authorize**, ввести `username`/`password`, а затем
+вызывать защищённые операции. Токен передаётся заголовком
+`Authorization: Bearer <ACCESS_TOKEN>`.
 
 ## API
 
-Все методы вызываются через `POST /api`:
+Все методы JSON-RPC вызываются через `POST /api` и требуют Bearer-токен:
 
 ```bash
 curl -X POST http://localhost:8000/api \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <ACCESS_TOKEN>" \
   -d '{"jsonrpc":"2.0","method":"tea.list","params":{},"id":1}'
 ```
 
@@ -75,6 +108,7 @@ curl -X POST http://localhost:8000/api \
 ```bash
 curl -X POST http://localhost:8000/api \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <ACCESS_TOKEN>" \
   -d '{
     "jsonrpc": "2.0",
     "method": "tea.add",

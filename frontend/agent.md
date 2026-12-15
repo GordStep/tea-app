@@ -2,7 +2,7 @@
 
 ## Назначение
 
-Сейчас frontend является заглушкой для отработки дизайна и пользовательских сценариев. Полноценная интеграция с backend будет добавлена позже: API пока не согласовано.
+Сейчас frontend является заглушкой для отработки дизайна и пользовательских сценариев. Backend уже реализует OAuth2/JWT-авторизацию и эндпоинты `/auth`, `/users`, `/api`, но frontend пока их не вызывает: интеграция будет добавлена позже отдельным этапом.
 
 Действия пользователя, которым требуется backend, следует реализовывать как локальные заглушки. Не нужно самостоятельно добавлять сетевые запросы, выбирать API или вводить постоянное хранилище данных. Данные в `useState` и демо-записи из `src/data/teas.ts` сбрасываются после перезагрузки — это ожидаемое поведение текущего этапа.
 
@@ -57,7 +57,7 @@ npm run preview  # локальный просмотр production-сборки
 
 - `vite.config.ts` — Vite с плагином `@vitejs/plugin-react`; алиасы и proxy для backend не настроены.
 - `Dockerfile` — многоступенчатая сборка: `node:24-bookworm-slim` выполняет `npm ci` и `npm run build`, затем nginx раздаёт `dist/`.
-- `nginx.conf` — раздача статики, SPA-fallback на `index.html` и proxy `/api` → `backend:8000`.
+- `nginx.conf` — раздача статики, SPA-fallback на `index.html` и proxy `/api`, `/auth`, `/users` → `backend:8000`.
 - `.dockerignore` — исключает `node_modules`, `dist` и служебные файлы из build context.
 - `tsconfig.json` — project references на конфигурации приложения и Node.
 - `tsconfig.app.json` — исходники из `src`, JSX React, ES2023, bundler module resolution и проверки неиспользуемых переменных.

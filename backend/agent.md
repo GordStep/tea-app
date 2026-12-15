@@ -11,9 +11,13 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - `shop.add`, `shop.list`;
 - `region.add`, `region.list`.
 
-Авторизация и пользователи пока не реализованы: API общий для всех запросов.
-Профиль и тема оформления во frontend остаются локальными. Fulltext-поиск,
-миграции и автоматические тесты пока отсутствуют.
+Авторизация реализована по OAuth2 Password Flow и JWT: `POST /auth/register`,
+`POST /auth/token`, `GET /users/me`. Все методы `/api` требуют
+`Authorization: Bearer <token>`, а данные пользователей изолированы через
+`user_id`. Подробный учебный разбор — в `AUTH.md`.
+
+Frontend пока не подключён к API; профиль и тема оформления остаются локальными.
+Fulltext-поиск, миграции и автоматические тесты пока отсутствуют.
 
 Данные хранятся в PostgreSQL. При старте приложение подключается к БД и выполняет
 `Base.metadata.create_all`; существующие таблицы при этом не изменяются.
@@ -26,6 +30,9 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - **Pydantic 2** — модели входных и выходных данных, валидация RPC-параметров.
 - **SQLAlchemy 2 (async)** — ORM, запросы и управление асинхронными сессиями.
 - **asyncpg** — асинхронный драйвер PostgreSQL.
+- **pwdlib[argon2]** — хеширование и проверка паролей (Argon2).
+- **PyJWT** — создание и проверка JWT-токенов.
+- **python-multipart** — разбор form-data для OAuth2-эндпоинта `/auth/token`.
 - **PostgreSQL 17** — база данных в Docker Compose.
 - **Docker и Docker Compose** — сборка backend, запуск PostgreSQL и совместный запуск сервисов.
 - **Ruff** — конфигурация линтера и форматтера находится в `ruff.toml`; сам Ruff не входит в runtime-зависимости.
@@ -34,36 +41,49 @@ Backend предоставляет JSON-RPC API для работы с карт�
 
 ## Структура
 
-- `app/main.py` — создание FastAPI-приложения, lifespan, создание таблиц и обработка `POST /api`.
-- `app/config.py` — настройки окружения, сейчас `DATABASE_URL`.
+- `app/main.py` — создание FastAPI-приложения, lifespan, создание таблиц, подключение auth-роутера и защищённый `POST /api`.
+- `app/config.py` — настройки окружения: `DATABASE_URL`, `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES`.
+- `app/security.py` — хеширование паролей, JWT, зависимости `get_current_user` и `get_current_active_user`.
 - `app/db/base.py` — базовый класс SQLAlchemy `Base`.
 - `app/db/connection.py` — async engine и фабрика сессий `async_session_factory`.
 - `app/models.py` — общие входные модели и типы: `InId`, `InFilter`, `NonEmptyName`.
 - `app/modules/models/` — Pydantic-модели предметной области:
   - `tea.py` — `TeaType`, `Teaware`, `AddTea`, `EditTea`, `FilterTea`, `OutTea`, `ListTea`;
   - `shop.py` — `AddShop`, `OutShop`, `ListShop`;
-  - `region.py` — `AddRegion`, `OutRegion`, `ListRegion`.
+  - `region.py` — `AddRegion`, `OutRegion`, `ListRegion`;
+  - `user.py` — `RegisterUser`, `OutUser`, `Token`, `TokenData`.
 - `app/modules/orm/` — ORM-модели SQLAlchemy:
   - `tea.py` — таблица `tea`;
   - `shop.py` — таблица `shop`;
-  - `region.py` — таблица `region`.
-- `app/modules/controller/` — RPC-обработчики:
+  - `region.py` — таблица `region`;
+  - `user.py` — таблица `users`.
+- `app/modules/controller/` — обработчики:
   - `tea.py` — операции с чаем;
   - `shop.py` — операции со справочником магазинов;
-  - `region.py` — операции со справочником регионов.
-- `app/rpc/registry.py` — реестр методов и декоратор `@rpc`.
-- `app/rpc/dispatcher.py` — поиск метода, валидация параметров, вызов обработчика и обработка ошибок.
+  - `region.py` — операции со справочником регионов;
+  - `auth.py` — REST-эндпоинты `/auth/register`, `/auth/token`, `/users/me`.
+- `app/rpc/registry.py` — реестр методов и декоратор `@rpc`; обработчик может принимать необязательный второй аргумент `current_user`.
+- `app/rpc/dispatcher.py` — поиск метода, валидация параметров, передача `current_user`, вызов обработчика и обработка ошибок.
 - `app/rpc/errors.py` — исключение `RpcError` для ошибок приложения.
+- `AUTH.md` — учебный разбор авторизации с сопоставлением с документацией FastAPI.
 - `Dockerfile` — образ backend на `python:3.12-slim`.
 - `docker-compose.yml` — сервисы `backend` и `db`, healthcheck PostgreSQL, volume `postgres_data`; подключается корневым `docker-compose.yml`, который добавляет frontend.
 - `requirements.txt` — зависимости приложения.
-- `.env.example` — пример локального `DATABASE_URL`.
+- `.env.example` — пример локальных `DATABASE_URL`, `SECRET_KEY`, `ACCESS_TOKEN_EXPIRE_MINUTES`.
 - `ruff.toml` — правила Ruff, line length 120, target Python 3.10.
 
 ## Модель данных
 
+- `users`:
+  - `id` — автоинкрементный идентификатор;
+  - `username` — уникальное имя для входа;
+  - `email`, `full_name` — необязательные данные профиля;
+  - `hashed_password` — хеш пароля Argon2 (сам пароль не хранится);
+  - `disabled` — признак отключённого пользователя;
+  - `created_at` — дата регистрации.
 - `tea`:
   - `id` — автоинкрементный идентификатор;
+  - `user_id` — владелец карточки;
   - `name` — название, до 200 символов;
   - `type` — тип чая: `green`, `white`, `yellow`, `oolong`, `red`, `puer`, `herbal`;
   - `rating` — целое число от 0 до 5 (0 — оценка не указана);
@@ -75,8 +95,13 @@ Backend предоставляет JSON-RPC API для работы с карт�
   - `created_at`, `updated_at` — даты `YYYY-MM-DD`, управляются backend;
   - `favorite` — признак избранного;
   - `search_key` — внутреннее нормализованное поле для регистронезависимого поиска.
-- `shop`: `id`, `name`, внутренний уникальный ключ `name_key` (название в нижнем регистре).
-- `region`: `id`, `name`, внутренний уникальный ключ `name_key`.
+- `shop`: `id`, `user_id`, `name`, внутренний ключ `name_key` (название в нижнем регистре).
+- `region`: `id`, `user_id`, `name`, внутренний ключ `name_key`.
+
+`shop` и `region` уникальны в пределах пользователя: ограничение
+`(user_id, name_key)`. Все карточки и справочники принадлежат владельцу;
+запросы фильтруются по `current_user.id`, а чужие записи выглядят как
+несуществующие (`-32001`). Удаление пользователя каскадно удаляет его данные.
 
 В JSON-RPC магазин и регион передаются и возвращаются названиями (строками), как во
 frontend. Неизвестные названия при `tea.add` и `tea.edit` создаются в справочнике
@@ -86,18 +111,21 @@ frontend. Неизвестные названия при `tea.add` и `tea.edit`
 
 ## Конфигурация и база данных
 
-`DATABASE_URL` читается через `os.getenv` в `app/config.py`.
+`DATABASE_URL`, `SECRET_KEY` и `ACCESS_TOKEN_EXPIRE_MINUTES` читаются через
+`os.getenv` в `app/config.py`.
 
 - Значение по умолчанию для запуска на хосте: `postgresql+asyncpg://tea:tea@localhost:5433/tea`.
 - В Docker Compose используется `postgresql+asyncpg://tea:tea@db:5432/tea`, где `db` — имя сервиса PostgreSQL.
 - Docker публикует PostgreSQL на хосте на порту `5433` (`${POSTGRES_PORT:-5433}:5432`), чтобы не конфликтовать с локальным PostgreSQL на `5432`.
 - `.env.example` является примером. Приложение самостоятельно не загружает `.env`; переменную нужно передать через окружение или Docker Compose.
+- `SECRET_KEY` по умолчанию — dev-значение `dev-only-secret-key-change-me`; для production его нужно заменить случайной строкой (`openssl rand -hex 32`). `ALGORITHM` — `HS256`, срок жизни токена по умолчанию — 30 минут.
 
 Локальные параметры PostgreSQL: пользователь `tea`, пароль `tea`, база `tea`, порт на хосте `5433` (внутри Docker-сети — `5432`). Volume `postgres_data` сохраняет данные между перезапусками. Команда `docker compose down -v` удаляет этот volume вместе с данными.
 
-Схема изменена по сравнению с первой версией backend: у `tea` больше нет `price`,
-добавлены новые поля и таблицы `shop`/`region`. `create_all` не обновляет уже
-существующую таблицу, поэтому старую базу нужно мигрировать или пересоздать.
+Схема менялась дважды: у `tea` больше нет `price`, добавлены новые поля и таблицы
+`shop`/`region`, а затем таблица `users` и поле `user_id` у `tea`/`shop`/`region`.
+`create_all` не обновляет уже существующие таблицы, поэтому старую базу нужно
+мигрировать или пересоздать (`docker compose down -v` удалит данные).
 
 ## Запуск
 
@@ -147,20 +175,42 @@ docker compose down           # остановка с сохранением д�
 
 Запускать Uvicorn нужно именно из `backend`, чтобы пакет `app` находился в пути импорта. При подключении к другой БД заранее задать `DATABASE_URL` в текущем окружении.
 
+## Авторизация
+
+- `POST /auth/register` — JSON `username`, `password`, необязательные `email`,
+  `full_name`; создаёт пользователя с Argon2-хешем пароля и возвращает `OutUser`
+  (`201`), дубликат имени — `409`.
+- `POST /auth/token` — OAuth2 Password Flow: form-data `username`, `password`;
+  возвращает `{"access_token": "...", "token_type": "bearer"}`.
+- `GET /users/me` — профиль текущего пользователя; требует Bearer-токен.
+
+Схема в `app/security.py`: `OAuth2PasswordBearer(tokenUrl="/auth/token")`,
+`pwdlib`/Argon2, PyJWT (HS256, `sub=username`, `exp`), зависимости
+`get_current_user` и `get_current_active_user`. `POST /api` защищён через
+`Depends(get_current_active_user)`; без токена или с неверным токеном FastAPI
+отвечает HTTP `401`, для отключённого пользователя — HTTP `400`. Swagger UI
+использует кнопку Authorize и тот же `/auth/token`.
+
+Подробный разбор со ссылками на FastAPI Tutorial — в `AUTH.md`.
+
 ## Работа с JSON-RPC
 
-Все методы вызываются через `POST /api`. Пример:
+Все методы вызываются через `POST /api` и требуют Bearer-токен. Пример:
 
 ```bash
 curl -X POST http://localhost:8000/api \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <ACCESS_TOKEN>" \
   -d '{"jsonrpc":"2.0","method":"tea.list","params":{},"id":1}'
 ```
 
-Обработчик принимает один аргумент `data`, аннотированный Pydantic-моделью, и
-регистрируется через `@rpc("method.name")`. Диспетчер выполняет
-`model_validate(params)` и возвращает результат либо JSON-RPC ошибку. Ошибки
-приложения выбрасываются как `RpcError(code, message, data)`.
+Обработчик принимает аргумент `data`, аннотированный Pydantic-моделью, и
+регистрируется через `@rpc("method.name")`. Если обработчику нужен владелец
+данных, он объявляет второй аргумент `current_user: User`; декоратор
+запоминает это в `RpcMethod.needs_user`, а диспетчер передаёт пользователя из
+HTTP-слоя. Диспетчер выполняет `model_validate(params)` и возвращает результат
+либо JSON-RPC ошибку. Ошибки приложения выбрасываются как
+`RpcError(code, message, data)`.
 
 При добавлении нового модуля обработчиков его необходимо импортировать при
 инициализации приложения, как `app.modules.controller.tea` в `app/main.py`: без
@@ -169,9 +219,14 @@ curl -X POST http://localhost:8000/api \
 Для работы с БД использовать `async_session_factory`, асинхронные
 SQLAlchemy-запросы и контекстный менеджер сессии. Связи `Tea.shop` и `Tea.region`
 загружаются через `selectinload`; ORM-объекты преобразуются в выходные
-Pydantic-модели в контроллере.
+Pydantic-модели в контроллере. Все запросы к данным пользователя должны
+фильтроваться по `current_user.id`; `user_id` из параметров клиента не
+принимается.
 
 ### Методы
+
+Все методы ниже работают только с данными текущего пользователя. Чужие карточки
+и справочники не видны и при обращении по `id` возвращают `-32001`.
 
 #### `tea.add`
 
@@ -229,8 +284,9 @@ Pydantic-модели в контроллере.
 
 #### `shop.add`, `region.add`
 
-Вход: `{ "name": string }`. Если название уже есть без учёта регистра, возвращается
-существующая запись; иначе создаётся новая. Возвращает `{ "id", "name" }`.
+Вход: `{ "name": string }`. Если название уже есть у текущего пользователя без
+учёта регистра, возвращается существующая запись; иначе создаётся новая.
+Возвращает `{ "id", "name" }`.
 
 #### `shop.list`, `region.list`
 
@@ -266,11 +322,13 @@ Pydantic-модели в контроллере.
 
 ### Коды ошибок
 
+- HTTP `401` и `WWW-Authenticate: Bearer` — нет токена или токен невалиден/истёк;
+- HTTP `400 Inactive user` — пользователь отключён;
 - `-32600` — некорректный JSON-RPC-запрос (например, `method` не строка);
 - `-32601` — метод не найден;
 - `-32602` — некорректные параметры, в том числе ошибки Pydantic и неизвестное поле сортировки;
 - `-32603` — непредвиденная внутренняя ошибка (подробности пишутся в лог, клиенту не отдаются);
-- `-32001` — чай не найден (используется в `tea.get`, `tea.edit`, `tea.delete`, `tea.toggle_favorite`).
+- `-32001` — чай не найден или принадлежит другому пользователю (`tea.get`, `tea.edit`, `tea.delete`, `tea.toggle_favorite`).
 
 ## Правила разработки
 
@@ -279,7 +337,7 @@ Pydantic-модели в контроллере.
 - Новые runtime-зависимости добавлять в `requirements.txt`; после изменения зависимостей пересобирать Docker-образ.
 - Не размещать секреты в репозитории и не выводить полный `DATABASE_URL` в логи.
 - Учитывать, что `create_all` создаёт отсутствующие таблицы, но не обновляет существующую схему. Перед изменением схемы на уже развёрнутой БД нужна миграция.
-- Авторизацию и связь карточек с пользователем добавлять в отдельный этап; сейчас таблицы пользователей нет.
+- Новые пользовательские таблицы должны содержать `user_id`, а запросы — фильтроваться по `current_user.id`. Не принимать `user_id` из входных параметров. Авторизация разобрана в `AUTH.md`.
 - Не добавлять запросы frontend к API без отдельного согласования: frontend пока работает на локальных данных.
 - При изменении команд запуска, структуры, методов или правил работы обновлять этот файл и `README.md`.
 
@@ -299,7 +357,9 @@ ruff format --check app
 ```
 
 Ручной сценарий после запуска и интеграции с БД: старт PostgreSQL, старт backend,
-`/docs`, `shop.add`, `region.add`, `tea.add`, `tea.get`, `tea.edit`,
+`/docs`, `POST /auth/register`, `POST /auth/token`, `GET /users/me`, затем с
+Bearer-токеном `shop.add`, `region.add`, `tea.add`, `tea.get`, `tea.edit`,
 `tea.list` с фильтрами и пагинацией, `tea.toggle_favorite`, `tea.delete`,
-`shop.list`, `region.list`. Изменения Docker Compose дополнительно проверять через
-`docker compose config` и запуск на чистом volume.
+`shop.list`, `region.list`. Отдельно проверить `401` без токена и недоступность
+чужих карточек для второго пользователя. Изменения Docker Compose дополнительно
+проверять через `docker compose config` и запуск на чистом volume.
