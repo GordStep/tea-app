@@ -15,4 +15,5 @@ class User(Base):
     full_name: Mapped[str | None] = mapped_column(String(200))
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
     disabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    language: Mapped[str] = mapped_column(String(5), nullable=False, default="ru")
     created_at: Mapped[date] = mapped_column(Date, nullable=False, default=date.today)
