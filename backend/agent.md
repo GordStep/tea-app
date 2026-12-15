@@ -17,9 +17,10 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - **asyncpg** — асинхронный драйвер PostgreSQL.
 - **PostgreSQL 17** — база данных в Docker Compose.
 - **Docker и Docker Compose** — сборка backend, запуск PostgreSQL и совместный запуск сервисов.
-- **Ruff** — конфигурация линтера и форматтера находится в `ruff.toml`; сам Ruff не входит в runtime-зависимости.
+- **Ruff** — конфигурация линтера и форматтера находится в `ruff.toml`; Ruff входит в dev-зависимости.
+- **pytest + pytest-asyncio + httpx** — smoke- и интеграционные тесты; входят в dev-зависимости.
 
-Версии Python-зависимостей зафиксированы в `requirements.txt`. Dockerfile использует этот же файл.
+Версии runtime-зависимостей зафиксированы в `requirements.txt`; Dockerfile использует этот же файл. Dev-зависимости — в `requirement/dev.txt`.
 
 ## Структура
 
@@ -39,7 +40,10 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - `migrations/` — окружение и версии миграций Alembic.
 - `Dockerfile` — образ backend на `python:3.12-slim`; перед Uvicorn применяет миграции.
 - `docker-compose.yml` — сервисы `backend` и `db`, healthcheck PostgreSQL, volume `postgres_data`.
-- `requirements.txt` — зависимости приложения.
+- `requirements.txt` — runtime-зависимости приложения.
+- `requirement/dev.txt` — dev-зависимости для тестов и проверок.
+- `pytest.ini` — настройка pytest и pytest-asyncio.
+- `tests/` — smoke- и интеграционные тесты.
 - `.env.example` — пример локального `DATABASE_URL`.
 - `ruff.toml` — правила Ruff, line length 120, target Python 3.10.
 
@@ -146,17 +150,31 @@ curl -X POST http://localhost:8000/api \
 
 ## Проверки
 
-Автоматических тестов в проекте пока нет. Минимальная проверка синтаксиса:
+Установить dev-зависимости:
 
 ```bash
-python -m compileall -q app
+python -m pip install -r requirement/dev.txt
 ```
 
-Если Ruff установлен в окружении:
+Smoke-тесты не требуют БД; интеграционные — требуют PostgreSQL и пропускаются, если БД недоступна:
+
+```bash
+pytest
+```
+
+Для интеграционных тестов используется отдельная БД `tea_test` (по умолчанию), которая создаётся перед тестами и удаляется после них. Адрес можно переопределить через `TEST_DATABASE_URL`.
+
+Проверки стиля:
 
 ```bash
 ruff check app
 ruff format --check app
+```
+
+Минимальная проверка синтаксиса без установки зависимостей:
+
+```bash
+python -m compileall -q app
 ```
 
 После изменений запуска и интеграции с БД проверить полный сценарий: запуск PostgreSQL, `alembic upgrade head`, старт backend, `/docs`, `tea.add`, затем `tea.get` и `tea.list`. Изменения Docker Compose дополнительно проверять через `docker compose config` и запуск на чистом volume.

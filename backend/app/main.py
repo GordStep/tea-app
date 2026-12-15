@@ -7,7 +7,7 @@ from fastapi.encoders import jsonable_encoder
 from app.config import LOG_LEVEL
 from app.db.connection import engine
 from app.health import router as health_router
-from app.modules.controller import tea
+from app.modules.controller import tea  # noqa: F401  # регистрация RPC-методов
 from app.rpc.dispatcher import dispatch
 
 logging.basicConfig(level=getattr(logging, LOG_LEVEL.upper(), logging.INFO))
