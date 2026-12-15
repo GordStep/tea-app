@@ -4,7 +4,7 @@
 
 Backend предоставляет JSON-RPC API для работы с карточками чая. HTTP-точка входа — `POST /api`. Сейчас доступны методы `tea.add`, `tea.get`, `tea.list` и `tea.edit`.
 
-Данные хранятся в PostgreSQL. При старте приложение подключается к БД и выполняет `Base.metadata.create_all`. Миграции и автоматические тесты пока отсутствуют; дальнейшие доработки описаны в `../plans.md`.
+Данные хранятся в PostgreSQL. Схема управляется миграциями Alembic: перед запуском приложения применяется `alembic upgrade head`. Автоматические тесты пока отсутствуют; дальнейшие доработки описаны в `../plans.md`.
 
 ## Инструментарий
 
@@ -13,6 +13,7 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - **Uvicorn** — ASGI-сервер для запуска `app.main:app`.
 - **Pydantic 2** — модели входных и выходных данных, валидация RPC-параметров.
 - **SQLAlchemy 2 (async)** — ORM, запросы и управление асинхронными сессиями.
+- **Alembic** — миграции схемы БД; начальная миграция создаёт таблицу `tea`.
 - **asyncpg** — асинхронный драйвер PostgreSQL.
 - **PostgreSQL 17** — база данных в Docker Compose.
 - **Docker и Docker Compose** — сборка backend, запуск PostgreSQL и совместный запуск сервисов.
@@ -22,7 +23,7 @@ Backend предоставляет JSON-RPC API для работы с карт�
 
 ## Структура
 
-- `app/main.py` — создание FastAPI-приложения, lifespan, создание таблиц и обработка `POST /api`.
+- `app/main.py` — создание FastAPI-приложения, lifespan и обработка `POST /api`.
 - `app/config.py` — настройки окружения, сейчас `DATABASE_URL`.
 - `app/health.py` — healthcheck-эндпоинты `/health/live` и `/health/ready`.
 - `app/db/base.py` — базовый класс SQLAlchemy `Base`.
@@ -33,7 +34,9 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - `app/modules/controller/` — RPC-обработчики; операции с чаем находятся в `tea.py`.
 - `app/rpc/registry.py` — реестр методов и декоратор `@rpc`.
 - `app/rpc/dispatcher.py` — поиск метода, валидация параметров и вызов обработчика.
-- `Dockerfile` — образ backend на `python:3.12-slim`.
+- `alembic.ini` — конфигурация Alembic.
+- `migrations/` — окружение и версии миграций Alembic.
+- `Dockerfile` — образ backend на `python:3.12-slim`; перед Uvicorn применяет миграции.
 - `docker-compose.yml` — сервисы `backend` и `db`, healthcheck PostgreSQL, volume `postgres_data`.
 - `requirements.txt` — зависимости приложения.
 - `.env.example` — пример локального `DATABASE_URL`.
@@ -93,10 +96,21 @@ docker compose down           # остановка с сохранением д�
 
    Для PowerShell активация выполняется командой `.venv\Scripts\Activate.ps1`.
 
-3. Установить зависимости и запустить сервер:
+3. Установить зависимости:
 
    ```bash
    python -m pip install -r requirements.txt
+   ```
+
+4. Применить миграции:
+
+   ```bash
+   alembic upgrade head
+   ```
+
+5. Запустить сервер:
+
+   ```bash
    uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
    ```
 
@@ -123,7 +137,7 @@ curl -X POST http://localhost:8000/api \
 - Соблюдать существующее разделение: Pydantic-модели в `modules/models`, таблицы в `modules/orm`, операции в `modules/controller`.
 - Новые runtime-зависимости добавлять в `requirements.txt`; после изменения зависимостей пересобирать Docker-образ.
 - Не размещать секреты в репозитории и не выводить полный `DATABASE_URL` в логи.
-- Учитывать, что `create_all` создаёт отсутствующие таблицы, но не обновляет существующую схему. Для изменения схемы сначала реализовать переход на миграции из `../plans.md`.
+- Схема БД изменяется только через миграции Alembic. Для изменений модели создавать миграцию через `alembic revision --autogenerate -m "..."` и проверять сгенерированный SQL перед применением.
 - При изменении команд запуска, структуры или правил работы обновлять этот файл и `README.md`.
 
 ## Проверки
@@ -141,4 +155,4 @@ ruff check app
 ruff format --check app
 ```
 
-После изменений запуска и интеграции с БД проверить полный сценарий: запуск PostgreSQL, старт backend, `/docs`, `tea.add`, затем `tea.get` и `tea.list`. Изменения Docker Compose дополнительно проверять через `docker compose config` и запуск на чистом volume.
+После изменений запуска и интеграции с БД проверить полный сценарий: запуск PostgreSQL, `alembic upgrade head`, старт backend, `/docs`, `tea.add`, затем `tea.get` и `tea.list`. Изменения Docker Compose дополнительно проверять через `docker compose config` и запуск на чистом volume.

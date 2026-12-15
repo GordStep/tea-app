@@ -3,7 +3,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.encoders import jsonable_encoder
 
-from app.db.base import Base
 from app.db.connection import engine
 from app.health import router as health_router
 from app.modules.controller import tea
@@ -12,9 +11,6 @@ from app.rpc.dispatcher import dispatch
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with engine.begin() as connection:
-        await connection.run_sync(Base.metadata.create_all)
-
     yield
 
     await engine.dispose()

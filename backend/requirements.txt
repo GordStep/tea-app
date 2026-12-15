@@ -3,3 +3,4 @@ uvicorn==0.53.0
 sqlalchemy==2.0.43
 asyncpg==0.30.0
 pydantic==2.11.7
+alembic==1.20.1
