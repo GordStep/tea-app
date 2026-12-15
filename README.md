@@ -53,6 +53,7 @@ docker compose up --build
 - [backend/agent.md](backend/agent.md) — архитектура, модель данных и JSON-RPC API backend.
 - [backend/README.md](backend/README.md) — запуск и описание backend.
 - [frontend/agent.md](frontend/agent.md) — структура frontend и правила разработки.
+- [SECURITY.md](SECURITY.md) — защита от SQL-инъекций и prompt-инъекций, правила для будущих AI-функций.
 
 ## Локальная разработка без Docker
 
