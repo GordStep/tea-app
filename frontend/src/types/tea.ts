@@ -27,6 +27,7 @@ export interface Tea {
   region: string;
   shop: string;
   amount: string;
+  price_g: string;
   createdAt: string;
   updatedAt: string;
   favorite: boolean;

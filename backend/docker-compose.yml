@@ -6,27 +6,15 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql+asyncpg://tea:tea@db:5432/tea
-    depends_on:
-      db:
-        condition: service_healthy
-
-  db:
-    image: postgres:17
-    environment:
-      POSTGRES_USER: tea
-      POSTGRES_PASSWORD: tea
-      POSTGRES_DB: tea
-    ports:
-      - "5432:5432"
+      DATABASE_URL: sqlite+aiosqlite:////app/data/tea.db
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - sqlite_data:/app/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tea -d tea"]
-      interval: 3s
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live', timeout=3)"]
+      interval: 5s
       timeout: 3s
       retries: 20
-      start_period: 5s
+      start_period: 10s
 
 volumes:
-  postgres_data:
+  sqlite_data:

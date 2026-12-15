@@ -59,6 +59,51 @@ a {
   flex-direction: column;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-status {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.app-status p {
+  margin: 0;
+}
+
+.app-status-retry {
+  padding: 8px 18px;
+  border-radius: var(--radius-control);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.app-action-error {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  padding: 12px 16px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card-white);
+  color: var(--danger-text);
+  box-shadow: var(--shadow-card);
+}
+
 @media (max-width: 700px) {
   .app {
     flex-direction: column;
