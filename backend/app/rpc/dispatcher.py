@@ -1,6 +1,11 @@
+import logging
+
 from pydantic import ValidationError
 
+from app.rpc.errors import RpcError
 from app.rpc.registry import registry
+
+logger = logging.getLogger(__name__)
 
 
 async def dispatch(method: str, params: dict):
@@ -23,7 +28,10 @@ async def dispatch(method: str, params: dict):
 
     try:
         result = await rpc_method.handler(data)
+    except RpcError as exc:
+        return None, exc.to_dict()
     except Exception:
+        logger.exception("Unexpected error in RPC method %s", method)
         return None, {
             "code": -32603,
             "message": "Internal error",

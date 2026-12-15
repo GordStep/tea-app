@@ -5,7 +5,7 @@ from fastapi.encoders import jsonable_encoder
 
 from app.db.base import Base
 from app.db.connection import engine
-from app.modules.controller import tea
+from app.modules.controller import region, shop, tea  # noqa: F401
 from app.rpc.dispatcher import dispatch
 
 

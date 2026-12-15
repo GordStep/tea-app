@@ -1,6 +1,9 @@
-from typing import Any
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+NonEmptyName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
 
 class InId(BaseModel):
     id: int = Field(description="Идентификатор")
@@ -9,13 +12,15 @@ class InId(BaseModel):
 class InFilter(BaseModel):
     limit: int | None = Field(
         default=None,
+        ge=0,
         description="Ограничение количества записей в одном ответе",
     )
     offset: int | None = Field(
         default=None,
+        ge=0,
         description="Смещение",
     )
-    order: dict[str, Any] | None = Field(
+    order: dict[str, Literal["asc", "desc"]] | None = Field(
         default=None,
-        description="Сортировка",
+        description="Сортировка: словарь «поле → asc или desc»",
     )
