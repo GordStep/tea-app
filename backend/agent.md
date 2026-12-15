@@ -24,6 +24,7 @@ Backend предоставляет JSON-RPC API для работы с карт�
 
 - `app/main.py` — создание FastAPI-приложения, lifespan, создание таблиц и обработка `POST /api`.
 - `app/config.py` — настройки окружения, сейчас `DATABASE_URL`.
+- `app/health.py` — healthcheck-эндпоинты `/health/live` и `/health/ready`.
 - `app/db/base.py` — базовый класс SQLAlchemy `Base`.
 - `app/db/connection.py` — async engine и фабрика сессий `async_session_factory`.
 - `app/models.py` — общие входные модели, например `InId` и `InFilter`.
@@ -59,6 +60,13 @@ docker compose up --build
 ```
 
 Backend доступен на `http://localhost:8000`, Swagger UI — на `http://localhost:8000/docs`. Compose ждёт готовности PostgreSQL через `pg_isready` перед запуском backend.
+
+Healthcheck:
+
+- `GET /health/live` возвращает `200`, если HTTP-приложение запущено.
+- `GET /health/ready` выполняет `SELECT 1` к PostgreSQL: `200` — БД доступна, `503` — недоступна. Проверка имеет timeout, чтобы не зависать.
+
+В Compose для сервиса `backend` задан healthcheck на `/health/live` через Python `urllib`.
 
 Полезные команды:
 

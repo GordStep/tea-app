@@ -5,6 +5,7 @@ from fastapi.encoders import jsonable_encoder
 
 from app.db.base import Base
 from app.db.connection import engine
+from app.health import router as health_router
 from app.modules.controller import tea
 from app.rpc.dispatcher import dispatch
 
@@ -20,6 +21,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+app.include_router(health_router)
 
 
 @app.post("/api")
