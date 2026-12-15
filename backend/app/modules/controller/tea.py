@@ -34,6 +34,7 @@ async def edit(data: EditTea) -> OutTea | None:
 
         return OutTea.model_validate(tea)
 
+
 @rpc("tea.get")
 async def get(data: InId) -> OutTea:
     async with async_session_factory() as session:
