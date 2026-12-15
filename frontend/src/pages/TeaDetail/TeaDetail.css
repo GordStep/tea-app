@@ -175,6 +175,12 @@
   color: var(--text-secondary);
 }
 
+.detail-action-error {
+  margin: 16px 0 0;
+  color: var(--danger-text);
+  line-height: 20px;
+}
+
 @media (max-width: 700px) {
   .detail-header {
     padding: 16px;

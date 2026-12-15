@@ -15,7 +15,7 @@ interface TeaEditProps {
   teas: Tea[];
   shops: string[];
   regions: string[];
-  onSave: (tea: Tea) => number;
+  onSave: (tea: Tea) => Promise<number>;
 }
 
 interface TeaEditFormProps extends TeaEditProps {
@@ -31,6 +31,7 @@ interface FormState {
   shop: string;
   temperature: string;
   amount: string;
+  priceG: string;
   rating: TeaRating;
   description: string;
 }
@@ -46,12 +47,14 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     shop: tea.shop,
     temperature: tea.temperature,
     amount: tea.amount.replace(/\s*г\s*$/, ''),
+    priceG: tea.price_g,
     rating: tea.rating,
     description: tea.description,
   });
   const [error, setError] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
-  const update = <K extends keyof FormState,>(key: K, value: FormState[K]) => {
+  const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
     setError('');
   };
@@ -63,31 +66,49 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     textarea.style.height = `${textarea.scrollHeight}px`;
   }, [form.description]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const name = form.name.trim();
     const temperature = form.temperature.trim();
     const description = form.description.trim();
+    const amount = form.amount.trim();
+    const priceG = form.priceG.trim();
 
-    if (!name || !temperature || !description) {
-      setError('Заполните название, температуру и описание без пробелов.');
+    if (!name || !temperature || !description || !form.region || !form.shop) {
+      setError('Заполните название, регион, магазин, температуру и описание.');
+      return;
+    }
+    if (!amount || !Number.isFinite(Number(amount)) || Number(amount) < 0) {
+      setError('Остаток должен быть неотрицательным числом.');
+      return;
+    }
+    if (!priceG || !Number.isFinite(Number(priceG)) || Number(priceG) <= 0) {
+      setError('Цена за грамм должна быть положительным числом.');
       return;
     }
 
-    const savedId = onSave({
-      ...tea,
-      name,
-      type: form.type,
-      teaware: form.teaware,
-      region: form.region,
-      shop: form.shop,
-      temperature,
-      amount: `${form.amount.trim()} г`,
-      rating: form.rating,
-      description,
-      updatedAt: new Date().toISOString().slice(0, 10),
-    });
-    navigate(`/tea/${savedId}`);
+    setIsSaving(true);
+    setError('');
+    try {
+      const savedId = await onSave({
+        ...tea,
+        name,
+        type: form.type,
+        teaware: form.teaware,
+        region: form.region,
+        shop: form.shop,
+        temperature,
+        amount: `${amount} г`,
+        price_g: priceG,
+        rating: form.rating,
+        description,
+      });
+      navigate(`/tea/${savedId}`);
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : 'Не удалось сохранить карточку.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleCancel = () => {
@@ -105,6 +126,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
           type="button"
           className="edit-cancel-top"
           onClick={handleCancel}
+          disabled={isSaving}
         >
           <X size={12} />
           <span>Отмена</span>
@@ -115,7 +137,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
       </header>
 
       <div className="edit-content">
-        <form className="edit-card" onSubmit={handleSubmit}>
+        <form className="edit-card" onSubmit={(event) => void handleSubmit(event)}>
           <h1 className="edit-title">
             {isNew ? 'Создание карточки' : 'Редактирование карточки'}
           </h1>
@@ -218,9 +240,22 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                 className="edit-input"
                 type="number"
                 min="0"
-                step="1"
+                step="0.01"
                 value={form.amount}
                 onChange={(event) => update('amount', event.target.value)}
+                required
+              />
+            </label>
+
+            <label className="edit-field">
+              <span className="edit-label">Цена за грамм</span>
+              <input
+                className="edit-input"
+                type="number"
+                min="0.01"
+                step="0.01"
+                value={form.priceG}
+                onChange={(event) => update('priceG', event.target.value)}
                 required
               />
             </label>
@@ -268,12 +303,13 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                 type="button"
                 className="edit-button edit-cancel"
                 onClick={handleCancel}
+                disabled={isSaving}
               >
                 Отмена
               </button>
-              <button type="submit" className="edit-button edit-save">
+              <button type="submit" className="edit-button edit-save" disabled={isSaving}>
                 <Check size={12} />
-                <span>Сохранить</span>
+                <span>{isSaving ? 'Сохранение…' : 'Сохранить'}</span>
               </button>
             </div>
           </div>
@@ -286,7 +322,6 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
 export default function TeaEdit(props: TeaEditProps) {
   const { id } = useParams();
   const isNew = id === undefined;
-  const today = new Date().toISOString().slice(0, 10);
   const tea: Tea | undefined = isNew
     ? {
         id: 0,
@@ -299,8 +334,9 @@ export default function TeaEdit(props: TeaEditProps) {
         region: props.regions[0] ?? '',
         shop: props.shops[0] ?? '',
         amount: '0',
-        createdAt: today,
-        updatedAt: today,
+        price_g: '',
+        createdAt: '',
+        updatedAt: '',
         favorite: false,
       }
     : props.teas.find((item) => item.id === Number(id));

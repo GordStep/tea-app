@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -18,8 +19,8 @@ import './TeaDetail.css';
 
 interface TeaDetailProps {
   teas: Tea[];
-  onToggleFavorite: (id: number) => void;
-  onDelete: (id: number) => void;
+  onToggleFavorite: (id: number) => Promise<void>;
+  onDelete: (id: number) => Promise<void>;
 }
 
 function formatDate(iso: string): string {
@@ -33,6 +34,8 @@ function formatDate(iso: string): string {
 export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetailProps) {
   const navigate = useNavigate();
   const { id } = useParams();
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [error, setError] = useState('');
   const tea = teas.find((t) => t.id === Number(id));
 
   if (!tea) {
@@ -58,12 +61,21 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
     { label: 'Регион', value: tea.region },
     { label: 'Магазин', value: tea.shop },
     { label: 'Осталось', value: tea.amount },
+    { label: 'Цена за грамм', value: tea.price_g },
   ];
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!window.confirm(`Удалить «${tea.name}» из библиотеки?`)) return;
-    onDelete(tea.id);
-    navigate('/');
+
+    setIsDeleting(true);
+    setError('');
+    try {
+      await onDelete(tea.id);
+      navigate('/');
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : 'Не удалось удалить карточку.');
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -137,7 +149,7 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
             <button
               type="button"
               className={`detail-action-secondary${tea.favorite ? ' is-favorite' : ''}`}
-              onClick={() => onToggleFavorite(tea.id)}
+              onClick={() => void onToggleFavorite(tea.id)}
               aria-pressed={tea.favorite}
             >
               <Heart size={13} fill={tea.favorite ? 'currentColor' : 'none'} />
@@ -146,12 +158,18 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
             <button
               type="button"
               className="detail-action-secondary detail-action-delete"
-              onClick={handleDelete}
+              onClick={() => void handleDelete()}
+              disabled={isDeleting}
             >
               <Trash2 size={13} />
-              <span>Удалить</span>
+              <span>{isDeleting ? 'Удаление…' : 'Удалить'}</span>
             </button>
           </div>
+          {error && (
+            <p className="detail-action-error" role="alert">
+              {error}
+            </p>
+          )}
         </article>
       </div>
     </div>
