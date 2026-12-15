@@ -3,8 +3,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.encoders import jsonable_encoder
+from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import LOG_LEVEL
+from app.config import CORS_ORIGINS, LOG_LEVEL
 from app.db.connection import engine
 from app.health import router as health_router
 from app.modules.controller import tea  # noqa: F401  # регистрация RPC-методов
@@ -21,6 +22,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_methods=["POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 app.include_router(health_router)
 

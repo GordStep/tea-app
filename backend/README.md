@@ -55,6 +55,7 @@ docker compose down -v    # остановка и удаление локаль�
 | --- | --- | --- |
 | `DATABASE_URL` | `sqlite+aiosqlite:///./data/tea.db` | Подключение к SQLite |
 | `LOG_LEVEL` | `INFO` | Уровень логирования |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origins локального frontend через запятую |
 
 Пример находится в `.env.example`. Приложение не загружает `.env` автоматически: переменные нужно передать через окружение или Docker Compose.
 

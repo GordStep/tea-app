@@ -21,7 +21,7 @@ Runtime-зависимости находятся в `requirements.txt`, dev-з�
 ## Структура
 
 - `app/main.py` — FastAPI, логирование, lifespan и `POST /api`.
-- `app/config.py` — `DATABASE_URL`, `LOG_LEVEL`, создание каталога SQLite.
+- `app/config.py` — `DATABASE_URL`, `LOG_LEVEL`, `CORS_ORIGINS`, создание каталога SQLite.
 - `app/health.py` — `/health/live` и `/health/ready`.
 - `app/db/base.py` — базовый класс `Base`.
 - `app/db/connection.py` — async engine и `async_session_factory`.

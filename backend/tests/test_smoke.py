@@ -22,6 +22,33 @@ async def test_health_ready_unavailable(client, monkeypatch):
     assert response.json() == {"status": "unavailable"}
 
 
+async def test_cors_allows_local_frontend(client):
+    response = await client.options(
+        "/api",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    assert "POST" in response.headers["access-control-allow-methods"]
+    assert "Content-Type" in response.headers["access-control-allow-headers"]
+
+
+async def test_cors_rejects_unknown_origin(client):
+    response = await client.options(
+        "/api",
+        headers={
+            "Origin": "https://example.com",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert response.status_code == 400
+    assert "access-control-allow-origin" not in response.headers
+
+
 async def test_method_not_found(client):
     response = await client.post(
         "/api",
