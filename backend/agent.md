@@ -62,7 +62,8 @@ Fulltext-поиск, миграции и автоматические тесты
   - `tea.py` — операции с чаем;
   - `shop.py` — операции со справочником магазинов;
   - `region.py` — операции со справочником регионов;
-  - `auth.py` — REST-эндпоинты `/auth/register`, `/auth/token`, `/users/me` (`GET`/`PATCH`), `/users/me/password`.
+  - `auth.py` — REST-эндпоинты `/auth/register`, `/auth/token`, `/users/me` (`GET`/`PATCH`), `/users/me/password`;
+  - `default_data.py` — стартовая библиотека из 8 чаёв, 3 магазинов и 7 регионов, создаваемая при регистрации.
 - `app/rpc/registry.py` — реестр методов и декоратор `@rpc`; обработчик может принимать необязательный второй аргумент `current_user`.
 - `app/rpc/dispatcher.py` — поиск метода, валидация параметров, передача `current_user`, вызов обработчика и обработка ошибок.
 - `app/rpc/errors.py` — исключение `RpcError` для ошибок приложения.
@@ -181,8 +182,9 @@ docker compose down           # остановка с сохранением д�
 ## Авторизация
 
 - `POST /auth/register` — JSON `username`, `password`, необязательные `email`,
-  `full_name`, `language` (`ru`/`en`); создаёт пользователя с Argon2-хешем пароля
-  и возвращает `OutUser` (`201`), дубликат имени — `409`.
+  `full_name`, `language` (`ru`/`en`); создаёт пользователя с Argon2-хешем пароля,
+  стартовую библиотеку (8 чаёв, 3 магазина, 7 регионов) в одной транзакции и
+  возвращает `OutUser` (`201`), дубликат имени — `409`.
 - `POST /auth/token` — OAuth2 Password Flow: form-data `username`, `password`;
   возвращает `{"access_token": "...", "token_type": "bearer"}`.
 - `GET /users/me` — профиль текущего пользователя; требует Bearer-токен.

@@ -67,7 +67,8 @@ production сгенерируйте ключ командой `openssl rand -hex
 ## Авторизация
 
 - `POST /auth/register` — JSON: `username`, `password`, необязательные `email`,
-  `full_name`, `language` (`ru`/`en`).
+  `full_name`, `language` (`ru`/`en`). Создаёт пользователя и стартовую
+  библиотеку из 8 чаёв, 3 магазинов и 7 регионов.
 - `POST /auth/token` — OAuth2 Password Flow, form-data: `username`, `password`.
   Возвращает `access_token` и `token_type: "bearer"`.
 - `GET /users/me` — профиль текущего пользователя, требует Bearer-токен.

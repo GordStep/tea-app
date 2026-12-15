@@ -30,6 +30,7 @@ FastAPI:
 | `app/modules/orm/user.py` | ORM-таблица `users` |
 | `app/modules/models/user.py` | Pydantic-модели `RegisterUser`, `OutUser`, `Token`, `TokenData` |
 | `app/modules/controller/auth.py` | REST-эндпоинты `/auth/register`, `/auth/token`, `/users/me` |
+| `app/modules/controller/default_data.py` | стартовая библиотека из 8 чаёв, 3 магазинов и 7 регионов при регистрации |
 | `app/main.py` | подключение auth-роутера и защита `/api` |
 | `app/rpc/registry.py` | поддержка обработчиков с необязательным `current_user` |
 | `app/rpc/dispatcher.py` | передача `current_user` в обработчик |
@@ -215,7 +216,9 @@ REST-эндпоинты.
 
 - `POST /auth/register` — принимает JSON, проверяет имя/пароль, сохраняет
   Argon2-хеш и выбранный язык (`ru`/`en`), возвращает `201` и `OutUser` без
-  пароля. Дубликат имени — `409`.
+  пароля. Дубликат имени — `409`. В той же транзакции создаётся стартовая
+  библиотека из 8 чаёв, 3 магазинов и 7 регионов — данные лежат в
+  `app/modules/controller/default_data.py`.
 - `GET /users/me` — защищён `get_current_active_user`, возвращает профиль.
 - `PATCH /users/me` — обновляет `email`, `full_name` и/или `language`.
   В JSON frontend использует camelCase (`fullName`); `email`/`fullName` можно
@@ -281,8 +284,8 @@ REST-эндпоинты.
      -d '{"jsonrpc":"2.0","method":"tea.list","params":{},"id":1}'
    ```
 
-Без токена `/api` вернёт `401`. Второй пользователь увидит пустой список и
-получит `-32001` при попытке открыть карточку первого.
+Без токена `/api` вернёт `401`. Второй пользователь получит свою стартовую
+библиотеку и `-32001` при попытке открыть карточку первого.
 
 Frontend (`http://localhost:5173`) использует эти же эндпоинты через nginx:
 страницы входа/регистрации, профиль, смена языка и пароля, а также JSON-RPC
