@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.config import ACCESS_TOKEN_EXPIRE_MINUTES
 from app.db.connection import async_session_factory
+from app.modules.controller.default_data import seed_default_data
 from app.modules.models.user import ChangePassword, OutUser, RegisterUser, Token, UpdateUser
 from app.modules.orm.user import User
 from app.security import (
@@ -41,6 +42,8 @@ async def register(data: RegisterUser) -> OutUser:
         )
         session.add(user)
         try:
+            await session.flush()
+            await seed_default_data(session, user.id)
             await session.commit()
         except IntegrityError:
             await session.rollback()

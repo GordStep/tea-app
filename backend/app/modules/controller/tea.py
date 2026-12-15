@@ -36,7 +36,7 @@ TEA_LOAD_OPTIONS = (
 )
 
 
-def _search_key(name: str, description: str) -> str:
+def build_search_key(name: str, description: str) -> str:
     return f"{name}\n{description}".lower()
 
 
@@ -117,7 +117,7 @@ async def add(data: AddTea, current_user: User) -> OutTea:
             rating=data.rating,
             teaware=data.teaware.value,
             description=data.description,
-            search_key=_search_key(data.name, data.description),
+            search_key=build_search_key(data.name, data.description),
             temperature=data.temperature,
             region=region,
             shop=shop,
@@ -152,7 +152,7 @@ async def edit(data: EditTea, current_user: User) -> OutTea:
         for field, value in changes.items():
             setattr(tea, field, value)
 
-        tea.search_key = _search_key(tea.name, tea.description)
+        tea.search_key = build_search_key(tea.name, tea.description)
         tea.updated_at = date.today()
         await session.commit()
         return _out_tea(tea)
