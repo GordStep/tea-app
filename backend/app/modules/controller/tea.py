@@ -1,6 +1,7 @@
 from sqlalchemy import select
 
 from app.db.connection import async_session_factory
+from app.exceptions import TeaNotFoundError
 from app.models import InId, InFilter
 from app.modules.models.tea import AddTea, EditTea, ListTea, OutTea
 from app.modules.orm.tea import Tea
@@ -22,7 +23,7 @@ async def edit(data: EditTea) -> OutTea | None:
     async with async_session_factory() as session:
         tea = await session.get(Tea, data.id)
         if tea is None:
-            raise ValueError("Tea not found")
+            raise TeaNotFoundError
 
         for field, value in data.model_dump(exclude_unset=True).items():
             if field != "id":
@@ -38,7 +39,7 @@ async def get(data: InId) -> OutTea:
     async with async_session_factory() as session:
         tea = await session.get(Tea, data.id)
         if tea is None:
-            raise ValueError("Tea not found")
+            raise TeaNotFoundError
         return OutTea.model_validate(tea)
 
 

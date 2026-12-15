@@ -29,6 +29,7 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - `app/db/base.py` — базовый класс SQLAlchemy `Base`.
 - `app/db/connection.py` — async engine и фабрика сессий `async_session_factory`.
 - `app/models.py` — общие входные модели, например `InId` и `InFilter`.
+- `app/exceptions.py` — доменные исключения, например `TeaNotFoundError`.
 - `app/modules/models/` — Pydantic-модели конкретной предметной области.
 - `app/modules/orm/` — ORM-модели SQLAlchemy.
 - `app/modules/controller/` — RPC-обработчики; операции с чаем находятся в `tea.py`.
@@ -44,11 +45,12 @@ Backend предоставляет JSON-RPC API для работы с карт�
 
 ## Конфигурация и база данных
 
-`DATABASE_URL` читается через `os.getenv` в `app/config.py`.
+`DATABASE_URL` и `LOG_LEVEL` читаются через `os.getenv` в `app/config.py`.
 
 - Значение по умолчанию для запуска на хосте: `postgresql+asyncpg://tea:tea@localhost:5432/tea`.
 - В Docker Compose используется `postgresql+asyncpg://tea:tea@db:5432/tea`, где `db` — имя сервиса PostgreSQL.
 - `.env.example` является примером. Приложение самостоятельно не загружает `.env`; переменную нужно передать через окружение или Docker Compose.
+- `LOG_LEVEL` задаёт уровень логирования приложения, по умолчанию `INFO`.
 
 Локальные параметры PostgreSQL: пользователь `tea`, пароль `tea`, база `tea`, порт `5432`. Volume `postgres_data` сохраняет данные между перезапусками. Команда `docker compose down -v` удаляет этот volume вместе с данными.
 
@@ -127,6 +129,8 @@ curl -X POST http://localhost:8000/api \
 ```
 
 Обработчик принимает один аргумент `data`, аннотированный Pydantic-моделью, и регистрируется через `@rpc("method.name")`. Диспетчер выполняет `model_validate(params)` и возвращает результат либо JSON-RPC ошибку.
+
+Коды ошибок: `-32600` — некорректный запрос, `-32601` — метод не найден, `-32602` — некорректные параметры (с деталями валидации), `-32001` — чай не найден, `-32603` — внутренняя ошибка. Неожиданные исключения логируются с traceback на сервере, но клиенту возвращается общее сообщение без внутренних деталей.
 
 При добавлении нового модуля обработчиков его необходимо импортировать при инициализации приложения, как `app.modules.controller.tea` в `app/main.py`: без импорта декораторы не выполнятся и методы не попадут в реестр.
 

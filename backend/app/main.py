@@ -1,12 +1,16 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.encoders import jsonable_encoder
 
+from app.config import LOG_LEVEL
 from app.db.connection import engine
 from app.health import router as health_router
 from app.modules.controller import tea
 from app.rpc.dispatcher import dispatch
+
+logging.basicConfig(level=getattr(logging, LOG_LEVEL.upper(), logging.INFO))
 
 
 @asynccontextmanager
