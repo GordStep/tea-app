@@ -100,4 +100,4 @@ ruff format --check app tests migrations
 
 Тесты применяют реальные миграции к `.pytest_cache/tea_test.sqlite3` и удаляют файл после завершения. Основную `data/tea.db` они не используют.
 
-После изменений запуска дополнительно проверить `alembic upgrade head`, старт Uvicorn, `/health/live`, `/health/ready`, `tea.add`, `tea.get`, `tea.list` и `tea.edit`. Для Docker дополнительно выполнить `docker compose config` и проверить сохранность volume после перезапуска.
+После изменений запуска дополнительно проверить `alembic upgrade head`, старт Uvicorn, `/health/live`, `/health/ready`, `tea.add`, `tea.get`, `tea.list`, `tea.edit` и `tea.delete`. Для Docker дополнительно выполнить `docker compose config` и проверить сохранность volume после перезапуска.

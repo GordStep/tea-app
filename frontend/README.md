@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Tea App — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React-интерфейс библиотеки чая. Работает с Python backend через JSON-RPC и сохраняет операции в SQLite через API.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Сначала запустить backend по инструкции из корневого `README.md`, затем выполнить из `frontend`:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Приложение открывается на `http://localhost:5173`.
+
+## API
+
+Используется `POST /api` с методами `tea.list`, `tea.add`, `tea.get`, `tea.edit` и `tea.delete`.
+
+Адрес задаётся переменной `VITE_API_URL`:
+
+```text
+VITE_API_URL=http://localhost:8000/api
+```
+
+Пример находится в `.env.example`. Значение по умолчанию совпадает с локальным backend. CORS настраивается на backend через `CORS_ORIGINS`.
+
+Клиент и адаптер моделей находятся в `src/api/tea.ts`. Поля `amount` и `price_g` принимаются как десятичные строки. Для отображения остатка добавляется суффикс `г`; даты `createdAt` и `updatedAt` приходят с сервера.
+
+## Возможности
+
+- загрузка карточек из SQLite через backend;
+- создание и редактирование всех полей, включая `price_g`;
+- избранное и удаление;
+- поиск, сортировка, фильтры и пагинация на клиенте;
+- светлая, тёмная и системная темы;
+- состояния загрузки и сохранения;
+- повторное подключение и отображение ошибок без демо-данных.
+
+## Проверки
+
+```bash
+npm run lint
+npm run build
+```
+
+Production-сборка создаётся в `dist/`. Для её просмотра можно выполнить `npm run preview`.
+
+Автоматических frontend-тестов пока нет. Правила структуры и разработки описаны в `frontend/agent.md`.
