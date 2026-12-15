@@ -17,7 +17,15 @@ SQLAlchemy 2 (async).
 
 ## Запуск
 
-Все команды выполняются из каталога `backend`.
+Полный стек (frontend + backend + PostgreSQL) запускается из корня проекта:
+
+```bash
+docker compose up --build
+```
+
+Frontend будет доступен на `http://localhost:5173`, запросы `/api` проксируются
+через nginx в backend. Команды ниже выполняются из каталога `backend` и поднимают
+только backend и PostgreSQL.
 
 ```bash
 docker compose up --build

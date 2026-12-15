@@ -16,10 +16,23 @@
 - **Oxlint** — статическая проверка JavaScript/TypeScript и React-правил.
 - **CSS** — обычные CSS-файлы, глобальные стили и CSS-переменные; CSS-фреймворк не используется.
 - **npm** — установка зависимостей и запуск scripts из `package.json`.
+- **Docker** — production-сборка frontend в образе nginx; запросы `/api` проксируются в сервис `backend`.
 
 Точные версии и диапазоны зависимостей находятся в `package.json`, разрешённые версии зафиксированы в `package-lock.json`.
 
 ## Установка и запуск
+
+### Вместе с backend через Docker
+
+Команда выполняется из корня проекта:
+
+```bash
+docker compose up --build
+```
+
+Frontend будет доступен на `http://localhost:5173`. Контейнер собирает production-сборку Vite и раздаёт её через nginx; `/api` проксируется в `backend:8000`. Для этого используются `frontend/Dockerfile` и `frontend/nginx.conf`.
+
+### Локальная разработка
 
 Все команды выполняются из каталога `frontend`.
 
@@ -43,6 +56,9 @@ npm run preview  # локальный просмотр production-сборки
 ## Конфигурация инструментов
 
 - `vite.config.ts` — Vite с плагином `@vitejs/plugin-react`; алиасы и proxy для backend не настроены.
+- `Dockerfile` — многоступенчатая сборка: `node:24-bookworm-slim` выполняет `npm ci` и `npm run build`, затем nginx раздаёт `dist/`.
+- `nginx.conf` — раздача статики, SPA-fallback на `index.html` и proxy `/api` → `backend:8000`.
+- `.dockerignore` — исключает `node_modules`, `dist` и служебные файлы из build context.
 - `tsconfig.json` — project references на конфигурации приложения и Node.
 - `tsconfig.app.json` — исходники из `src`, JSX React, ES2023, bundler module resolution и проверки неиспользуемых переменных.
 - `tsconfig.node.json` — конфигурация TypeScript для Vite-файлов.
@@ -79,6 +95,8 @@ npm run preview  # локальный просмотр production-сборки
 - `src/data/teas.ts` — демонстрационные данные.
 - `src/styles/global.css` — глобальные стили и базовые правила.
 - `src/styles/variables.css` — дизайн-токены и CSS-переменные.
+- `Dockerfile`, `nginx.conf`, `.dockerignore` — сборка и раздача frontend в Docker.
+- Корневой `docker-compose.yml` — единый запуск frontend, backend и PostgreSQL.
 
 Страницы и крупные компоненты размещаются в собственных директориях вместе с их CSS, например `src/pages/Library/Library.tsx` и `Library.css`. Импорты выполняются относительными путями; алиасы в конфигурации отсутствуют.
 
@@ -117,3 +135,12 @@ npm run build
 ```
 
 Автоматических тестов в проекте пока нет. Для визуальных изменений дополнительно проверить затронутые маршруты в dev-сервере или через `npm run preview` после сборки.
+
+Проверить Docker-сборку frontend из корня проекта:
+
+```bash
+docker compose build frontend
+docker compose up -d frontend
+```
+
+После запуска проверить `http://localhost:5173`, SPA-маршрут вроде `/tea/1` и прокси `/api` (например, `POST http://localhost:5173/api` с методом `tea.list`).

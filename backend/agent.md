@@ -55,7 +55,7 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - `app/rpc/dispatcher.py` — поиск метода, валидация параметров, вызов обработчика и обработка ошибок.
 - `app/rpc/errors.py` — исключение `RpcError` для ошибок приложения.
 - `Dockerfile` — образ backend на `python:3.12-slim`.
-- `docker-compose.yml` — сервисы `backend` и `db`, healthcheck PostgreSQL, volume `postgres_data`.
+- `docker-compose.yml` — сервисы `backend` и `db`, healthcheck PostgreSQL, volume `postgres_data`; подключается корневым `docker-compose.yml`, который добавляет frontend.
 - `requirements.txt` — зависимости приложения.
 - `.env.example` — пример локального `DATABASE_URL`.
 - `ruff.toml` — правила Ruff, line length 120, target Python 3.10.
@@ -100,9 +100,11 @@ frontend. Неизвестные названия при `tea.add` и `tea.edit`
 
 ## Запуск
 
-Все команды выполняются из каталога `backend`.
+Команды ниже выполняются из каталога `backend` и поднимают backend вместе с
+PostgreSQL. Полный стек с frontend запускается из корня проекта командой
+`docker compose up --build` (см. корневой `README.md`).
 
-### Полный запуск через Docker Compose
+### Запуск backend через Docker Compose
 
 ```bash
 docker compose up --build
