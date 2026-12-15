@@ -59,6 +59,41 @@ a {
   flex-direction: column;
 }
 
+.app-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+}
+
+.app-error {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  padding: 12px 16px;
+  background: var(--bg-card-white);
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  color: var(--danger-text);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.app-error button {
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+}
+
 @media (max-width: 700px) {
   .app {
     flex-direction: column;

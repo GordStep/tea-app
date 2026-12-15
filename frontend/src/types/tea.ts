@@ -26,29 +26,21 @@ export interface Tea {
   temperature: string;
   region: string;
   shop: string;
-  amount: string;
+  amount: number;
   createdAt: string;
   updatedAt: string;
   favorite: boolean;
 }
 
-export const teaTypeLabels: Record<TeaType, string> = {
-  green: 'Зелёный',
-  white: 'Белый',
-  yellow: 'Жёлтый',
-  oolong: 'Улун',
-  red: 'Красный',
-  puer: 'Пуэр',
-  herbal: 'Травяной',
-};
+export interface DirectoryItem {
+  id: number;
+  name: string;
+}
 
-export const teawareLabels: Record<Teaware, string> = {
-  gaiwan: 'Гайвань',
-  teapot: 'Чайник',
-  brewer: 'Заварник',
-  cup: 'Чашка',
-  other: 'Другое',
-};
+export interface TeaList {
+  items: Tea[];
+  total: number;
+}
 
 export const teaTypeOrder: TeaType[] = [
   'green',
@@ -67,11 +59,3 @@ export const teawareOrder: Teaware[] = [
   'cup',
   'other',
 ];
-
-export function pluralTeas(n: number): string {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return `${n} чай`;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} чая`;
-  return `${n} чаёв`;
-}

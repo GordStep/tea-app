@@ -212,3 +212,10 @@
     margin-left: 0;
   }
 }
+
+.detail-error {
+  margin: 0 0 16px;
+  color: var(--danger-text);
+  font-size: 13px;
+  line-height: 20px;
+}

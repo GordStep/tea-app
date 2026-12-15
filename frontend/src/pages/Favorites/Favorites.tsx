@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import Header from '../../components/Header/Header';
 import type { SortMode } from '../../components/Header/Header';
 import TeaCard from '../../components/TeaCard/TeaCard';
+import { useI18n } from '../../i18n/useI18n';
 import type { Tea, TeaType, Teaware } from '../../types/tea';
-import { pluralTeas } from '../../types/tea';
 import '../Library/Library.css';
 
 interface FavoritesProps {
@@ -20,6 +20,7 @@ export default function Favorites({
   selectedVessels,
   onToggleFavorite,
 }: FavoritesProps) {
+  const { t, language, formatTeaCount } = useI18n();
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('name');
@@ -41,21 +42,23 @@ export default function Favorites({
       );
     }
     return [...result].sort((a, b) =>
-      sortMode === 'name' ? a.name.localeCompare(b.name, 'ru') : b.rating - a.rating,
+      sortMode === 'name'
+        ? a.name.localeCompare(b.name, language === 'ru' ? 'ru' : 'en')
+        : b.rating - a.rating,
     );
-  }, [teas, selectedTypes, selectedVessels, search, sortMode]);
+  }, [teas, selectedTypes, selectedVessels, search, sortMode, language]);
 
   return (
     <div className="page">
       <Header
-        searchPlaceholder="Поиск в избранном..."
+        searchPlaceholder={t('library.searchFavorites')}
         searchValue={search}
         onSearchChange={setSearch}
         sortMode={sortMode}
         onSortModeChange={setSortMode}
       />
 
-      <div className="library-count">{pluralTeas(filtered.length)}</div>
+      <div className="library-count">{formatTeaCount(filtered.length)}</div>
 
       <div className="library-grid">
         {filtered.map((tea) => (

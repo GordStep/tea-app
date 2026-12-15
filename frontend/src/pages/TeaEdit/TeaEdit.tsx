@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Bell, Check, ChevronDown, Star, X } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 import type { Tea, TeaRating, TeaType, Teaware } from '../../types/tea';
-import {
-  teaTypeLabels,
-  teaTypeOrder,
-  teawareLabels,
-  teawareOrder,
-} from '../../types/tea';
+import { teaTypeOrder, teawareOrder } from '../../types/tea';
 import '../../components/Header/Header.css';
 import './TeaEdit.css';
 
@@ -15,7 +11,7 @@ interface TeaEditProps {
   teas: Tea[];
   shops: string[];
   regions: string[];
-  onSave: (tea: Tea) => number;
+  onSave: (tea: Tea) => Promise<number>;
 }
 
 interface TeaEditFormProps extends TeaEditProps {
@@ -36,6 +32,7 @@ interface FormState {
 }
 
 function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
+  const { t, teaTypeLabel, teawareLabel, formatError } = useI18n();
   const navigate = useNavigate();
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const [form, setForm] = useState<FormState>({
@@ -45,11 +42,12 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     region: tea.region,
     shop: tea.shop,
     temperature: tea.temperature,
-    amount: tea.amount.replace(/\s*г\s*$/, ''),
+    amount: String(tea.amount),
     rating: tea.rating,
     description: tea.description,
   });
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   const update = <K extends keyof FormState,>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -63,31 +61,46 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
     textarea.style.height = `${textarea.scrollHeight}px`;
   }, [form.description]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const name = form.name.trim();
     const temperature = form.temperature.trim();
     const description = form.description.trim();
 
     if (!name || !temperature || !description) {
-      setError('Заполните название, температуру и описание без пробелов.');
+      setError(t('teaForm.requiredError'));
       return;
     }
 
-    const savedId = onSave({
-      ...tea,
-      name,
-      type: form.type,
-      teaware: form.teaware,
-      region: form.region,
-      shop: form.shop,
-      temperature,
-      amount: `${form.amount.trim()} г`,
-      rating: form.rating,
-      description,
-      updatedAt: new Date().toISOString().slice(0, 10),
-    });
-    navigate(`/tea/${savedId}`);
+    const amountText = form.amount.trim();
+    const amount = Number(amountText);
+    if (!amountText || !Number.isInteger(amount) || amount < 0) {
+      setError(t('teaForm.amountError'));
+      return;
+    }
+
+    setSaving(true);
+    setError('');
+    try {
+      const savedId = await onSave({
+        ...tea,
+        name,
+        type: form.type,
+        teaware: form.teaware,
+        region: form.region,
+        shop: form.shop,
+        temperature,
+        amount,
+        rating: form.rating,
+        description,
+        updatedAt: new Date().toISOString().slice(0, 10),
+      });
+      navigate(`/tea/${savedId}`);
+    } catch (saveError) {
+      setError(formatError(saveError));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleCancel = () => {
@@ -107,9 +120,13 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
           onClick={handleCancel}
         >
           <X size={12} />
-          <span>Отмена</span>
+          <span>{t('common.cancel')}</span>
         </button>
-        <button type="button" className="header-bell" aria-label="Уведомления">
+        <button
+          type="button"
+          className="header-bell"
+          aria-label={t('header.notifications')}
+        >
           <Bell size={16} />
         </button>
       </header>
@@ -117,13 +134,13 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
       <div className="edit-content">
         <form className="edit-card" onSubmit={handleSubmit}>
           <h1 className="edit-title">
-            {isNew ? 'Создание карточки' : 'Редактирование карточки'}
+            {isNew ? t('teaForm.createTitle') : t('teaForm.editTitle')}
           </h1>
-          <p className="edit-subtitle">{isNew ? 'Новый чай' : tea.name}</p>
+          <p className="edit-subtitle">{isNew ? t('teaForm.newSubtitle') : tea.name}</p>
 
           <div className="edit-fields">
             <label className="edit-field">
-              <span className="edit-label">Название</span>
+              <span className="edit-label">{t('teaForm.name')}</span>
               <input
                 className="edit-input"
                 type="text"
@@ -134,7 +151,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <label className="edit-field">
-              <span className="edit-label">Тип чая</span>
+              <span className="edit-label">{t('teaForm.type')}</span>
               <span className="edit-select">
                 <select
                   value={form.type}
@@ -142,7 +159,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                 >
                   {teaTypeOrder.map((type) => (
                     <option key={type} value={type}>
-                      {teaTypeLabels[type]}
+                      {teaTypeLabel(type)}
                     </option>
                   ))}
                 </select>
@@ -151,7 +168,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <label className="edit-field">
-              <span className="edit-label">Посуда</span>
+              <span className="edit-label">{t('teaForm.teaware')}</span>
               <span className="edit-select">
                 <select
                   value={form.teaware}
@@ -159,7 +176,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                 >
                   {teawareOrder.map((teaware) => (
                     <option key={teaware} value={teaware}>
-                      {teawareLabels[teaware]}
+                      {teawareLabel(teaware)}
                     </option>
                   ))}
                 </select>
@@ -168,7 +185,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <label className="edit-field">
-              <span className="edit-label">Регион</span>
+              <span className="edit-label">{t('teaForm.region')}</span>
               <span className="edit-select">
                 <select
                   value={form.region}
@@ -185,7 +202,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <label className="edit-field">
-              <span className="edit-label">Магазин</span>
+              <span className="edit-label">{t('teaForm.shop')}</span>
               <span className="edit-select">
                 <select
                   value={form.shop}
@@ -202,7 +219,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <label className="edit-field">
-              <span className="edit-label">Температура</span>
+              <span className="edit-label">{t('teaForm.temperature')}</span>
               <input
                 className="edit-input"
                 type="text"
@@ -213,7 +230,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <label className="edit-field">
-              <span className="edit-label">Осталось, г</span>
+              <span className="edit-label">{t('teaForm.amount')}</span>
               <input
                 className="edit-input"
                 type="number"
@@ -226,15 +243,15 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
             </label>
 
             <div className="edit-field edit-rating">
-              <span className="edit-label">Оценка</span>
-              <div className="edit-rating-stars" role="group" aria-label="Оценка">
+              <span className="edit-label">{t('teaForm.rating')}</span>
+              <div className="edit-rating-stars" role="group" aria-label={t('teaForm.rating')}>
                 {([1, 2, 3, 4, 5] as const).map((value) => (
                   <button
                     key={value}
                     type="button"
                     className={`edit-rating-star${value <= form.rating ? ' is-filled' : ''}`}
                     onClick={() => update('rating', value)}
-                    aria-label={`${value} из 5`}
+                    aria-label={t('teaForm.ratingAria', { value })}
                     aria-pressed={form.rating === value}
                   >
                     <Star size={20} fill="currentColor" strokeWidth={0} />
@@ -245,7 +262,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
           </div>
 
           <label className="edit-field edit-description">
-            <span className="edit-label">Описание</span>
+            <span className="edit-label">{t('teaForm.description')}</span>
             <textarea
               ref={descriptionRef}
               className="edit-input edit-description-input"
@@ -269,11 +286,15 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                 className="edit-button edit-cancel"
                 onClick={handleCancel}
               >
-                Отмена
+                {t('common.cancel')}
               </button>
-              <button type="submit" className="edit-button edit-save">
+              <button
+                type="submit"
+                className="edit-button edit-save"
+                disabled={saving}
+              >
                 <Check size={12} />
-                <span>Сохранить</span>
+                <span>{t('common.save')}</span>
               </button>
             </div>
           </div>
@@ -284,6 +305,7 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
 }
 
 export default function TeaEdit(props: TeaEditProps) {
+  const { t } = useI18n();
   const { id } = useParams();
   const isNew = id === undefined;
   const today = new Date().toISOString().slice(0, 10);
@@ -298,7 +320,7 @@ export default function TeaEdit(props: TeaEditProps) {
         temperature: '',
         region: props.regions[0] ?? '',
         shop: props.shops[0] ?? '',
-        amount: '0',
+        amount: 0,
         createdAt: today,
         updatedAt: today,
         favorite: false,
@@ -309,7 +331,7 @@ export default function TeaEdit(props: TeaEditProps) {
     return (
       <div className="page">
         <div className="edit-content">
-          <p className="edit-missing">Чай не найден.</p>
+          <p className="edit-missing">{t('teaForm.notFound')}</p>
         </div>
       </div>
     );

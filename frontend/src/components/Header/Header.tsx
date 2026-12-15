@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Check, ChevronDown, Search } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 import './Header.css';
 
 export type SortMode = 'name' | 'rating';
@@ -12,11 +13,6 @@ interface HeaderProps {
   onSortModeChange: (mode: SortMode) => void;
 }
 
-const sortLabels: Record<SortMode, string> = {
-  name: 'По названию',
-  rating: 'По рейтингу',
-};
-
 export default function Header({
   searchPlaceholder,
   searchValue,
@@ -24,8 +20,13 @@ export default function Header({
   sortMode,
   onSortModeChange,
 }: HeaderProps) {
+  const { t } = useI18n();
   const [sortOpen, setSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
+  const sortLabels: Record<SortMode, string> = {
+    name: t('header.byName'),
+    rating: t('header.byRating'),
+  };
 
   useEffect(() => {
     if (!sortOpen) return;
@@ -58,7 +59,7 @@ export default function Header({
           aria-haspopup="listbox"
           aria-expanded={sortOpen}
         >
-          <span>Сортировка</span>
+          <span>{t('header.sort')}</span>
           <ChevronDown size={12} className="header-sort-icon" />
         </button>
         {sortOpen && (
@@ -83,7 +84,11 @@ export default function Header({
         )}
       </div>
 
-      <button type="button" className="header-bell" aria-label="Уведомления">
+      <button
+        type="button"
+        className="header-bell"
+        aria-label={t('header.notifications')}
+      >
         <Bell size={16} />
       </button>
     </header>

@@ -1,6 +1,6 @@
 import { Coffee, Star } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 import type { Tea } from '../../types/tea';
-import { teaTypeLabels, teawareLabels } from '../../types/tea';
 import './TeaCard.css';
 
 interface TeaCardProps {
@@ -10,6 +10,7 @@ interface TeaCardProps {
 }
 
 export default function TeaCard({ tea, onClick, onToggleFavorite }: TeaCardProps) {
+  const { t, teaTypeLabel, teawareLabel } = useI18n();
   const filledStars = tea.rating;
 
   return (
@@ -23,7 +24,7 @@ export default function TeaCard({ tea, onClick, onToggleFavorite }: TeaCardProps
         <button
           type="button"
           className={`tea-card-favorite${tea.favorite ? ' is-favorite' : ''}`}
-          aria-label={tea.favorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+          aria-label={tea.favorite ? t('teaCard.removeFavorite') : t('teaCard.addFavorite')}
           aria-pressed={tea.favorite}
           onClick={() => onToggleFavorite?.(tea.id)}
         >
@@ -36,10 +37,13 @@ export default function TeaCard({ tea, onClick, onToggleFavorite }: TeaCardProps
       </div>
 
       <div className="tea-card-tagrow">
-        <span className="tea-card-tag">{teaTypeLabels[tea.type]}</span>
+        <span className="tea-card-tag">{teaTypeLabel(tea.type)}</span>
       </div>
 
-      <div className="tea-card-stars" aria-label={`Рейтинг ${tea.rating} из 5`}>
+      <div
+        className="tea-card-stars"
+        aria-label={t('teaCard.rating', { rating: tea.rating })}
+      >
         {Array.from({ length: 5 }, (_, i) => (
           <Star
             key={i}
@@ -53,7 +57,7 @@ export default function TeaCard({ tea, onClick, onToggleFavorite }: TeaCardProps
 
       <div className="tea-card-vessel">
         <Coffee size={14} className="tea-card-vessel-icon" />
-        <span>{teawareLabels[tea.teaware]}</span>
+        <span>{teawareLabel(tea.teaware)}</span>
       </div>
 
       <p className="tea-card-description">{tea.description}</p>

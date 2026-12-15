@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -10,8 +11,8 @@ import {
   Thermometer,
   Trash2,
 } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 import type { Tea } from '../../types/tea';
-import { teaTypeLabels } from '../../types/tea';
 import '../../components/Header/Header.css';
 import '../../components/TeaCard/TeaCard.css';
 import './TeaDetail.css';
@@ -19,21 +20,15 @@ import './TeaDetail.css';
 interface TeaDetailProps {
   teas: Tea[];
   onToggleFavorite: (id: number) => void;
-  onDelete: (id: number) => void;
-}
-
-function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  onDelete: (id: number) => Promise<void>;
 }
 
 export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetailProps) {
+  const { t, teaTypeLabel, formatDate, formatError } = useI18n();
   const navigate = useNavigate();
   const { id } = useParams();
-  const tea = teas.find((t) => t.id === Number(id));
+  const [error, setError] = useState('');
+  const tea = teas.find((item) => item.id === Number(id));
 
   if (!tea) {
     return (
@@ -41,11 +36,11 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
         <header className="detail-header">
           <button type="button" className="detail-back" onClick={() => navigate(-1)}>
             <ArrowLeft size={12} />
-            <span>Назад</span>
+            <span>{t('common.back')}</span>
           </button>
         </header>
         <div className="detail-content">
-          <p className="detail-missing">Чай не найден.</p>
+          <p className="detail-missing">{t('teaForm.notFound')}</p>
         </div>
       </div>
     );
@@ -54,16 +49,21 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
   const filledStars = tea.rating;
 
   const meta: Array<{ label: string; value: string }> = [
-    { label: 'Тип чая', value: teaTypeLabels[tea.type] },
-    { label: 'Регион', value: tea.region },
-    { label: 'Магазин', value: tea.shop },
-    { label: 'Осталось', value: tea.amount },
+    { label: t('teaDetail.type'), value: teaTypeLabel(tea.type) },
+    { label: t('teaDetail.region'), value: tea.region },
+    { label: t('teaDetail.shop'), value: tea.shop },
+    { label: t('teaDetail.remaining'), value: `${tea.amount} ${t('common.unitGrams')}` },
   ];
 
-  const handleDelete = () => {
-    if (!window.confirm(`Удалить «${tea.name}» из библиотеки?`)) return;
-    onDelete(tea.id);
-    navigate('/');
+  const handleDelete = async () => {
+    if (!window.confirm(t('teaDetail.deleteConfirm', { name: tea.name }))) return;
+    setError('');
+    try {
+      await onDelete(tea.id);
+      navigate('/');
+    } catch (deleteError) {
+      setError(formatError(deleteError));
+    }
   };
 
   return (
@@ -71,18 +71,30 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
       <header className="detail-header">
         <button type="button" className="detail-back" onClick={() => navigate(-1)}>
           <ArrowLeft size={12} />
-          <span>Назад</span>
+          <span>{t('common.back')}</span>
         </button>
-        <button type="button" className="header-bell" aria-label="Уведомления">
+        <button
+          type="button"
+          className="header-bell"
+          aria-label={t('header.notifications')}
+        >
           <Bell size={16} />
         </button>
       </header>
 
       <div className="detail-content">
+        {error && (
+          <p className="detail-error" role="alert">
+            {error}
+          </p>
+        )}
         <article className={`detail-card tea-card--${tea.type}`}>
           <h1 className="detail-title">{tea.name}</h1>
 
-          <div className="detail-stars" aria-label={`Рейтинг ${tea.rating} из 5`}>
+          <div
+            className="detail-stars"
+            aria-label={t('teaCard.rating', { rating: tea.rating })}
+          >
             {Array.from({ length: 5 }, (_, i) => (
               <Star
                 key={i}
@@ -117,11 +129,11 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
           <div className="detail-dates">
             <span className="detail-date">
               <Calendar size={13} className="detail-date-icon" />
-              Добавлен {formatDate(tea.createdAt)}
+              {t('teaDetail.added', { date: formatDate(tea.createdAt) })}
             </span>
             <span className="detail-date">
               <Clock size={13} className="detail-date-icon" />
-              Обновлено {formatDate(tea.updatedAt)}
+              {t('teaDetail.updated', { date: formatDate(tea.updatedAt) })}
             </span>
           </div>
 
@@ -132,7 +144,7 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
               onClick={() => navigate(`/tea/${tea.id}/edit`)}
             >
               <PenLine size={12} />
-              <span>Изменить карточку</span>
+              <span>{t('teaDetail.edit')}</span>
             </button>
             <button
               type="button"
@@ -141,15 +153,17 @@ export default function TeaDetail({ teas, onToggleFavorite, onDelete }: TeaDetai
               aria-pressed={tea.favorite}
             >
               <Heart size={13} fill={tea.favorite ? 'currentColor' : 'none'} />
-              <span>В избранное</span>
+              <span>{t('teaDetail.favorite')}</span>
             </button>
             <button
               type="button"
               className="detail-action-secondary detail-action-delete"
-              onClick={handleDelete}
+              onClick={() => {
+                void handleDelete();
+              }}
             >
               <Trash2 size={13} />
-              <span>Удалить</span>
+              <span>{t('teaDetail.delete')}</span>
             </button>
           </div>
         </article>

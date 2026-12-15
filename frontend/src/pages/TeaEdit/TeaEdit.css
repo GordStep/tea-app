@@ -203,6 +203,11 @@
   color: var(--btn-primary-text);
 }
 
+.edit-save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .edit-missing {
   padding: 32px;
   color: var(--text-secondary);

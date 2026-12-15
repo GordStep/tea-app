@@ -5,8 +5,8 @@ import Header from '../../components/Header/Header';
 import type { SortMode } from '../../components/Header/Header';
 import TeaCard from '../../components/TeaCard/TeaCard';
 import NewTeaButton from '../../components/NewTeaButton/NewTeaButton';
+import { useI18n } from '../../i18n/useI18n';
 import type { Tea, TeaType, Teaware } from '../../types/tea';
-import { pluralTeas } from '../../types/tea';
 import './Library.css';
 
 const PAGE_SIZE = 8;
@@ -28,6 +28,7 @@ export default function Library({
   onAddRegion,
   onToggleFavorite,
 }: LibraryProps) {
+  const { t, language, formatTeaCount } = useI18n();
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('name');
@@ -50,9 +51,11 @@ export default function Library({
       );
     }
     return [...result].sort((a, b) =>
-      sortMode === 'name' ? a.name.localeCompare(b.name, 'ru') : b.rating - a.rating,
+      sortMode === 'name'
+        ? a.name.localeCompare(b.name, language === 'ru' ? 'ru' : 'en')
+        : b.rating - a.rating,
     );
-  }, [teas, selectedTypes, selectedVessels, search, sortMode]);
+  }, [teas, selectedTypes, selectedVessels, search, sortMode, language]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -61,14 +64,14 @@ export default function Library({
   return (
     <div className="page">
       <Header
-        searchPlaceholder="Поиск по названию, описанию, вкусу..."
+        searchPlaceholder={t('library.search')}
         searchValue={search}
         onSearchChange={setSearch}
         sortMode={sortMode}
         onSortModeChange={setSortMode}
       />
 
-      <div className="library-count">{pluralTeas(filtered.length)}</div>
+      <div className="library-count">{formatTeaCount(filtered.length)}</div>
 
       <div className="library-grid">
         {visible.map((tea) => (
@@ -89,7 +92,7 @@ export default function Library({
               className="pager-button pager-nav"
               disabled={currentPage === 1}
               onClick={() => setPage(currentPage - 1)}
-              aria-label="Предыдущая страница"
+              aria-label={t('library.previousPage')}
             >
               <ChevronLeft size={11} />
             </button>
@@ -108,7 +111,7 @@ export default function Library({
               className="pager-button pager-nav"
               disabled={currentPage === pageCount}
               onClick={() => setPage(currentPage + 1)}
-              aria-label="Следующая страница"
+              aria-label={t('library.nextPage')}
             >
               <ChevronRight size={11} />
             </button>
@@ -119,7 +122,7 @@ export default function Library({
         <div className="library-footer-right">
           <NewTeaButton onAddShop={onAddShop} onAddRegion={onAddRegion} />
           <span className="library-footer-note">
-            Показано {visible.length} из {filtered.length}
+            {t('library.shown', { shown: visible.length, total: filtered.length })}
           </span>
         </div>
       </footer>

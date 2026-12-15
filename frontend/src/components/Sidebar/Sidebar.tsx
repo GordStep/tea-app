@@ -1,13 +1,9 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Check, ChevronDown, Coffee, Heart, Leaf, Settings } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 import type { Tea, TeaType, Teaware } from '../../types/tea';
-import {
-  teaTypeLabels,
-  teaTypeOrder,
-  teawareLabels,
-  teawareOrder,
-} from '../../types/tea';
+import { teaTypeOrder, teawareOrder } from '../../types/tea';
 import './Sidebar.css';
 
 interface SidebarProps {
@@ -51,6 +47,7 @@ export default function Sidebar({
   selectedVessels,
   onToggleVessel,
 }: SidebarProps) {
+  const { t, teaTypeLabel, teawareLabel } = useI18n();
   const allTypesSelected = selectedTypes.length === 0;
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -62,7 +59,7 @@ export default function Sidebar({
     <aside className="sidebar">
       <NavLink to="/" className="sidebar-logo">
         <Coffee size={20} className="sidebar-logo-icon" />
-        <span className="sidebar-logo-text">Tea App</span>
+        <span className="sidebar-logo-text">{t('app.name')}</span>
       </NavLink>
 
       <nav className="sidebar-nav">
@@ -74,7 +71,7 @@ export default function Sidebar({
           }
         >
           <Leaf size={15} className="sidebar-nav-icon" />
-          <span>Чаи</span>
+          <span>{t('nav.teas')}</span>
         </NavLink>
         <NavLink
           to="/favorites"
@@ -83,7 +80,7 @@ export default function Sidebar({
           }
         >
           <Heart size={15} className="sidebar-nav-icon" />
-          <span>Избранное</span>
+          <span>{t('nav.favorites')}</span>
         </NavLink>
       </nav>
 
@@ -95,14 +92,14 @@ export default function Sidebar({
         aria-expanded={filtersOpen}
         onClick={() => setFiltersOpen((open) => !open)}
       >
-        <span>Фильтры</span>
+        <span>{t('nav.filters')}</span>
         <ChevronDown size={14} className="sidebar-filter-icon" />
       </button>
 
       <div className={`sidebar-filters${filtersOpen ? ' is-open' : ''}`}>
-        <p className="sidebar-caption">Тип чая</p>
+        <p className="sidebar-caption">{t('nav.teaType')}</p>
         <FilterRow
-          label="Все типы"
+          label={t('nav.allTypes')}
           count={teas.length}
           checked={allTypesSelected}
           onToggle={() => {
@@ -114,7 +111,7 @@ export default function Sidebar({
         {teaTypeOrder.map((type) => (
           <FilterRow
             key={type}
-            label={teaTypeLabels[type]}
+            label={teaTypeLabel(type)}
             count={typeCount(type)}
             checked={selectedTypes.includes(type)}
             onToggle={() => onToggleType(type)}
@@ -123,11 +120,11 @@ export default function Sidebar({
 
         <div className="sidebar-divider" />
 
-        <p className="sidebar-caption">Посуда</p>
+        <p className="sidebar-caption">{t('nav.teaware')}</p>
         {teawareOrder.map((vessel) => (
           <FilterRow
             key={vessel}
-            label={teawareLabels[vessel]}
+            label={teawareLabel(vessel)}
             count={vesselCount(vessel)}
             checked={selectedVessels.includes(vessel)}
             onToggle={() => onToggleVessel(vessel)}
@@ -142,7 +139,7 @@ export default function Sidebar({
         }
       >
         <Settings size={15} className="sidebar-nav-icon" />
-        <span>Настройки</span>
+        <span>{t('nav.settings')}</span>
       </NavLink>
     </aside>
   );

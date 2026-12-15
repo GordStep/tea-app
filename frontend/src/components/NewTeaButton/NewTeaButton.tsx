@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronUp, MapPin, Store } from 'lucide-react';
+import { useI18n } from '../../i18n/useI18n';
 import './NewTeaButton.css';
 
 type EntityType = 'shop' | 'region';
@@ -11,6 +12,7 @@ interface NewTeaButtonProps {
 }
 
 export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonProps) {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [entityType, setEntityType] = useState<EntityType | null>(null);
@@ -106,14 +108,14 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
             className="new-tea-main"
             onClick={() => navigate('/tea/new')}
           >
-            Новый чай
+            {t('newTea.button')}
           </button>
           <span className="new-tea-divider" />
           <button
             ref={triggerRef}
             type="button"
             className="new-tea-caret"
-            aria-label="Другие варианты добавления"
+            aria-label={t('newTea.moreOptions')}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
@@ -131,7 +133,7 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
               onClick={() => openDialog('shop')}
             >
               <Store size={13} />
-              <span>Новый Магазин</span>
+              <span>{t('newTea.newShop')}</span>
             </button>
             <button
               type="button"
@@ -140,7 +142,7 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
               onClick={() => openDialog('region')}
             >
               <MapPin size={13} />
-              <span>Новая Локация</span>
+              <span>{t('newTea.newRegion')}</span>
             </button>
           </div>
         )}
@@ -162,10 +164,10 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
             onSubmit={handleSubmit}
           >
             <h2 id="entity-dialog-title">
-              {entityType === 'shop' ? 'Новый магазин' : 'Новая локация'}
+              {entityType === 'shop' ? t('newTea.newShop') : t('newTea.newRegion')}
             </h2>
             <label className="entity-dialog-field">
-              <span>Название</span>
+              <span>{t('newTea.name')}</span>
               <input
                 type="text"
                 value={name}
@@ -180,14 +182,14 @@ export default function NewTeaButton({ onAddShop, onAddRegion }: NewTeaButtonPro
                 className="entity-dialog-button"
                 onClick={() => setEntityType(null)}
               >
-                Отмена
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 className="entity-dialog-button entity-dialog-save"
                 disabled={!name.trim()}
               >
-                Сохранить
+                {t('common.save')}
               </button>
             </div>
           </form>
