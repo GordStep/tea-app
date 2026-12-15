@@ -211,11 +211,21 @@ REST-эндпоинты.
 Так пользователь не может прочитать, изменить или удалить чужие данные, даже
 если знает числовой `id`.
 
-### 9. Регистрация и профиль
+### 9. Регистрация, профиль и язык
 
 - `POST /auth/register` — принимает JSON, проверяет имя/пароль, сохраняет
-  Argon2-хеш, возвращает `201` и `OutUser` без пароля. Дубликат имени — `409`.
+  Argon2-хеш и выбранный язык (`ru`/`en`), возвращает `201` и `OutUser` без
+  пароля. Дубликат имени — `409`.
 - `GET /users/me` — защищён `get_current_active_user`, возвращает профиль.
+- `PATCH /users/me` — обновляет `email`, `full_name` и/или `language`.
+  В JSON frontend использует camelCase (`fullName`); `email`/`fullName` можно
+  очистить через `null`, а `language: null` запрещён валидацией.
+- `POST /users/me/password` — принимает `currentPassword` и `newPassword`,
+  проверяет текущий пароль, сохраняет новый Argon2-хеш и отвечает `204`.
+  Неверный текущий пароль — `400`.
+- Язык хранится в `users.language`; frontend при смене языка авторизованного
+  пользователя вызывает `PATCH /users/me`, а для гостя — сохраняет выбор в
+  `localStorage`.
 - В Swagger UI есть кнопка **Authorize**: введите `username` и `password`,
   Swagger сам получит токен через `/auth/token` и будет подставлять Bearer в
   защищённые запросы.
@@ -241,14 +251,28 @@ REST-эндпоинты.
      -d "username=alice&password=secret123"
    ```
 
-3. Проверить профиль:
+3. Проверить профиль и обновить данные:
 
    ```bash
    curl http://localhost:8000/users/me \
      -H "Authorization: Bearer <ACCESS_TOKEN>"
+
+   curl -X PATCH http://localhost:8000/users/me \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <ACCESS_TOKEN>" \
+     -d '{"fullName":"Alice","email":"alice@example.com","language":"en"}'
    ```
 
-4. Вызвать JSON-RPC:
+4. Сменить пароль:
+
+   ```bash
+   curl -X POST http://localhost:8000/users/me/password \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <ACCESS_TOKEN>" \
+     -d '{"currentPassword":"secret123","newPassword":"newsecret123"}'
+   ```
+
+5. Вызвать JSON-RPC:
 
    ```bash
    curl -X POST http://localhost:8000/api \
@@ -260,11 +284,16 @@ REST-эндпоинты.
 Без токена `/api` вернёт `401`. Второй пользователь увидит пустой список и
 получит `-32001` при попытке открыть карточку первого.
 
+Frontend (`http://localhost:5173`) использует эти же эндпоинты через nginx:
+страницы входа/регистрации, профиль, смена языка и пароля, а также JSON-RPC
+для карточек и справочников.
+
 ## Ограничения и что изучить дальше
 
 Сейчас реализован базовый учебный вариант:
 
-- нет refresh-токенов, выхода и отзыва токенов;
+- выход выполняется только на клиенте удалением токена; нет refresh-токенов и
+  отзыва уже выданных JWT (в том числе после смены пароля);
 - нет подтверждения email, восстановления пароля и ограничения частоты попыток;
 - регистрация открыта всем;
 - нет ролей и OAuth2 scopes;

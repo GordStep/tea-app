@@ -12,11 +12,12 @@ Backend предоставляет JSON-RPC API для работы с карт�
 - `region.add`, `region.list`.
 
 Авторизация реализована по OAuth2 Password Flow и JWT: `POST /auth/register`,
-`POST /auth/token`, `GET /users/me`. Все методы `/api` требуют
-`Authorization: Bearer <token>`, а данные пользователей изолированы через
-`user_id`. Подробный учебный разбор — в `AUTH.md`.
+`POST /auth/token`, `GET`/`PATCH /users/me`, `POST /users/me/password`. Все методы
+`/api` требуют `Authorization: Bearer <token>`, а данные пользователей
+изолированы через `user_id`. Подробный учебный разбор — в `AUTH.md`.
 
-Frontend пока не подключён к API; профиль и тема оформления остаются локальными.
+Frontend подключён к API: вход/регистрация, профиль, язык (`ru`/`en`), чай и
+справочники работают через backend. Тема оформления пока остаётся локальной.
 Fulltext-поиск, миграции и автоматические тесты пока отсутствуют.
 
 Данные хранятся в PostgreSQL. При старте приложение подключается к БД и выполняет
@@ -61,7 +62,7 @@ Fulltext-поиск, миграции и автоматические тесты
   - `tea.py` — операции с чаем;
   - `shop.py` — операции со справочником магазинов;
   - `region.py` — операции со справочником регионов;
-  - `auth.py` — REST-эндпоинты `/auth/register`, `/auth/token`, `/users/me`.
+  - `auth.py` — REST-эндпоинты `/auth/register`, `/auth/token`, `/users/me` (`GET`/`PATCH`), `/users/me/password`.
 - `app/rpc/registry.py` — реестр методов и декоратор `@rpc`; обработчик может принимать необязательный второй аргумент `current_user`.
 - `app/rpc/dispatcher.py` — поиск метода, валидация параметров, передача `current_user`, вызов обработчика и обработка ошибок.
 - `app/rpc/errors.py` — исключение `RpcError` для ошибок приложения.
@@ -80,6 +81,7 @@ Fulltext-поиск, миграции и автоматические тесты
   - `email`, `full_name` — необязательные данные профиля;
   - `hashed_password` — хеш пароля Argon2 (сам пароль не хранится);
   - `disabled` — признак отключённого пользователя;
+  - `language` — язык интерфейса: `ru` или `en`;
   - `created_at` — дата регистрации.
 - `tea`:
   - `id` — автоинкрементный идентификатор;
@@ -122,10 +124,11 @@ frontend. Неизвестные названия при `tea.add` и `tea.edit`
 
 Локальные параметры PostgreSQL: пользователь `tea`, пароль `tea`, база `tea`, порт на хосте `5433` (внутри Docker-сети — `5432`). Volume `postgres_data` сохраняет данные между перезапусками. Команда `docker compose down -v` удаляет этот volume вместе с данными.
 
-Схема менялась дважды: у `tea` больше нет `price`, добавлены новые поля и таблицы
-`shop`/`region`, а затем таблица `users` и поле `user_id` у `tea`/`shop`/`region`.
-`create_all` не обновляет уже существующие таблицы, поэтому старую базу нужно
-мигрировать или пересоздать (`docker compose down -v` удалит данные).
+Схема менялась несколько раз: у `tea` больше нет `price`, добавлены новые поля и
+таблицы `shop`/`region`, затем таблица `users` и поле `user_id` у
+`tea`/`shop`/`region`, а также `users.language`. `create_all` не обновляет уже
+существующие таблицы, поэтому старую базу нужно мигрировать или пересоздать
+(`docker compose down -v` удалит данные).
 
 ## Запуск
 
@@ -178,11 +181,15 @@ docker compose down           # остановка с сохранением д�
 ## Авторизация
 
 - `POST /auth/register` — JSON `username`, `password`, необязательные `email`,
-  `full_name`; создаёт пользователя с Argon2-хешем пароля и возвращает `OutUser`
-  (`201`), дубликат имени — `409`.
+  `full_name`, `language` (`ru`/`en`); создаёт пользователя с Argon2-хешем пароля
+  и возвращает `OutUser` (`201`), дубликат имени — `409`.
 - `POST /auth/token` — OAuth2 Password Flow: form-data `username`, `password`;
   возвращает `{"access_token": "...", "token_type": "bearer"}`.
 - `GET /users/me` — профиль текущего пользователя; требует Bearer-токен.
+- `PATCH /users/me` — меняет `email`, `full_name`, `language`; `email`/`full_name`
+  можно очистить через `null`, `language: null` запрещён.
+- `POST /users/me/password` — меняет пароль по `currentPassword` и `newPassword`
+  (проверяет текущий, сохраняет новый Argon2-хеш, отвечает `204`).
 
 Схема в `app/security.py`: `OAuth2PasswordBearer(tokenUrl="/auth/token")`,
 `pwdlib`/Argon2, PyJWT (HS256, `sub=username`, `exp`), зависимости
@@ -316,9 +323,9 @@ Pydantic-модели в контроллере. Все запросы к дан
 ```
 
 Во входных и выходных моделях используются имена полей в snake_case; в JSON даты
-сериализуются как `createdAt` и `updatedAt` (через alias-генератор Pydantic).
-Во frontend `amount` и `temperature` пока строки; при интеграции их нужно будет
-преобразовать к формату backend (`amount` — целое число граммов).
+сериализуются как `createdAt` и `updatedAt`, а поля пользователя — как
+`fullName`/`createdAt` (через alias-генератор Pydantic). Frontend работает с
+`amount` как с числом граммов и сам добавляет единицы измерения при отображении.
 
 ### Коды ошибок
 
@@ -338,7 +345,7 @@ Pydantic-модели в контроллере. Все запросы к дан
 - Не размещать секреты в репозитории и не выводить полный `DATABASE_URL` в логи.
 - Учитывать, что `create_all` создаёт отсутствующие таблицы, но не обновляет существующую схему. Перед изменением схемы на уже развёрнутой БД нужна миграция.
 - Новые пользовательские таблицы должны содержать `user_id`, а запросы — фильтроваться по `current_user.id`. Не принимать `user_id` из входных параметров. Авторизация разобрана в `AUTH.md`.
-- Не добавлять запросы frontend к API без отдельного согласования: frontend пока работает на локальных данных.
+- Frontend уже использует этот API через `frontend/src/api/client.ts`; при изменении контракта обновлять и frontend, и документацию.
 - При изменении команд запуска, структуры, методов или правил работы обновлять этот файл и `README.md`.
 
 ## Проверки
@@ -357,9 +364,11 @@ ruff format --check app
 ```
 
 Ручной сценарий после запуска и интеграции с БД: старт PostgreSQL, старт backend,
-`/docs`, `POST /auth/register`, `POST /auth/token`, `GET /users/me`, затем с
-Bearer-токеном `shop.add`, `region.add`, `tea.add`, `tea.get`, `tea.edit`,
-`tea.list` с фильтрами и пагинацией, `tea.toggle_favorite`, `tea.delete`,
-`shop.list`, `region.list`. Отдельно проверить `401` без токена и недоступность
-чужих карточек для второго пользователя. Изменения Docker Compose дополнительно
-проверять через `docker compose config` и запуск на чистом volume.
+`/docs`, `POST /auth/register`, `POST /auth/token`, `GET /users/me`,
+`PATCH /users/me`, `POST /users/me/password`, затем с Bearer-токеном `shop.add`,
+`region.add`, `tea.add`, `tea.get`, `tea.edit`, `tea.list` с фильтрами и
+пагинацией, `tea.toggle_favorite`, `tea.delete`, `shop.list`, `region.list`.
+Отдельно проверить `401` без токена и недоступность чужих карточек для второго
+пользователя. UI-сценарий: язык, регистрация, добавление справочников и чая,
+профиль, смена пароля, выход и повторный вход. Изменения Docker Compose
+дополнительно проверять через `docker compose config` и запуск на чистом volume.

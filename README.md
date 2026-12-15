@@ -23,13 +23,22 @@ docker compose up --build
   можно изменить переменной `POSTGRES_PORT` (по умолчанию `5433`, чтобы не
   конфликтовать с локальным PostgreSQL на `5432`).
 
-### Авторизация
+### Авторизация и профиль
 
-Backend использует OAuth2 Password Flow и JWT. Порядок работы:
+Backend использует OAuth2 Password Flow и JWT. При первом открытии frontend
+предлагает зарегистрироваться или войти. После входа доступны:
 
-1. Зарегистрировать пользователя: `POST /auth/register`.
-2. Получить токен: `POST /auth/token` (form-data `username`, `password`).
-3. Передавать `Authorization: Bearer <token>` в `POST /api` и `GET /users/me`.
+- личная библиотека чая, избранное и справочники;
+- профиль: изменение имени/email, смена пароля;
+- переключение языка интерфейса **русский / English**;
+- выход из аккаунта.
+
+Под капотом:
+
+1. Регистрация: `POST /auth/register`.
+2. Получение токена: `POST /auth/token` (form-data `username`, `password`).
+3. Запросы с `Authorization: Bearer <token>` в `/api` и `/users/me`.
+4. Профиль: `PATCH /users/me`, смена пароля: `POST /users/me/password`.
 
 В Swagger UI (`http://localhost:8000/docs`) есть кнопка **Authorize**. Каждый
 пользователь видит только свои карточки и справочники. Учебный разбор со
@@ -50,8 +59,8 @@ docker compose down -v
 Корневой `docker-compose.yml` подключает сервисы `backend` и `db` из
 `backend/docker-compose.yml` и добавляет `frontend`. Frontend собирается в
 production-сборку Vite и раздаётся nginx; запросы `/api`, `/auth` и `/users`
-проксируются в backend. Сейчас интерфейс ещё работает на демо-данных и сам API
-не вызывает.
+проксируются в backend. Новый пользователь начинает с пустой библиотекой:
+карточки, магазины и регионы создаются уже после входа.
 
 Если нужен только backend без frontend, можно запускать compose из каталога
 `backend`:
@@ -72,4 +81,6 @@ docker compose up --build
 ## Локальная разработка без Docker
 
 - Backend: см. [backend/README.md](backend/README.md).
-- Frontend: `cd frontend`, затем `npm ci` и `npm run dev`.
+- Frontend: `cd frontend`, затем `npm ci` и `npm run dev`. Vite проксирует
+  `/api`, `/auth`, `/users` на `http://localhost:8000`, поэтому backend должен
+  быть запущен.
