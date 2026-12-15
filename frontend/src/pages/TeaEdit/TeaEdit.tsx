@@ -196,6 +196,11 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                   value={form.region}
                   onChange={(event) => update('region', event.target.value)}
                 >
+                  {regions.length === 0 && (
+                    <option value="" disabled>
+                      Нет известных локаций
+                    </option>
+                  )}
                   {regions.map((region) => (
                     <option key={region} value={region}>
                       {region}
@@ -213,6 +218,11 @@ function TeaEditForm({ tea, shops, regions, onSave, isNew }: TeaEditFormProps) {
                   value={form.shop}
                   onChange={(event) => update('shop', event.target.value)}
                 >
+                  {shops.length === 0 && (
+                    <option value="" disabled>
+                      Нет известных магазинов
+                    </option>
+                  )}
                   {shops.map((shop) => (
                     <option key={shop} value={shop}>
                       {shop}
