@@ -2,13 +2,14 @@ import logging
 
 from pydantic import ValidationError
 
+from app.modules.orm.user import User
 from app.rpc.errors import RpcError
 from app.rpc.registry import registry
 
 logger = logging.getLogger(__name__)
 
 
-async def dispatch(method: str, params: dict):
+async def dispatch(method: str, params: dict, current_user: User):
     rpc_method = registry.get(method)
 
     if rpc_method is None:
@@ -27,7 +28,10 @@ async def dispatch(method: str, params: dict):
         }
 
     try:
-        result = await rpc_method.handler(data)
+        if rpc_method.needs_user:
+            result = await rpc_method.handler(data, current_user)
+        else:
+            result = await rpc_method.handler(data)
     except RpcError as exc:
         return None, exc.to_dict()
     except Exception:

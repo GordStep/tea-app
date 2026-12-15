@@ -1,12 +1,15 @@
 from contextlib import asynccontextmanager
+from typing import Annotated
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.encoders import jsonable_encoder
 
 from app.db.base import Base
 from app.db.connection import engine
-from app.modules.controller import region, shop, tea  # noqa: F401
+from app.modules.controller import auth, region, shop, tea  # noqa: F401
+from app.modules.orm.user import User
 from app.rpc.dispatcher import dispatch
+from app.security import get_current_active_user
 
 
 @asynccontextmanager
@@ -20,10 +23,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(auth.router)
 
 
 @app.post("/api")
-async def api(request: dict):
+async def api(
+    request: dict,
+    current_user: Annotated[User, Depends(get_current_active_user)],
+):
     method = request.get("method")
     params = request.get("params", {})
     request_id = request.get("id")
@@ -48,7 +55,7 @@ async def api(request: dict):
             "id": request_id,
         }
 
-    result, error = await dispatch(method, params)
+    result, error = await dispatch(method, params, current_user)
 
     if error:
         return {

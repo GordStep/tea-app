@@ -5,6 +5,7 @@ from app.db.connection import async_session_factory
 from app.models import InFilter
 from app.modules.models.shop import AddShop, ListShop, OutShop
 from app.modules.orm.shop import Shop
+from app.modules.orm.user import User
 from app.rpc.errors import RpcError
 from app.rpc.registry import rpc
 
@@ -14,11 +15,11 @@ SHOP_SORT_FIELDS = {
 }
 
 
-async def get_or_create_shop(session: AsyncSession, name: str) -> Shop:
+async def get_or_create_shop(session: AsyncSession, name: str, user_id: int) -> Shop:
     name_key = name.lower()
-    shop = await session.scalar(select(Shop).where(Shop.name_key == name_key))
+    shop = await session.scalar(select(Shop).where(Shop.user_id == user_id, Shop.name_key == name_key))
     if shop is None:
-        shop = Shop(name=name, name_key=name_key)
+        shop = Shop(user_id=user_id, name=name, name_key=name_key)
         session.add(shop)
         await session.flush()
     return shop
@@ -38,18 +39,18 @@ def _apply_order(statement: Select, order: dict[str, str] | None) -> Select:
 
 
 @rpc("shop.add")
-async def add(data: AddShop) -> OutShop:
+async def add(data: AddShop, current_user: User) -> OutShop:
     async with async_session_factory() as session:
-        shop = await get_or_create_shop(session, data.name)
+        shop = await get_or_create_shop(session, data.name, current_user.id)
         await session.commit()
         return OutShop.model_validate(shop)
 
 
 @rpc("shop.list")
-async def list(data: InFilter) -> ListShop:
+async def list(data: InFilter, current_user: User) -> ListShop:
     async with async_session_factory() as session:
-        total = await session.scalar(select(func.count()).select_from(Shop))
-        statement = _apply_order(select(Shop), data.order)
+        total = await session.scalar(select(func.count()).select_from(Shop).where(Shop.user_id == current_user.id))
+        statement = _apply_order(select(Shop).where(Shop.user_id == current_user.id), data.order)
         statement = statement.offset(data.offset or 0)
         if data.limit is not None:
             statement = statement.limit(data.limit)

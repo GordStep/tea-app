@@ -8,8 +8,9 @@ from pydantic import BaseModel
 
 @dataclass
 class RpcMethod:
-    handler: Callable[[BaseModel], Any]
+    handler: Callable[..., Any]
     data_model: type[BaseModel]
+    needs_user: bool = False
 
 
 registry: dict[str, RpcMethod] = {}
@@ -19,8 +20,15 @@ def rpc(method: str):
     def decorator(func):
         params = list(inspect.signature(func).parameters.values())
 
-        if len(params) != 1 or params[0].name != "data":
-            raise TypeError(f"{method}: expected exactly one argument 'data'")
+        if not params or params[0].name != "data":
+            raise TypeError(f"{method}: first argument must be 'data'")
+
+        if len(params) > 2:
+            raise TypeError(f"{method}: expected 'data' and optional 'current_user'")
+
+        needs_user = len(params) == 2
+        if needs_user and params[1].name != "current_user":
+            raise TypeError(f"{method}: second argument must be 'current_user'")
 
         data_model = params[0].annotation
 
@@ -30,6 +38,7 @@ def rpc(method: str):
         registry[method] = RpcMethod(
             handler=func,
             data_model=data_model,
+            needs_user=needs_user,
         )
 
         return func

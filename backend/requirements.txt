@@ -3,3 +3,6 @@ uvicorn==0.53.0
 sqlalchemy==2.0.43
 asyncpg==0.30.0
 pydantic==2.11.7
+pwdlib[argon2]==0.3.1
+pyjwt==2.15.1
+python-multipart==0.0.32

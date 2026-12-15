@@ -1,6 +1,6 @@
 from datetime import date
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, and_, func, select
 from sqlalchemy.orm import selectinload
 
 from app.db.connection import async_session_factory
@@ -11,6 +11,7 @@ from app.modules.models.tea import AddTea, EditTea, FilterTea, ListTea, OutTea
 from app.modules.orm.region import Region
 from app.modules.orm.shop import Shop
 from app.modules.orm.tea import Tea
+from app.modules.orm.user import User
 from app.rpc.errors import RpcError
 from app.rpc.registry import rpc
 
@@ -57,6 +58,12 @@ def _out_tea(tea: Tea) -> OutTea:
     )
 
 
+def _ensure_owned(tea: Tea | None, user_id: int) -> Tea:
+    if tea is None or tea.user_id != user_id:
+        raise RpcError(-32001, "Tea not found")
+    return tea
+
+
 def _apply_order(statement: Select, order: dict[str, str] | None) -> Select:
     if not order:
         return statement.order_by(Tea.id)
@@ -70,8 +77,8 @@ def _apply_order(statement: Select, order: dict[str, str] | None) -> Select:
     return statement.order_by(*ordering)
 
 
-def _build_conditions(data: FilterTea) -> list:
-    conditions = []
+def _build_conditions(data: FilterTea, user_id: int) -> list:
+    conditions = [Tea.user_id == user_id]
 
     if data.search and data.search.strip():
         query = data.search.strip().lower()
@@ -87,21 +94,24 @@ def _build_conditions(data: FilterTea) -> list:
         conditions.append(Tea.favorite.is_(data.favorite))
 
     if data.shop and data.shop.strip():
-        conditions.append(Tea.shop.has(Shop.name_key == data.shop.strip().lower()))
+        conditions.append(Tea.shop.has(and_(Shop.user_id == user_id, Shop.name_key == data.shop.strip().lower())))
 
     if data.region and data.region.strip():
-        conditions.append(Tea.region.has(Region.name_key == data.region.strip().lower()))
+        conditions.append(
+            Tea.region.has(and_(Region.user_id == user_id, Region.name_key == data.region.strip().lower()))
+        )
 
     return conditions
 
 
 @rpc("tea.add")
-async def add(data: AddTea) -> OutTea:
+async def add(data: AddTea, current_user: User) -> OutTea:
     async with async_session_factory() as session:
-        shop = await get_or_create_shop(session, data.shop)
-        region = await get_or_create_region(session, data.region)
+        shop = await get_or_create_shop(session, data.shop, current_user.id)
+        region = await get_or_create_region(session, data.region, current_user.id)
         today = date.today()
         tea = Tea(
+            user_id=current_user.id,
             name=data.name,
             type=data.type.value,
             rating=data.rating,
@@ -122,21 +132,22 @@ async def add(data: AddTea) -> OutTea:
 
 
 @rpc("tea.edit")
-async def edit(data: EditTea) -> OutTea:
+async def edit(data: EditTea, current_user: User) -> OutTea:
     async with async_session_factory() as session:
-        tea = await session.get(Tea, data.id, options=TEA_LOAD_OPTIONS)
-        if tea is None:
-            raise RpcError(-32001, "Tea not found")
+        tea = _ensure_owned(
+            await session.get(Tea, data.id, options=TEA_LOAD_OPTIONS),
+            current_user.id,
+        )
 
         changes = data.model_dump(mode="json", exclude_unset=True, exclude={"id"})
         shop_name = changes.pop("shop", None)
         region_name = changes.pop("region", None)
 
         if shop_name is not None:
-            tea.shop = await get_or_create_shop(session, shop_name)
+            tea.shop = await get_or_create_shop(session, shop_name, current_user.id)
 
         if region_name is not None:
-            tea.region = await get_or_create_region(session, region_name)
+            tea.region = await get_or_create_region(session, region_name, current_user.id)
 
         for field, value in changes.items():
             setattr(tea, field, value)
@@ -148,29 +159,27 @@ async def edit(data: EditTea) -> OutTea:
 
 
 @rpc("tea.delete")
-async def delete(data: InId) -> None:
+async def delete(data: InId, current_user: User) -> None:
     async with async_session_factory() as session:
-        tea = await session.get(Tea, data.id)
-        if tea is None:
-            raise RpcError(-32001, "Tea not found")
-
+        tea = _ensure_owned(await session.get(Tea, data.id), current_user.id)
         await session.delete(tea)
         await session.commit()
 
 
 @rpc("tea.get")
-async def get(data: InId) -> OutTea:
+async def get(data: InId, current_user: User) -> OutTea:
     async with async_session_factory() as session:
-        tea = await session.get(Tea, data.id, options=TEA_LOAD_OPTIONS)
-        if tea is None:
-            raise RpcError(-32001, "Tea not found")
+        tea = _ensure_owned(
+            await session.get(Tea, data.id, options=TEA_LOAD_OPTIONS),
+            current_user.id,
+        )
         return _out_tea(tea)
 
 
 @rpc("tea.list")
-async def list(data: FilterTea) -> ListTea:
+async def list(data: FilterTea, current_user: User) -> ListTea:
     async with async_session_factory() as session:
-        conditions = _build_conditions(data)
+        conditions = _build_conditions(data, current_user.id)
         total = await session.scalar(select(func.count()).select_from(Tea).where(*conditions))
 
         statement = select(Tea).options(*TEA_LOAD_OPTIONS).where(*conditions)
@@ -187,12 +196,12 @@ async def list(data: FilterTea) -> ListTea:
 
 
 @rpc("tea.toggle_favorite")
-async def toggle_favorite(data: InId) -> OutTea:
+async def toggle_favorite(data: InId, current_user: User) -> OutTea:
     async with async_session_factory() as session:
-        tea = await session.get(Tea, data.id, options=TEA_LOAD_OPTIONS)
-        if tea is None:
-            raise RpcError(-32001, "Tea not found")
-
+        tea = _ensure_owned(
+            await session.get(Tea, data.id, options=TEA_LOAD_OPTIONS),
+            current_user.id,
+        )
         tea.favorite = not tea.favorite
         await session.commit()
         return _out_tea(tea)
