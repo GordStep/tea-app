@@ -1,0 +1,136 @@
+# Tea App — backend
+
+## Назначение
+
+Backend предоставляет JSON-RPC API для работы с карточками чая. HTTP-точка входа — `POST /api`. Сейчас доступны методы `tea.add`, `tea.get`, `tea.list` и `tea.edit`.
+
+Данные хранятся в PostgreSQL. При старте приложение подключается к БД и выполняет `Base.metadata.create_all`. Миграции и автоматические тесты пока отсутствуют; дальнейшие доработки описаны в `../plans.md`.
+
+## Инструментарий
+
+- **Python 3.12** — версия в Docker-образе; код также совместим с Python 3.10+.
+- **FastAPI** — HTTP-приложение и endpoint `/api`.
+- **Uvicorn** — ASGI-сервер для запуска `app.main:app`.
+- **Pydantic 2** — модели входных и выходных данных, валидация RPC-параметров.
+- **SQLAlchemy 2 (async)** — ORM, запросы и управление асинхронными сессиями.
+- **asyncpg** — асинхронный драйвер PostgreSQL.
+- **PostgreSQL 17** — база данных в Docker Compose.
+- **Docker и Docker Compose** — сборка backend, запуск PostgreSQL и совместный запуск сервисов.
+- **Ruff** — конфигурация линтера и форматтера находится в `ruff.toml`; сам Ruff не входит в runtime-зависимости.
+
+Версии Python-зависимостей зафиксированы в `requirements.txt`. Dockerfile использует этот же файл.
+
+## Структура
+
+- `app/main.py` — создание FastAPI-приложения, lifespan, создание таблиц и обработка `POST /api`.
+- `app/config.py` — настройки окружения, сейчас `DATABASE_URL`.
+- `app/db/base.py` — базовый класс SQLAlchemy `Base`.
+- `app/db/connection.py` — async engine и фабрика сессий `async_session_factory`.
+- `app/models.py` — общие входные модели, например `InId` и `InFilter`.
+- `app/modules/models/` — Pydantic-модели конкретной предметной области.
+- `app/modules/orm/` — ORM-модели SQLAlchemy.
+- `app/modules/controller/` — RPC-обработчики; операции с чаем находятся в `tea.py`.
+- `app/rpc/registry.py` — реестр методов и декоратор `@rpc`.
+- `app/rpc/dispatcher.py` — поиск метода, валидация параметров и вызов обработчика.
+- `Dockerfile` — образ backend на `python:3.12-slim`.
+- `docker-compose.yml` — сервисы `backend` и `db`, healthcheck PostgreSQL, volume `postgres_data`.
+- `requirements.txt` — зависимости приложения.
+- `.env.example` — пример локального `DATABASE_URL`.
+- `ruff.toml` — правила Ruff, line length 120, target Python 3.10.
+
+## Конфигурация и база данных
+
+`DATABASE_URL` читается через `os.getenv` в `app/config.py`.
+
+- Значение по умолчанию для запуска на хосте: `postgresql+asyncpg://tea:tea@localhost:5432/tea`.
+- В Docker Compose используется `postgresql+asyncpg://tea:tea@db:5432/tea`, где `db` — имя сервиса PostgreSQL.
+- `.env.example` является примером. Приложение самостоятельно не загружает `.env`; переменную нужно передать через окружение или Docker Compose.
+
+Локальные параметры PostgreSQL: пользователь `tea`, пароль `tea`, база `tea`, порт `5432`. Volume `postgres_data` сохраняет данные между перезапусками. Команда `docker compose down -v` удаляет этот volume вместе с данными.
+
+## Запуск
+
+Все команды выполняются из каталога `backend`.
+
+### Полный запуск через Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Backend доступен на `http://localhost:8000`, Swagger UI — на `http://localhost:8000/docs`. Compose ждёт готовности PostgreSQL через `pg_isready` перед запуском backend.
+
+Полезные команды:
+
+```bash
+docker compose up -d --build  # запуск в фоне
+docker compose logs -f backend
+docker compose down           # остановка с сохранением данных
+```
+
+### Локальный запуск Uvicorn
+
+1. Запустить PostgreSQL:
+
+   ```bash
+   docker compose up -d db
+   ```
+
+2. Создать и активировать виртуальное окружение:
+
+   ```bash
+   python -m venv .venv
+   source .venv/Scripts/activate  # Git Bash в Windows
+   ```
+
+   Для PowerShell активация выполняется командой `.venv\Scripts\Activate.ps1`.
+
+3. Установить зависимости и запустить сервер:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+
+Запускать Uvicorn нужно именно из `backend`, чтобы пакет `app` находился в пути импорта. При подключении к другой БД заранее задать `DATABASE_URL` в текущем окружении.
+
+## Работа с JSON-RPC
+
+Все методы вызываются через `POST /api`. Пример:
+
+```bash
+curl -X POST http://localhost:8000/api \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","method":"tea.list","params":{},"id":1}'
+```
+
+Обработчик принимает один аргумент `data`, аннотированный Pydantic-моделью, и регистрируется через `@rpc("method.name")`. Диспетчер выполняет `model_validate(params)` и возвращает результат либо JSON-RPC ошибку.
+
+При добавлении нового модуля обработчиков его необходимо импортировать при инициализации приложения, как `app.modules.controller.tea` в `app/main.py`: без импорта декораторы не выполнятся и методы не попадут в реестр.
+
+Для работы с БД использовать `async_session_factory`, асинхронные SQLAlchemy-запросы и контекстный менеджер сессии. ORM-объекты преобразуются в выходные Pydantic-модели перед возвратом из обработчика.
+
+## Правила разработки
+
+- Соблюдать существующее разделение: Pydantic-модели в `modules/models`, таблицы в `modules/orm`, операции в `modules/controller`.
+- Новые runtime-зависимости добавлять в `requirements.txt`; после изменения зависимостей пересобирать Docker-образ.
+- Не размещать секреты в репозитории и не выводить полный `DATABASE_URL` в логи.
+- Учитывать, что `create_all` создаёт отсутствующие таблицы, но не обновляет существующую схему. Для изменения схемы сначала реализовать переход на миграции из `../plans.md`.
+- При изменении команд запуска, структуры или правил работы обновлять этот файл и `README.md`.
+
+## Проверки
+
+Автоматических тестов в проекте пока нет. Минимальная проверка синтаксиса:
+
+```bash
+python -m compileall -q app
+```
+
+Если Ruff установлен в окружении:
+
+```bash
+ruff check app
+ruff format --check app
+```
+
+После изменений запуска и интеграции с БД проверить полный сценарий: запуск PostgreSQL, старт backend, `/docs`, `tea.add`, затем `tea.get` и `tea.list`. Изменения Docker Compose дополнительно проверять через `docker compose config` и запуск на чистом volume.
