@@ -29,7 +29,7 @@ class Teaware(str, Enum):
 
 Rating = Annotated[int, Field(ge=0, le=5)]
 Amount = Annotated[int, Field(ge=0)]
-Description = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+Description = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10000)]
 Temperature = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
 
@@ -90,12 +90,12 @@ class OutTea(BaseModel):
 
 
 class FilterTea(InFilter):
-    search: str | None = Field(default=None, description="Поиск по названию и описанию")
+    search: str | None = Field(default=None, max_length=200, description="Поиск по названию и описанию")
     types: list[TeaType] | None = Field(default=None, description="Фильтр по типам чая")
     teawares: list[Teaware] | None = Field(default=None, description="Фильтр по посуде")
     favorite: bool | None = Field(default=None, description="Фильтр по избранному")
-    shop: str | None = Field(default=None, description="Фильтр по магазину")
-    region: str | None = Field(default=None, description="Фильтр по региону")
+    shop: str | None = Field(default=None, max_length=200, description="Фильтр по магазину")
+    region: str | None = Field(default=None, max_length=200, description="Фильтр по региону")
 
 
 class ListTea(BaseModel):
