@@ -45,7 +45,9 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 Адрес подключения задаётся переменной `DATABASE_URL` (см. `.env.example`).
-По умолчанию используется `postgresql+asyncpg://tea:tea@localhost:5432/tea`.
+По умолчанию используется `postgresql+asyncpg://tea:tea@localhost:5433/tea`.
+Docker публикует PostgreSQL на хосте на порту `5433` (переменная `POSTGRES_PORT`),
+чтобы не конфликтовать с локальным PostgreSQL на `5432`.
 
 При изменении схемы учитывайте, что `Base.metadata.create_all` создаёт только
 отсутствующие таблицы и не меняет существующие. Для старой базы с прежней

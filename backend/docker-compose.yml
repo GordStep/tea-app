@@ -18,7 +18,7 @@ services:
       POSTGRES_PASSWORD: tea
       POSTGRES_DB: tea
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:

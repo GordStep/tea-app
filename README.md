@@ -19,7 +19,9 @@ docker compose up --build
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:8000/api
 - Swagger UI: http://localhost:8000/docs
-- PostgreSQL: `localhost:5432`, пользователь/пароль/база — `tea`
+- PostgreSQL: `localhost:5433`, пользователь/пароль/база — `tea`. Порт на хосте
+  можно изменить переменной `POSTGRES_PORT` (по умолчанию `5433`, чтобы не
+  конфликтовать с локальным PostgreSQL на `5432`).
 
 Остановить стек с сохранением данных:
 

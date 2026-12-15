@@ -88,11 +88,12 @@ frontend. Неизвестные названия при `tea.add` и `tea.edit`
 
 `DATABASE_URL` читается через `os.getenv` в `app/config.py`.
 
-- Значение по умолчанию для запуска на хосте: `postgresql+asyncpg://tea:tea@localhost:5432/tea`.
+- Значение по умолчанию для запуска на хосте: `postgresql+asyncpg://tea:tea@localhost:5433/tea`.
 - В Docker Compose используется `postgresql+asyncpg://tea:tea@db:5432/tea`, где `db` — имя сервиса PostgreSQL.
+- Docker публикует PostgreSQL на хосте на порту `5433` (`${POSTGRES_PORT:-5433}:5432`), чтобы не конфликтовать с локальным PostgreSQL на `5432`.
 - `.env.example` является примером. Приложение самостоятельно не загружает `.env`; переменную нужно передать через окружение или Docker Compose.
 
-Локальные параметры PostgreSQL: пользователь `tea`, пароль `tea`, база `tea`, порт `5432`. Volume `postgres_data` сохраняет данные между перезапусками. Команда `docker compose down -v` удаляет этот volume вместе с данными.
+Локальные параметры PostgreSQL: пользователь `tea`, пароль `tea`, база `tea`, порт на хосте `5433` (внутри Docker-сети — `5432`). Volume `postgres_data` сохраняет данные между перезапусками. Команда `docker compose down -v` удаляет этот volume вместе с данными.
 
 Схема изменена по сравнению с первой версией backend: у `tea` больше нет `price`,
 добавлены новые поля и таблицы `shop`/`region`. `create_all` не обновляет уже
