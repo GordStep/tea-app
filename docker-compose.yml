@@ -1,0 +1,14 @@
+name: tea-app
+
+include:
+  - path: backend/docker-compose.yml
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
