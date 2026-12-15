@@ -1,5 +1,3 @@
-from typing import Any
-
 from pydantic import BaseModel, Field
 
 
@@ -18,8 +16,4 @@ class InFilter(BaseModel):
         default=None,
         ge=0,
         description="Смещение",
-    )
-    order: dict[str, Any] | None = Field(
-        default=None,
-        description="Сортировка",
     )

@@ -47,6 +47,18 @@ async def get(data: InId) -> OutTea:
 @rpc("tea.list")
 async def list(data: InFilter) -> ListTea:
     async with async_session_factory() as session:
-        result = await session.execute(select(Tea).offset(data.offset).limit(data.limit))
+        result = await session.execute(select(Tea).order_by(Tea.id).offset(data.offset).limit(data.limit))
         teas = result.scalars().all()
         return ListTea(items=[OutTea.model_validate(tea) for tea in teas])
+
+
+@rpc("tea.delete")
+async def delete(data: InId) -> InId:
+    async with async_session_factory() as session:
+        tea = await session.get(Tea, data.id)
+        if tea is None:
+            raise TeaNotFoundError
+
+        await session.delete(tea)
+        await session.commit()
+        return InId(id=data.id)

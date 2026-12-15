@@ -2,7 +2,7 @@
 
 ## Назначение
 
-Backend на Python предоставляет JSON-RPC API для карточек чая через `POST /api`. Сейчас доступны `tea.add`, `tea.get`, `tea.list` и `tea.edit`. Данные хранятся в SQLite; схема управляется Alembic. План оставшихся работ находится в `../plans.md`, структура таблицы подробно описана в `README.md`.
+Backend на Python предоставляет JSON-RPC API для карточек чая через `POST /api`. Доступны `tea.add`, `tea.get`, `tea.list`, `tea.edit` и `tea.delete`. Данные хранятся в SQLite; схема управляется Alembic. План оставшихся работ находится в `../plans.md`, структура таблицы подробно описана в `README.md`.
 
 ## Инструментарий
 

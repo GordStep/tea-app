@@ -2,7 +2,7 @@ from app.rpc.registry import registry
 
 
 def test_rpc_methods_registered():
-    assert {"tea.add", "tea.get", "tea.list", "tea.edit"} <= set(registry)
+    assert {"tea.add", "tea.get", "tea.list", "tea.edit", "tea.delete"} <= set(registry)
 
 
 async def test_health_live(client):

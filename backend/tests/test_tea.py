@@ -95,6 +95,36 @@ async def test_tea_rejects_invalid_values(client, test_db, field, value):
     assert response.json()["error"]["code"] == -32602
 
 
+async def test_tea_list_paginates_in_stable_order(client, test_db):
+    created_ids = []
+    for name in ("Первый", "Второй", "Третий"):
+        response = await _rpc(client, "tea.add", _tea_payload(name=name))
+        created_ids.append(response.json()["result"]["id"])
+
+    response = await _rpc(client, "tea.list", {"limit": 2})
+    assert [item["id"] for item in response.json()["result"]["items"]] == created_ids[:2]
+
+    response = await _rpc(client, "tea.list", {"limit": 2, "offset": 2})
+    assert [item["id"] for item in response.json()["result"]["items"]] == created_ids[2:]
+
+    response = await _rpc(client, "tea.list", {})
+    assert [item["id"] for item in response.json()["result"]["items"]] == created_ids
+
+
+async def test_tea_delete(client, test_db):
+    response = await _rpc(client, "tea.add", _tea_payload())
+    tea_id = response.json()["result"]["id"]
+
+    response = await _rpc(client, "tea.delete", {"id": tea_id})
+    assert response.json()["result"] == {"id": tea_id}
+
+    response = await _rpc(client, "tea.get", {"id": tea_id})
+    assert response.json()["error"]["code"] == -32001
+
+    response = await _rpc(client, "tea.delete", {"id": tea_id})
+    assert response.json()["error"]["code"] == -32001
+
+
 async def test_tea_get_not_found(client, test_db):
     response = await _rpc(client, "tea.get", {"id": 999999})
     body = response.json()
